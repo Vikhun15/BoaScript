@@ -51,5 +51,10 @@ namespace AntlrTester
 
             return builder.ToString();
         }
+
+        public bool ContainsVariable(string name)
+        {
+            return table.ContainsKey(name);
+        }
     }
 }

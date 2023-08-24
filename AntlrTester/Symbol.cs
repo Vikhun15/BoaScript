@@ -37,5 +37,21 @@ namespace AntlrTester
                 return $"{Name} : {Type.Name}";
             }
         }
+
+        public string GetValue()
+        {
+            if(Type.Name == "string")
+            {
+                return Value.GetText().Trim('"');
+            }
+            else if(Type.Name == "char")
+            {
+                return Value.GetText().Trim('\'');
+            }
+            else
+            {
+                return Value.GetText();
+            }
+        }
     }
 }

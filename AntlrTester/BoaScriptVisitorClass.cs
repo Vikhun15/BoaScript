@@ -79,6 +79,14 @@ namespace AntlrTester
 
         public override object VisitProgram([NotNull] BoaScriptParser.ProgramContext context)
         {
+
+            //Véletlen felfeldezés => lehetséges error jelölés
+            //Console.ForegroundColor = ConsoleColor.Red;
+
+            //Console.WriteLine("idk");
+
+            //Console.ForegroundColor = ConsoleColor.Gray;
+
             env = new Env();
             ts = new TypeSystem();
             return base.VisitProgram(context);
@@ -215,11 +223,18 @@ namespace AntlrTester
         {
             if(context.allData() != null)
             {
-                Console.WriteLine(context.allData().GetText());
+                Console.WriteLine(context.allData().GetText().Trim('"'));
             }
             if (context.varName() != null)
             {
-                Console.WriteLine(context.varName().GetText());
+                if (env.ContainsVariable(context.varName().GetText()))
+                {
+                    Console.WriteLine(env[context.varName().GetText()].GetValue());
+                }
+                else
+                {
+                    Console.WriteLine($"error at position {GetPosition(context)}: variable with name doesn't exist");
+                }
             }
             return base.VisitPrintStatement(context);
         }

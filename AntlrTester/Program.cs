@@ -25,6 +25,14 @@ namespace AntlrTester
         static void Main(string[] args)
         {
             var ast = ReadAst("file.boa");
+
+            for(int i = 0; i < ast.ChildCount; i++)
+            {
+
+                var child = ast.GetChild(i);
+                Console.WriteLine(child.GetText());
+            }
+
             var visitor = new BoaScriptVisitor();
             visitor.Visit(ast);
         }
