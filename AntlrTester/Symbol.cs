@@ -1,0 +1,41 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace AntlrTester
+{
+    public class Symbol
+    {
+        public string Name { get; set; }
+        public BSType Type { get; set; }
+        public BoaScriptParser.SimpleExpressionContext Value { get; set; }
+
+        public Symbol(string name, BSType type)
+        {
+            this.Name = name;
+            this.Type = type;
+            this.Value = null;
+        }
+
+        public Symbol(string name, BSType type, BoaScriptParser.SimpleExpressionContext value)
+        {
+            this.Name = name; 
+            this.Type = type;
+            this.Value = value;
+        }
+
+        public override string ToString()
+        {
+            if(Value != null)
+            {
+                return $"{Name} : {Type.Name} = {Value.GetText()}";
+            }
+            else
+            {
+                return $"{Name} : {Type.Name}";
+            }
+        }
+    }
+}
