@@ -14,7 +14,7 @@ namespace AntlrTester
         public static IParseTree ReadAst(string fileName)
         {
             var code = File.ReadAllText(Path.Combine(Environment.CurrentDirectory, fileName));
-            var inputStream = new AntlrInputStream(code); 
+            var inputStream = new AntlrInputStream(code);
             var lexer = new BoaScriptLexer(inputStream);
             var tokenStream = new CommonTokenStream(lexer); 
             var parser = new BoaScriptParser(tokenStream);
@@ -26,7 +26,7 @@ namespace AntlrTester
         {
             var ast = ReadAst("file.boa");
 
-            for(int i = 0; i < ast.ChildCount; i++)
+            for (int i = 0; i < ast.ChildCount; i++)
             {
 
                 var child = ast.GetChild(i);

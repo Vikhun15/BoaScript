@@ -168,56 +168,56 @@ namespace AntlrTester
             return base.VisitVariableDeclaration(context);
         }
 
-        public override object VisitIfStatement([NotNull] BoaScriptParser.IfStatementContext context)
-        {
-            Condition cond = new Condition(context.condition());
-            bool conditionValue = false;
+        //public override object VisitIfStatement([NotNull] BoaScriptParser.IfStatementContext context)
+        //{
+        //    Condition cond = new Condition(context.condition());
+        //    bool conditionValue = false;
 
-            if (context.condition().simpleExpression()[0].varName() != null)
-            {
-                try
-                {
-                    cond.leftSide = env[context.condition().simpleExpression()[0].varName().GetText()].Value;
-                }
-                catch
-                {
-                    Console.WriteLine($"error at {GetPosition(context)}, variable doesn't exist");
-                }
-            }
-            if (context.condition().simpleExpression()[1].varName() != null)
-            {
-                try
-                {
-                    cond.rightSide = env[context.condition().simpleExpression()[1].varName().GetText()].Value;
-                }
-                catch
-                {
-                    Console.WriteLine($"error at {GetPosition(context)}, variable doesn't exist");
-                }
-            }
-
-
-            conditionValue = cond.Evaluate(context.condition());
+        //    if (context.condition().simpleExpression()[0].varName() != null)
+        //    {
+        //        try
+        //        {
+        //            cond.leftSide = env[context.condition().simpleExpression()[0].varName().GetText()].Value;
+        //        }
+        //        catch
+        //        {
+        //            Console.WriteLine($"error at {GetPosition(context)}, variable doesn't exist");
+        //        }
+        //    }
+        //    if (context.condition().simpleExpression()[1].varName() != null)
+        //    {
+        //        try
+        //        {
+        //            cond.rightSide = env[context.condition().simpleExpression()[1].varName().GetText()].Value;
+        //        }
+        //        catch
+        //        {
+        //            Console.WriteLine($"error at {GetPosition(context)}, variable doesn't exist");
+        //        }
+        //    }
 
 
-            if (conditionValue)
-            {
-                //base.VisitBlock(context.block());
-            }
-            else
-            {
-                if(context.elseifStatement() != null)
-                {
-                    base.VisitElseifStatement(context.elseifStatement());
-                }
-                else if (context.elseStatement() != null)
-                {
-                    base.VisitElseStatement(context.elseStatement());
-                }
-            }
+        //    conditionValue = cond.Evaluate(context.condition());
 
-            return base.VisitIfStatement(context);
-        }
+
+        //    if (conditionValue)
+        //    {
+        //        //base.VisitBlock(context.block());
+        //    }
+        //    else
+        //    {
+        //        if(context.elseifStatement() != null)
+        //        {
+        //            base.VisitElseifStatement(context.elseifStatement());
+        //        }
+        //        else if (context.elseStatement() != null)
+        //        {
+        //            base.VisitElseStatement(context.elseStatement());
+        //        }
+        //    }
+
+        //    return base.VisitIfStatement(context);
+        //}
 
         public override object VisitPrintStatement([NotNull] BoaScriptParser.PrintStatementContext context)
         {
