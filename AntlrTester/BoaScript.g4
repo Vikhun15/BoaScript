@@ -28,12 +28,12 @@ LESSEQ: '<='|('is less or equal to');
 EQUAL : '=='|('is equal to');
 NEQUAL : '!='|('is not equal to');
 logicalOp : (GREATER|GREATEREQ|LESS|LESSEQ|EQUAL|NEQUAL);
-condition : simpleExpression logicalOp simpleExpression;
+//expression : simpleExpression logicalOp simpleExpression;
 
-//expr: expr logical_op expr |
-//         expr arithmetic_op expr |
-//         LPAREN expr RPAREN |
-//         INT;
+expression: expression logicalOp expression |
+         expression arithmeticOp expression |
+         BRACKETS expression BRACKETE |
+         simpleExpression;
 
 VAR: 'var'; 
 CURLYS: '{'; 
@@ -62,8 +62,6 @@ statement : statementLine
             | whileStatement
             | forStatement
             | ifStatement
-            | elseifStatement
-            | elseStatement
             | arithmeticStatement
             | functionStatement
             | classStatement
@@ -86,11 +84,11 @@ arithmeticStatement : varName arithmeticOp (varName|INT)?;
 operator : PLUS | MINUS | MULT | DIV | POW | MOD;
 
 simpleExpression : varName
-                        | (condition | BOOLEAN | NULL | CHAR | STRING | FLOAT | INT);
+                        | (BOOLEAN | NULL | CHAR | STRING | FLOAT | INT);
 
 
-expression : (simpleExpression (operator expression)*)
-            |(BRACKETS simpleExpression (operator expression)* BRACKETE (operator expression)*?);
+//expression : (simpleExpression (operator expression)*)
+//            |(BRACKETS simpleExpression (operator expression)* BRACKETE (operator expression)*?);
 
 /*
 expression
@@ -109,18 +107,18 @@ expression
  */
 
 
-block : END_LINE? CURLYS statementList CURLYE;
+block : END_LINE? CURLYS statementList CURLYE END_LINE?;
 
 //Ciklusok
 
-forStatement: 'for' BRACKETS (variableDeclaration ';' (condition|BOOLEAN)';'statement) BRACKETE block;
-whileStatement : 'while' BRACKETS condition|condition BRACKETE block;
-dowhileStatement : 'do' block 'while' BRACKETS condition|BOOLEAN BRACKETE;
+forStatement: 'for' BRACKETS (variableDeclaration ';' (expression|BOOLEAN)';'statement) BRACKETE block;
+whileStatement : 'while' BRACKETS expression|BOOLEAN BRACKETE block;
+dowhileStatement : 'do' block 'while' BRACKETS expression|BOOLEAN BRACKETE;
 
 //Elágazások
 
-ifStatement : 'if' BRACKETS (condition|BOOLEAN) BRACKETE block (elseifStatement|elseStatement)?;
-elseifStatement : 'else if' BRACKETS condition|BOOLEAN BRACKETE block (elseifStatement|elseStatement)?;
+ifStatement : 'if' BRACKETS (expression|BOOLEAN) BRACKETE block (elseifStatement|elseStatement)?;
+elseifStatement : 'else if' BRACKETS (expression|BOOLEAN) BRACKETE block (elseifStatement|elseStatement)?;
 elseStatement: 'else' block;
 
 //Import

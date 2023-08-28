@@ -45,20 +45,20 @@ public partial class BoaScriptParser : Parser {
 		FLOAT=43, INT=44, ID=45, WHITESPACE=46;
 	public const int
 		RULE_program = 0, RULE_statementList = 1, RULE_arithmeticOp = 2, RULE_logicalOp = 3, 
-		RULE_condition = 4, RULE_listType = 5, RULE_indexing = 6, RULE_typeName = 7, 
+		RULE_expression = 4, RULE_listType = 5, RULE_indexing = 6, RULE_typeName = 7, 
 		RULE_varName = 8, RULE_allData = 9, RULE_statement = 10, RULE_statementLine = 11, 
 		RULE_emptyStatement = 12, RULE_variableDeclaration = 13, RULE_assignStatement = 14, 
 		RULE_arithmeticStatement = 15, RULE_operator = 16, RULE_simpleExpression = 17, 
-		RULE_expression = 18, RULE_block = 19, RULE_forStatement = 20, RULE_whileStatement = 21, 
-		RULE_dowhileStatement = 22, RULE_ifStatement = 23, RULE_elseifStatement = 24, 
-		RULE_elseStatement = 25, RULE_importStatement = 26, RULE_parameter = 27, 
-		RULE_functionStatement = 28, RULE_classStatement = 29, RULE_printStatement = 30;
+		RULE_block = 18, RULE_forStatement = 19, RULE_whileStatement = 20, RULE_dowhileStatement = 21, 
+		RULE_ifStatement = 22, RULE_elseifStatement = 23, RULE_elseStatement = 24, 
+		RULE_importStatement = 25, RULE_parameter = 26, RULE_functionStatement = 27, 
+		RULE_classStatement = 28, RULE_printStatement = 29;
 	public static readonly string[] ruleNames = {
-		"program", "statementList", "arithmeticOp", "logicalOp", "condition", 
+		"program", "statementList", "arithmeticOp", "logicalOp", "expression", 
 		"listType", "indexing", "typeName", "varName", "allData", "statement", 
 		"statementLine", "emptyStatement", "variableDeclaration", "assignStatement", 
-		"arithmeticStatement", "operator", "simpleExpression", "expression", "block", 
-		"forStatement", "whileStatement", "dowhileStatement", "ifStatement", "elseifStatement", 
+		"arithmeticStatement", "operator", "simpleExpression", "block", "forStatement", 
+		"whileStatement", "dowhileStatement", "ifStatement", "elseifStatement", 
 		"elseStatement", "importStatement", "parameter", "functionStatement", 
 		"classStatement", "printStatement"
 	};
@@ -134,7 +134,7 @@ public partial class BoaScriptParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 62;
+			State = 60;
 			statementList();
 			}
 		}
@@ -177,17 +177,17 @@ public partial class BoaScriptParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 67;
+			State = 65;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << T__1) | (1L << T__3) | (1L << T__4) | (1L << T__5) | (1L << T__6) | (1L << T__7) | (1L << T__8) | (1L << T__9) | (1L << T__10) | (1L << T__11) | (1L << VAR) | (1L << END_LINE) | (1L << BOOLEAN) | (1L << NULL) | (1L << CHAR) | (1L << STRING) | (1L << FLOAT) | (1L << INT) | (1L << ID))) != 0)) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << T__1) | (1L << T__3) | (1L << T__4) | (1L << T__5) | (1L << T__8) | (1L << T__9) | (1L << T__10) | (1L << T__11) | (1L << VAR) | (1L << END_LINE) | (1L << BOOLEAN) | (1L << ID))) != 0)) {
 				{
 				{
-				State = 64;
+				State = 62;
 				statement();
 				}
 				}
-				State = 69;
+				State = 67;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
 			}
@@ -232,7 +232,7 @@ public partial class BoaScriptParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 70;
+			State = 68;
 			_la = TokenStream.LA(1);
 			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << PLUS) | (1L << MINUS) | (1L << MULT) | (1L << DIV) | (1L << POW) | (1L << MOD))) != 0)) ) {
 			ErrorHandler.RecoverInline(this);
@@ -282,7 +282,7 @@ public partial class BoaScriptParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 72;
+			State = 70;
 			_la = TokenStream.LA(1);
 			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << GREATER) | (1L << GREATEREQ) | (1L << LESS) | (1L << LESSEQ) | (1L << EQUAL) | (1L << NEQUAL))) != 0)) ) {
 			ErrorHandler.RecoverInline(this);
@@ -304,42 +304,125 @@ public partial class BoaScriptParser : Parser {
 		return _localctx;
 	}
 
-	public partial class ConditionContext : ParserRuleContext {
-		[System.Diagnostics.DebuggerNonUserCode] public SimpleExpressionContext[] simpleExpression() {
-			return GetRuleContexts<SimpleExpressionContext>();
+	public partial class ExpressionContext : ParserRuleContext {
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode BRACKETS() { return GetToken(BoaScriptParser.BRACKETS, 0); }
+		[System.Diagnostics.DebuggerNonUserCode] public ExpressionContext[] expression() {
+			return GetRuleContexts<ExpressionContext>();
 		}
-		[System.Diagnostics.DebuggerNonUserCode] public SimpleExpressionContext simpleExpression(int i) {
-			return GetRuleContext<SimpleExpressionContext>(i);
+		[System.Diagnostics.DebuggerNonUserCode] public ExpressionContext expression(int i) {
+			return GetRuleContext<ExpressionContext>(i);
+		}
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode BRACKETE() { return GetToken(BoaScriptParser.BRACKETE, 0); }
+		[System.Diagnostics.DebuggerNonUserCode] public SimpleExpressionContext simpleExpression() {
+			return GetRuleContext<SimpleExpressionContext>(0);
 		}
 		[System.Diagnostics.DebuggerNonUserCode] public LogicalOpContext logicalOp() {
 			return GetRuleContext<LogicalOpContext>(0);
 		}
-		public ConditionContext(ParserRuleContext parent, int invokingState)
+		[System.Diagnostics.DebuggerNonUserCode] public ArithmeticOpContext arithmeticOp() {
+			return GetRuleContext<ArithmeticOpContext>(0);
+		}
+		public ExpressionContext(ParserRuleContext parent, int invokingState)
 			: base(parent, invokingState)
 		{
 		}
-		public override int RuleIndex { get { return RULE_condition; } }
+		public override int RuleIndex { get { return RULE_expression; } }
 		[System.Diagnostics.DebuggerNonUserCode]
 		public override TResult Accept<TResult>(IParseTreeVisitor<TResult> visitor) {
 			IBoaScriptVisitor<TResult> typedVisitor = visitor as IBoaScriptVisitor<TResult>;
-			if (typedVisitor != null) return typedVisitor.VisitCondition(this);
+			if (typedVisitor != null) return typedVisitor.VisitExpression(this);
 			else return visitor.VisitChildren(this);
 		}
 	}
 
 	[RuleVersion(0)]
-	public ConditionContext condition() {
-		ConditionContext _localctx = new ConditionContext(Context, State);
-		EnterRule(_localctx, 8, RULE_condition);
+	public ExpressionContext expression() {
+		return expression(0);
+	}
+
+	private ExpressionContext expression(int _p) {
+		ParserRuleContext _parentctx = Context;
+		int _parentState = State;
+		ExpressionContext _localctx = new ExpressionContext(Context, _parentState);
+		ExpressionContext _prevctx = _localctx;
+		int _startState = 8;
+		EnterRecursionRule(_localctx, 8, RULE_expression, _p);
 		try {
+			int _alt;
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 74;
-			simpleExpression();
-			State = 75;
-			logicalOp();
-			State = 76;
-			simpleExpression();
+			State = 78;
+			ErrorHandler.Sync(this);
+			switch (TokenStream.LA(1)) {
+			case BRACKETS:
+				{
+				State = 73;
+				Match(BRACKETS);
+				State = 74;
+				expression(0);
+				State = 75;
+				Match(BRACKETE);
+				}
+				break;
+			case BOOLEAN:
+			case NULL:
+			case CHAR:
+			case STRING:
+			case FLOAT:
+			case INT:
+			case ID:
+				{
+				State = 77;
+				simpleExpression();
+				}
+				break;
+			default:
+				throw new NoViableAltException(this);
+			}
+			Context.Stop = TokenStream.LT(-1);
+			State = 90;
+			ErrorHandler.Sync(this);
+			_alt = Interpreter.AdaptivePredict(TokenStream,3,Context);
+			while ( _alt!=2 && _alt!=global::Antlr4.Runtime.Atn.ATN.INVALID_ALT_NUMBER ) {
+				if ( _alt==1 ) {
+					if ( ParseListeners!=null )
+						TriggerExitRuleEvent();
+					_prevctx = _localctx;
+					{
+					State = 88;
+					ErrorHandler.Sync(this);
+					switch ( Interpreter.AdaptivePredict(TokenStream,2,Context) ) {
+					case 1:
+						{
+						_localctx = new ExpressionContext(_parentctx, _parentState);
+						PushNewRecursionContext(_localctx, _startState, RULE_expression);
+						State = 80;
+						if (!(Precpred(Context, 4))) throw new FailedPredicateException(this, "Precpred(Context, 4)");
+						State = 81;
+						logicalOp();
+						State = 82;
+						expression(5);
+						}
+						break;
+					case 2:
+						{
+						_localctx = new ExpressionContext(_parentctx, _parentState);
+						PushNewRecursionContext(_localctx, _startState, RULE_expression);
+						State = 84;
+						if (!(Precpred(Context, 3))) throw new FailedPredicateException(this, "Precpred(Context, 3)");
+						State = 85;
+						arithmeticOp();
+						State = 86;
+						expression(4);
+						}
+						break;
+					}
+					} 
+				}
+				State = 92;
+				ErrorHandler.Sync(this);
+				_alt = Interpreter.AdaptivePredict(TokenStream,3,Context);
+			}
 			}
 		}
 		catch (RecognitionException re) {
@@ -348,7 +431,7 @@ public partial class BoaScriptParser : Parser {
 			ErrorHandler.Recover(this, re);
 		}
 		finally {
-			ExitRule();
+			UnrollRecursionContexts(_parentctx);
 		}
 		return _localctx;
 	}
@@ -379,11 +462,11 @@ public partial class BoaScriptParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 78;
+			State = 93;
 			Match(SQUARES);
-			State = 79;
+			State = 94;
 			typeName();
-			State = 80;
+			State = 95;
 			Match(SQUAREE);
 			}
 		}
@@ -427,13 +510,13 @@ public partial class BoaScriptParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 82;
+			State = 97;
 			varName();
-			State = 83;
+			State = 98;
 			Match(SQUARES);
-			State = 84;
-			expression();
-			State = 85;
+			State = 99;
+			expression(0);
+			State = 100;
 			Match(SQUAREE);
 			}
 		}
@@ -475,48 +558,48 @@ public partial class BoaScriptParser : Parser {
 		TypeNameContext _localctx = new TypeNameContext(Context, State);
 		EnterRule(_localctx, 14, RULE_typeName);
 		try {
-			State = 93;
+			State = 108;
 			ErrorHandler.Sync(this);
 			switch (TokenStream.LA(1)) {
 			case CHAR_TYPE:
 				EnterOuterAlt(_localctx, 1);
 				{
-				State = 87;
+				State = 102;
 				Match(CHAR_TYPE);
 				}
 				break;
 			case STRING_TYPE:
 				EnterOuterAlt(_localctx, 2);
 				{
-				State = 88;
+				State = 103;
 				Match(STRING_TYPE);
 				}
 				break;
 			case FLOAT_TYPE:
 				EnterOuterAlt(_localctx, 3);
 				{
-				State = 89;
+				State = 104;
 				Match(FLOAT_TYPE);
 				}
 				break;
 			case INT_TYPE:
 				EnterOuterAlt(_localctx, 4);
 				{
-				State = 90;
+				State = 105;
 				Match(INT_TYPE);
 				}
 				break;
 			case BOOLEAN_TYPE:
 				EnterOuterAlt(_localctx, 5);
 				{
-				State = 91;
+				State = 106;
 				Match(BOOLEAN_TYPE);
 				}
 				break;
 			case SQUARES:
 				EnterOuterAlt(_localctx, 6);
 				{
-				State = 92;
+				State = 107;
 				listType();
 				}
 				break;
@@ -557,7 +640,7 @@ public partial class BoaScriptParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 95;
+			State = 110;
 			Match(ID);
 			}
 		}
@@ -600,56 +683,56 @@ public partial class BoaScriptParser : Parser {
 		AllDataContext _localctx = new AllDataContext(Context, State);
 		EnterRule(_localctx, 18, RULE_allData);
 		try {
-			State = 104;
+			State = 119;
 			ErrorHandler.Sync(this);
-			switch ( Interpreter.AdaptivePredict(TokenStream,2,Context) ) {
+			switch ( Interpreter.AdaptivePredict(TokenStream,5,Context) ) {
 			case 1:
 				EnterOuterAlt(_localctx, 1);
 				{
-				State = 97;
+				State = 112;
 				Match(BOOLEAN);
 				}
 				break;
 			case 2:
 				EnterOuterAlt(_localctx, 2);
 				{
-				State = 98;
+				State = 113;
 				Match(NULL);
 				}
 				break;
 			case 3:
 				EnterOuterAlt(_localctx, 3);
 				{
-				State = 99;
+				State = 114;
 				Match(CHAR);
 				}
 				break;
 			case 4:
 				EnterOuterAlt(_localctx, 4);
 				{
-				State = 100;
+				State = 115;
 				Match(STRING);
 				}
 				break;
 			case 5:
 				EnterOuterAlt(_localctx, 5);
 				{
-				State = 101;
+				State = 116;
 				Match(FLOAT);
 				}
 				break;
 			case 6:
 				EnterOuterAlt(_localctx, 6);
 				{
-				State = 102;
+				State = 117;
 				Match(INT);
 				}
 				break;
 			case 7:
 				EnterOuterAlt(_localctx, 7);
 				{
-				State = 103;
-				expression();
+				State = 118;
+				expression(0);
 				}
 				break;
 			}
@@ -677,12 +760,6 @@ public partial class BoaScriptParser : Parser {
 		}
 		[System.Diagnostics.DebuggerNonUserCode] public IfStatementContext ifStatement() {
 			return GetRuleContext<IfStatementContext>(0);
-		}
-		[System.Diagnostics.DebuggerNonUserCode] public ElseifStatementContext elseifStatement() {
-			return GetRuleContext<ElseifStatementContext>(0);
-		}
-		[System.Diagnostics.DebuggerNonUserCode] public ElseStatementContext elseStatement() {
-			return GetRuleContext<ElseStatementContext>(0);
 		}
 		[System.Diagnostics.DebuggerNonUserCode] public ArithmeticStatementContext arithmeticStatement() {
 			return GetRuleContext<ArithmeticStatementContext>(0);
@@ -714,76 +791,62 @@ public partial class BoaScriptParser : Parser {
 		StatementContext _localctx = new StatementContext(Context, State);
 		EnterRule(_localctx, 20, RULE_statement);
 		try {
-			State = 116;
+			State = 129;
 			ErrorHandler.Sync(this);
-			switch ( Interpreter.AdaptivePredict(TokenStream,3,Context) ) {
+			switch ( Interpreter.AdaptivePredict(TokenStream,6,Context) ) {
 			case 1:
 				EnterOuterAlt(_localctx, 1);
 				{
-				State = 106;
+				State = 121;
 				statementLine();
 				}
 				break;
 			case 2:
 				EnterOuterAlt(_localctx, 2);
 				{
-				State = 107;
+				State = 122;
 				whileStatement();
 				}
 				break;
 			case 3:
 				EnterOuterAlt(_localctx, 3);
 				{
-				State = 108;
+				State = 123;
 				forStatement();
 				}
 				break;
 			case 4:
 				EnterOuterAlt(_localctx, 4);
 				{
-				State = 109;
+				State = 124;
 				ifStatement();
 				}
 				break;
 			case 5:
 				EnterOuterAlt(_localctx, 5);
 				{
-				State = 110;
-				elseifStatement();
+				State = 125;
+				arithmeticStatement();
 				}
 				break;
 			case 6:
 				EnterOuterAlt(_localctx, 6);
 				{
-				State = 111;
-				elseStatement();
+				State = 126;
+				functionStatement();
 				}
 				break;
 			case 7:
 				EnterOuterAlt(_localctx, 7);
 				{
-				State = 112;
-				arithmeticStatement();
+				State = 127;
+				classStatement();
 				}
 				break;
 			case 8:
 				EnterOuterAlt(_localctx, 8);
 				{
-				State = 113;
-				functionStatement();
-				}
-				break;
-			case 9:
-				EnterOuterAlt(_localctx, 9);
-				{
-				State = 114;
-				classStatement();
-				}
-				break;
-			case 10:
-				EnterOuterAlt(_localctx, 10);
-				{
-				State = 115;
+				State = 128;
 				emptyStatement();
 				}
 				break;
@@ -837,44 +900,44 @@ public partial class BoaScriptParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 123;
+			State = 136;
 			ErrorHandler.Sync(this);
 			switch (TokenStream.LA(1)) {
 			case VAR:
 				{
-				State = 118;
+				State = 131;
 				variableDeclaration();
 				}
 				break;
 			case ID:
 				{
-				State = 119;
+				State = 132;
 				assignStatement();
 				}
 				break;
 			case T__4:
 			case BOOLEAN:
 				{
-				State = 120;
+				State = 133;
 				dowhileStatement();
 				}
 				break;
 			case T__8:
 				{
-				State = 121;
+				State = 134;
 				importStatement();
 				}
 				break;
 			case T__11:
 				{
-				State = 122;
+				State = 135;
 				printStatement();
 				}
 				break;
 			default:
 				throw new NoViableAltException(this);
 			}
-			State = 125;
+			State = 138;
 			Match(END_LINE);
 			}
 		}
@@ -911,7 +974,7 @@ public partial class BoaScriptParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 127;
+			State = 140;
 			Match(END_LINE);
 			}
 		}
@@ -959,31 +1022,31 @@ public partial class BoaScriptParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 129;
+			State = 142;
 			Match(VAR);
-			State = 130;
+			State = 143;
 			varName();
-			State = 133;
+			State = 146;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			if (_la==T__0) {
 				{
-				State = 131;
+				State = 144;
 				Match(T__0);
-				State = 132;
+				State = 145;
 				typeName();
 				}
 			}
 
-			State = 137;
+			State = 150;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			if (_la==EQUALS) {
 				{
-				State = 135;
+				State = 148;
 				Match(EQUALS);
-				State = 136;
-				expression();
+				State = 149;
+				expression(0);
 				}
 			}
 
@@ -1028,12 +1091,12 @@ public partial class BoaScriptParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 139;
+			State = 152;
 			varName();
-			State = 140;
+			State = 153;
 			Match(EQUALS);
-			State = 141;
-			expression();
+			State = 154;
+			expression(0);
 			}
 		}
 		catch (RecognitionException re) {
@@ -1078,22 +1141,22 @@ public partial class BoaScriptParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 143;
+			State = 156;
 			varName();
-			State = 144;
+			State = 157;
 			arithmeticOp();
-			State = 147;
+			State = 160;
 			ErrorHandler.Sync(this);
-			switch ( Interpreter.AdaptivePredict(TokenStream,7,Context) ) {
+			switch ( Interpreter.AdaptivePredict(TokenStream,10,Context) ) {
 			case 1:
 				{
-				State = 145;
+				State = 158;
 				varName();
 				}
 				break;
 			case 2:
 				{
-				State = 146;
+				State = 159;
 				Match(INT);
 				}
 				break;
@@ -1139,7 +1202,7 @@ public partial class BoaScriptParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 149;
+			State = 162;
 			_la = TokenStream.LA(1);
 			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << PLUS) | (1L << MINUS) | (1L << MULT) | (1L << DIV) | (1L << POW) | (1L << MOD))) != 0)) ) {
 			ErrorHandler.RecoverInline(this);
@@ -1190,13 +1253,13 @@ public partial class BoaScriptParser : Parser {
 		EnterRule(_localctx, 34, RULE_simpleExpression);
 		int _la;
 		try {
-			State = 153;
+			State = 166;
 			ErrorHandler.Sync(this);
 			switch (TokenStream.LA(1)) {
 			case ID:
 				EnterOuterAlt(_localctx, 1);
 				{
-				State = 151;
+				State = 164;
 				varName();
 				}
 				break;
@@ -1208,7 +1271,7 @@ public partial class BoaScriptParser : Parser {
 			case INT:
 				EnterOuterAlt(_localctx, 2);
 				{
-				State = 152;
+				State = 165;
 				_la = TokenStream.LA(1);
 				if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << BOOLEAN) | (1L << NULL) | (1L << CHAR) | (1L << STRING) | (1L << FLOAT) | (1L << INT))) != 0)) ) {
 				ErrorHandler.RecoverInline(this);
@@ -1234,149 +1297,16 @@ public partial class BoaScriptParser : Parser {
 		return _localctx;
 	}
 
-	public partial class ExpressionContext : ParserRuleContext {
-		[System.Diagnostics.DebuggerNonUserCode] public SimpleExpressionContext simpleExpression() {
-			return GetRuleContext<SimpleExpressionContext>(0);
-		}
-		[System.Diagnostics.DebuggerNonUserCode] public OperatorContext[] @operator() {
-			return GetRuleContexts<OperatorContext>();
-		}
-		[System.Diagnostics.DebuggerNonUserCode] public OperatorContext @operator(int i) {
-			return GetRuleContext<OperatorContext>(i);
-		}
-		[System.Diagnostics.DebuggerNonUserCode] public ExpressionContext[] expression() {
-			return GetRuleContexts<ExpressionContext>();
-		}
-		[System.Diagnostics.DebuggerNonUserCode] public ExpressionContext expression(int i) {
-			return GetRuleContext<ExpressionContext>(i);
-		}
-		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode BRACKETS() { return GetToken(BoaScriptParser.BRACKETS, 0); }
-		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode BRACKETE() { return GetToken(BoaScriptParser.BRACKETE, 0); }
-		public ExpressionContext(ParserRuleContext parent, int invokingState)
-			: base(parent, invokingState)
-		{
-		}
-		public override int RuleIndex { get { return RULE_expression; } }
-		[System.Diagnostics.DebuggerNonUserCode]
-		public override TResult Accept<TResult>(IParseTreeVisitor<TResult> visitor) {
-			IBoaScriptVisitor<TResult> typedVisitor = visitor as IBoaScriptVisitor<TResult>;
-			if (typedVisitor != null) return typedVisitor.VisitExpression(this);
-			else return visitor.VisitChildren(this);
-		}
-	}
-
-	[RuleVersion(0)]
-	public ExpressionContext expression() {
-		ExpressionContext _localctx = new ExpressionContext(Context, State);
-		EnterRule(_localctx, 36, RULE_expression);
-		int _la;
-		try {
-			int _alt;
-			State = 183;
-			ErrorHandler.Sync(this);
-			switch (TokenStream.LA(1)) {
-			case BOOLEAN:
-			case NULL:
-			case CHAR:
-			case STRING:
-			case FLOAT:
-			case INT:
-			case ID:
-				EnterOuterAlt(_localctx, 1);
-				{
-				{
-				State = 155;
-				simpleExpression();
-				State = 161;
-				ErrorHandler.Sync(this);
-				_alt = Interpreter.AdaptivePredict(TokenStream,9,Context);
-				while ( _alt!=2 && _alt!=global::Antlr4.Runtime.Atn.ATN.INVALID_ALT_NUMBER ) {
-					if ( _alt==1 ) {
-						{
-						{
-						State = 156;
-						@operator();
-						State = 157;
-						expression();
-						}
-						} 
-					}
-					State = 163;
-					ErrorHandler.Sync(this);
-					_alt = Interpreter.AdaptivePredict(TokenStream,9,Context);
-				}
-				}
-				}
-				break;
-			case BRACKETS:
-				EnterOuterAlt(_localctx, 2);
-				{
-				{
-				State = 164;
-				Match(BRACKETS);
-				State = 165;
-				simpleExpression();
-				State = 171;
-				ErrorHandler.Sync(this);
-				_la = TokenStream.LA(1);
-				while ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << PLUS) | (1L << MINUS) | (1L << MULT) | (1L << DIV) | (1L << POW) | (1L << MOD))) != 0)) {
-					{
-					{
-					State = 166;
-					@operator();
-					State = 167;
-					expression();
-					}
-					}
-					State = 173;
-					ErrorHandler.Sync(this);
-					_la = TokenStream.LA(1);
-				}
-				State = 174;
-				Match(BRACKETE);
-				State = 180;
-				ErrorHandler.Sync(this);
-				_alt = Interpreter.AdaptivePredict(TokenStream,11,Context);
-				while ( _alt!=1 && _alt!=global::Antlr4.Runtime.Atn.ATN.INVALID_ALT_NUMBER ) {
-					if ( _alt==1+1 ) {
-						{
-						{
-						State = 175;
-						@operator();
-						State = 176;
-						expression();
-						}
-						} 
-					}
-					State = 182;
-					ErrorHandler.Sync(this);
-					_alt = Interpreter.AdaptivePredict(TokenStream,11,Context);
-				}
-				}
-				}
-				break;
-			default:
-				throw new NoViableAltException(this);
-			}
-		}
-		catch (RecognitionException re) {
-			_localctx.exception = re;
-			ErrorHandler.ReportError(this, re);
-			ErrorHandler.Recover(this, re);
-		}
-		finally {
-			ExitRule();
-		}
-		return _localctx;
-	}
-
 	public partial class BlockContext : ParserRuleContext {
 		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode CURLYS() { return GetToken(BoaScriptParser.CURLYS, 0); }
 		[System.Diagnostics.DebuggerNonUserCode] public StatementListContext statementList() {
 			return GetRuleContext<StatementListContext>(0);
 		}
 		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode CURLYE() { return GetToken(BoaScriptParser.CURLYE, 0); }
-		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode END_LINE() { return GetToken(BoaScriptParser.END_LINE, 0); }
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode[] END_LINE() { return GetTokens(BoaScriptParser.END_LINE); }
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode END_LINE(int i) {
+			return GetToken(BoaScriptParser.END_LINE, i);
+		}
 		public BlockContext(ParserRuleContext parent, int invokingState)
 			: base(parent, invokingState)
 		{
@@ -1393,27 +1323,37 @@ public partial class BoaScriptParser : Parser {
 	[RuleVersion(0)]
 	public BlockContext block() {
 		BlockContext _localctx = new BlockContext(Context, State);
-		EnterRule(_localctx, 38, RULE_block);
+		EnterRule(_localctx, 36, RULE_block);
 		int _la;
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 186;
+			State = 169;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			if (_la==END_LINE) {
 				{
-				State = 185;
+				State = 168;
 				Match(END_LINE);
 				}
 			}
 
-			State = 188;
+			State = 171;
 			Match(CURLYS);
-			State = 189;
+			State = 172;
 			statementList();
-			State = 190;
+			State = 173;
 			Match(CURLYE);
+			State = 175;
+			ErrorHandler.Sync(this);
+			switch ( Interpreter.AdaptivePredict(TokenStream,13,Context) ) {
+			case 1:
+				{
+				State = 174;
+				Match(END_LINE);
+				}
+				break;
+			}
 			}
 		}
 		catch (RecognitionException re) {
@@ -1439,8 +1379,8 @@ public partial class BoaScriptParser : Parser {
 		[System.Diagnostics.DebuggerNonUserCode] public StatementContext statement() {
 			return GetRuleContext<StatementContext>(0);
 		}
-		[System.Diagnostics.DebuggerNonUserCode] public ConditionContext condition() {
-			return GetRuleContext<ConditionContext>(0);
+		[System.Diagnostics.DebuggerNonUserCode] public ExpressionContext expression() {
+			return GetRuleContext<ExpressionContext>(0);
 		}
 		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode BOOLEAN() { return GetToken(BoaScriptParser.BOOLEAN, 0); }
 		public ForStatementContext(ParserRuleContext parent, int invokingState)
@@ -1459,43 +1399,43 @@ public partial class BoaScriptParser : Parser {
 	[RuleVersion(0)]
 	public ForStatementContext forStatement() {
 		ForStatementContext _localctx = new ForStatementContext(Context, State);
-		EnterRule(_localctx, 40, RULE_forStatement);
+		EnterRule(_localctx, 38, RULE_forStatement);
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 192;
+			State = 177;
 			Match(T__1);
-			State = 193;
+			State = 178;
 			Match(BRACKETS);
 			{
-			State = 194;
+			State = 179;
 			variableDeclaration();
-			State = 195;
+			State = 180;
 			Match(T__2);
-			State = 198;
+			State = 183;
 			ErrorHandler.Sync(this);
 			switch ( Interpreter.AdaptivePredict(TokenStream,14,Context) ) {
 			case 1:
 				{
-				State = 196;
-				condition();
+				State = 181;
+				expression(0);
 				}
 				break;
 			case 2:
 				{
-				State = 197;
+				State = 182;
 				Match(BOOLEAN);
 				}
 				break;
 			}
-			State = 200;
+			State = 185;
 			Match(T__2);
-			State = 201;
+			State = 186;
 			statement();
 			}
-			State = 203;
+			State = 188;
 			Match(BRACKETE);
-			State = 204;
+			State = 189;
 			block();
 			}
 		}
@@ -1512,9 +1452,10 @@ public partial class BoaScriptParser : Parser {
 
 	public partial class WhileStatementContext : ParserRuleContext {
 		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode BRACKETS() { return GetToken(BoaScriptParser.BRACKETS, 0); }
-		[System.Diagnostics.DebuggerNonUserCode] public ConditionContext condition() {
-			return GetRuleContext<ConditionContext>(0);
+		[System.Diagnostics.DebuggerNonUserCode] public ExpressionContext expression() {
+			return GetRuleContext<ExpressionContext>(0);
 		}
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode BOOLEAN() { return GetToken(BoaScriptParser.BOOLEAN, 0); }
 		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode BRACKETE() { return GetToken(BoaScriptParser.BRACKETE, 0); }
 		[System.Diagnostics.DebuggerNonUserCode] public BlockContext block() {
 			return GetRuleContext<BlockContext>(0);
@@ -1535,36 +1476,30 @@ public partial class BoaScriptParser : Parser {
 	[RuleVersion(0)]
 	public WhileStatementContext whileStatement() {
 		WhileStatementContext _localctx = new WhileStatementContext(Context, State);
-		EnterRule(_localctx, 42, RULE_whileStatement);
+		EnterRule(_localctx, 40, RULE_whileStatement);
 		try {
-			State = 213;
+			State = 197;
 			ErrorHandler.Sync(this);
 			switch (TokenStream.LA(1)) {
 			case T__3:
 				EnterOuterAlt(_localctx, 1);
 				{
-				State = 206;
+				State = 191;
 				Match(T__3);
-				State = 207;
+				State = 192;
 				Match(BRACKETS);
-				State = 208;
-				condition();
+				State = 193;
+				expression(0);
 				}
 				break;
 			case BOOLEAN:
-			case NULL:
-			case CHAR:
-			case STRING:
-			case FLOAT:
-			case INT:
-			case ID:
 				EnterOuterAlt(_localctx, 2);
 				{
-				State = 209;
-				condition();
-				State = 210;
+				State = 194;
+				Match(BOOLEAN);
+				State = 195;
 				Match(BRACKETE);
-				State = 211;
+				State = 196;
 				block();
 				}
 				break;
@@ -1588,8 +1523,8 @@ public partial class BoaScriptParser : Parser {
 			return GetRuleContext<BlockContext>(0);
 		}
 		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode BRACKETS() { return GetToken(BoaScriptParser.BRACKETS, 0); }
-		[System.Diagnostics.DebuggerNonUserCode] public ConditionContext condition() {
-			return GetRuleContext<ConditionContext>(0);
+		[System.Diagnostics.DebuggerNonUserCode] public ExpressionContext expression() {
+			return GetRuleContext<ExpressionContext>(0);
 		}
 		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode BOOLEAN() { return GetToken(BoaScriptParser.BOOLEAN, 0); }
 		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode BRACKETE() { return GetToken(BoaScriptParser.BRACKETE, 0); }
@@ -1609,32 +1544,32 @@ public partial class BoaScriptParser : Parser {
 	[RuleVersion(0)]
 	public DowhileStatementContext dowhileStatement() {
 		DowhileStatementContext _localctx = new DowhileStatementContext(Context, State);
-		EnterRule(_localctx, 44, RULE_dowhileStatement);
+		EnterRule(_localctx, 42, RULE_dowhileStatement);
 		try {
-			State = 223;
+			State = 207;
 			ErrorHandler.Sync(this);
 			switch (TokenStream.LA(1)) {
 			case T__4:
 				EnterOuterAlt(_localctx, 1);
 				{
-				State = 215;
+				State = 199;
 				Match(T__4);
-				State = 216;
+				State = 200;
 				block();
-				State = 217;
+				State = 201;
 				Match(T__3);
-				State = 218;
+				State = 202;
 				Match(BRACKETS);
-				State = 219;
-				condition();
+				State = 203;
+				expression(0);
 				}
 				break;
 			case BOOLEAN:
 				EnterOuterAlt(_localctx, 2);
 				{
-				State = 221;
+				State = 205;
 				Match(BOOLEAN);
-				State = 222;
+				State = 206;
 				Match(BRACKETE);
 				}
 				break;
@@ -1655,14 +1590,14 @@ public partial class BoaScriptParser : Parser {
 
 	public partial class IfStatementContext : ParserRuleContext {
 		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode BRACKETS() { return GetToken(BoaScriptParser.BRACKETS, 0); }
-		[System.Diagnostics.DebuggerNonUserCode] public ConditionContext condition() {
-			return GetRuleContext<ConditionContext>(0);
-		}
-		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode BOOLEAN() { return GetToken(BoaScriptParser.BOOLEAN, 0); }
 		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode BRACKETE() { return GetToken(BoaScriptParser.BRACKETE, 0); }
 		[System.Diagnostics.DebuggerNonUserCode] public BlockContext block() {
 			return GetRuleContext<BlockContext>(0);
 		}
+		[System.Diagnostics.DebuggerNonUserCode] public ExpressionContext expression() {
+			return GetRuleContext<ExpressionContext>(0);
+		}
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode BOOLEAN() { return GetToken(BoaScriptParser.BOOLEAN, 0); }
 		[System.Diagnostics.DebuggerNonUserCode] public ElseifStatementContext elseifStatement() {
 			return GetRuleContext<ElseifStatementContext>(0);
 		}
@@ -1685,51 +1620,68 @@ public partial class BoaScriptParser : Parser {
 	[RuleVersion(0)]
 	public IfStatementContext ifStatement() {
 		IfStatementContext _localctx = new IfStatementContext(Context, State);
-		EnterRule(_localctx, 46, RULE_ifStatement);
+		EnterRule(_localctx, 44, RULE_ifStatement);
 		try {
-			State = 235;
+			EnterOuterAlt(_localctx, 1);
+			{
+			State = 209;
+			Match(T__5);
+			State = 210;
+			Match(BRACKETS);
+			State = 213;
+			ErrorHandler.Sync(this);
+			switch ( Interpreter.AdaptivePredict(TokenStream,17,Context) ) {
+			case 1:
+				{
+				State = 211;
+				expression(0);
+				}
+				break;
+			case 2:
+				{
+				State = 212;
+				Match(BOOLEAN);
+				}
+				break;
+			}
+			State = 215;
+			Match(BRACKETE);
+			State = 216;
+			block();
+			State = 219;
 			ErrorHandler.Sync(this);
 			switch (TokenStream.LA(1)) {
-			case T__5:
-				EnterOuterAlt(_localctx, 1);
+			case T__6:
 				{
-				State = 225;
-				Match(T__5);
-				State = 226;
-				Match(BRACKETS);
-				State = 227;
-				condition();
+				State = 217;
+				elseifStatement();
 				}
 				break;
-			case BOOLEAN:
-				EnterOuterAlt(_localctx, 2);
+			case T__7:
 				{
-				State = 228;
-				Match(BOOLEAN);
-				State = 229;
-				Match(BRACKETE);
-				State = 230;
-				block();
-				State = 233;
-				ErrorHandler.Sync(this);
-				switch ( Interpreter.AdaptivePredict(TokenStream,17,Context) ) {
-				case 1:
-					{
-					State = 231;
-					elseifStatement();
-					}
-					break;
-				case 2:
-					{
-					State = 232;
-					elseStatement();
-					}
-					break;
+				State = 218;
+				elseStatement();
 				}
-				}
+				break;
+			case Eof:
+			case T__1:
+			case T__3:
+			case T__4:
+			case T__5:
+			case T__8:
+			case T__9:
+			case T__10:
+			case T__11:
+			case VAR:
+			case CURLYE:
+			case BRACKETE:
+			case END_LINE:
+			case BOOLEAN:
+			case ID:
 				break;
 			default:
-				throw new NoViableAltException(this);
+				break;
+			}
 			}
 		}
 		catch (RecognitionException re) {
@@ -1745,14 +1697,14 @@ public partial class BoaScriptParser : Parser {
 
 	public partial class ElseifStatementContext : ParserRuleContext {
 		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode BRACKETS() { return GetToken(BoaScriptParser.BRACKETS, 0); }
-		[System.Diagnostics.DebuggerNonUserCode] public ConditionContext condition() {
-			return GetRuleContext<ConditionContext>(0);
-		}
-		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode BOOLEAN() { return GetToken(BoaScriptParser.BOOLEAN, 0); }
 		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode BRACKETE() { return GetToken(BoaScriptParser.BRACKETE, 0); }
 		[System.Diagnostics.DebuggerNonUserCode] public BlockContext block() {
 			return GetRuleContext<BlockContext>(0);
 		}
+		[System.Diagnostics.DebuggerNonUserCode] public ExpressionContext expression() {
+			return GetRuleContext<ExpressionContext>(0);
+		}
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode BOOLEAN() { return GetToken(BoaScriptParser.BOOLEAN, 0); }
 		[System.Diagnostics.DebuggerNonUserCode] public ElseifStatementContext elseifStatement() {
 			return GetRuleContext<ElseifStatementContext>(0);
 		}
@@ -1775,51 +1727,68 @@ public partial class BoaScriptParser : Parser {
 	[RuleVersion(0)]
 	public ElseifStatementContext elseifStatement() {
 		ElseifStatementContext _localctx = new ElseifStatementContext(Context, State);
-		EnterRule(_localctx, 48, RULE_elseifStatement);
+		EnterRule(_localctx, 46, RULE_elseifStatement);
 		try {
-			State = 247;
+			EnterOuterAlt(_localctx, 1);
+			{
+			State = 221;
+			Match(T__6);
+			State = 222;
+			Match(BRACKETS);
+			State = 225;
+			ErrorHandler.Sync(this);
+			switch ( Interpreter.AdaptivePredict(TokenStream,19,Context) ) {
+			case 1:
+				{
+				State = 223;
+				expression(0);
+				}
+				break;
+			case 2:
+				{
+				State = 224;
+				Match(BOOLEAN);
+				}
+				break;
+			}
+			State = 227;
+			Match(BRACKETE);
+			State = 228;
+			block();
+			State = 231;
 			ErrorHandler.Sync(this);
 			switch (TokenStream.LA(1)) {
 			case T__6:
-				EnterOuterAlt(_localctx, 1);
 				{
-				State = 237;
-				Match(T__6);
-				State = 238;
-				Match(BRACKETS);
-				State = 239;
-				condition();
+				State = 229;
+				elseifStatement();
 				}
 				break;
-			case BOOLEAN:
-				EnterOuterAlt(_localctx, 2);
+			case T__7:
 				{
-				State = 240;
-				Match(BOOLEAN);
-				State = 241;
-				Match(BRACKETE);
-				State = 242;
-				block();
-				State = 245;
-				ErrorHandler.Sync(this);
-				switch ( Interpreter.AdaptivePredict(TokenStream,19,Context) ) {
-				case 1:
-					{
-					State = 243;
-					elseifStatement();
-					}
-					break;
-				case 2:
-					{
-					State = 244;
-					elseStatement();
-					}
-					break;
+				State = 230;
+				elseStatement();
 				}
-				}
+				break;
+			case Eof:
+			case T__1:
+			case T__3:
+			case T__4:
+			case T__5:
+			case T__8:
+			case T__9:
+			case T__10:
+			case T__11:
+			case VAR:
+			case CURLYE:
+			case BRACKETE:
+			case END_LINE:
+			case BOOLEAN:
+			case ID:
 				break;
 			default:
-				throw new NoViableAltException(this);
+				break;
+			}
 			}
 		}
 		catch (RecognitionException re) {
@@ -1853,13 +1822,13 @@ public partial class BoaScriptParser : Parser {
 	[RuleVersion(0)]
 	public ElseStatementContext elseStatement() {
 		ElseStatementContext _localctx = new ElseStatementContext(Context, State);
-		EnterRule(_localctx, 50, RULE_elseStatement);
+		EnterRule(_localctx, 48, RULE_elseStatement);
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 249;
+			State = 233;
 			Match(T__7);
-			State = 250;
+			State = 234;
 			block();
 			}
 		}
@@ -1892,13 +1861,13 @@ public partial class BoaScriptParser : Parser {
 	[RuleVersion(0)]
 	public ImportStatementContext importStatement() {
 		ImportStatementContext _localctx = new ImportStatementContext(Context, State);
-		EnterRule(_localctx, 52, RULE_importStatement);
+		EnterRule(_localctx, 50, RULE_importStatement);
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 252;
+			State = 236;
 			Match(T__8);
-			State = 253;
+			State = 237;
 			Match(STRING);
 			}
 		}
@@ -1936,22 +1905,22 @@ public partial class BoaScriptParser : Parser {
 	[RuleVersion(0)]
 	public ParameterContext parameter() {
 		ParameterContext _localctx = new ParameterContext(Context, State);
-		EnterRule(_localctx, 54, RULE_parameter);
+		EnterRule(_localctx, 52, RULE_parameter);
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 257;
+			State = 241;
 			ErrorHandler.Sync(this);
 			switch (TokenStream.LA(1)) {
 			case VAR:
 				{
-				State = 255;
+				State = 239;
 				variableDeclaration();
 				}
 				break;
 			case ID:
 				{
-				State = 256;
+				State = 240;
 				assignStatement();
 				}
 				break;
@@ -2000,36 +1969,36 @@ public partial class BoaScriptParser : Parser {
 	[RuleVersion(0)]
 	public FunctionStatementContext functionStatement() {
 		FunctionStatementContext _localctx = new FunctionStatementContext(Context, State);
-		EnterRule(_localctx, 56, RULE_functionStatement);
+		EnterRule(_localctx, 54, RULE_functionStatement);
 		try {
 			int _alt;
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 259;
+			State = 243;
 			Match(T__9);
-			State = 260;
+			State = 244;
 			Match(ID);
-			State = 261;
+			State = 245;
 			Match(BRACKETS);
-			State = 265;
+			State = 249;
 			ErrorHandler.Sync(this);
 			_alt = Interpreter.AdaptivePredict(TokenStream,22,Context);
 			while ( _alt!=1 && _alt!=global::Antlr4.Runtime.Atn.ATN.INVALID_ALT_NUMBER ) {
 				if ( _alt==1+1 ) {
 					{
 					{
-					State = 262;
+					State = 246;
 					parameter();
 					}
 					} 
 				}
-				State = 267;
+				State = 251;
 				ErrorHandler.Sync(this);
 				_alt = Interpreter.AdaptivePredict(TokenStream,22,Context);
 			}
-			State = 268;
+			State = 252;
 			Match(BRACKETE);
-			State = 269;
+			State = 253;
 			block();
 			}
 		}
@@ -2065,15 +2034,15 @@ public partial class BoaScriptParser : Parser {
 	[RuleVersion(0)]
 	public ClassStatementContext classStatement() {
 		ClassStatementContext _localctx = new ClassStatementContext(Context, State);
-		EnterRule(_localctx, 58, RULE_classStatement);
+		EnterRule(_localctx, 56, RULE_classStatement);
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 271;
+			State = 255;
 			Match(T__10);
-			State = 272;
+			State = 256;
 			Match(ID);
-			State = 273;
+			State = 257;
 			block();
 			}
 		}
@@ -2113,31 +2082,31 @@ public partial class BoaScriptParser : Parser {
 	[RuleVersion(0)]
 	public PrintStatementContext printStatement() {
 		PrintStatementContext _localctx = new PrintStatementContext(Context, State);
-		EnterRule(_localctx, 60, RULE_printStatement);
+		EnterRule(_localctx, 58, RULE_printStatement);
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 275;
+			State = 259;
 			Match(T__11);
-			State = 276;
+			State = 260;
 			Match(BRACKETS);
-			State = 279;
+			State = 263;
 			ErrorHandler.Sync(this);
 			switch ( Interpreter.AdaptivePredict(TokenStream,23,Context) ) {
 			case 1:
 				{
-				State = 277;
+				State = 261;
 				varName();
 				}
 				break;
 			case 2:
 				{
-				State = 278;
+				State = 262;
 				allData();
 				}
 				break;
 			}
-			State = 281;
+			State = 265;
 			Match(BRACKETE);
 			}
 		}
@@ -2152,9 +2121,23 @@ public partial class BoaScriptParser : Parser {
 		return _localctx;
 	}
 
+	public override bool Sempred(RuleContext _localctx, int ruleIndex, int predIndex) {
+		switch (ruleIndex) {
+		case 4: return expression_sempred((ExpressionContext)_localctx, predIndex);
+		}
+		return true;
+	}
+	private bool expression_sempred(ExpressionContext _localctx, int predIndex) {
+		switch (predIndex) {
+		case 0: return Precpred(Context, 4);
+		case 1: return Precpred(Context, 3);
+		}
+		return true;
+	}
+
 	private static char[] _serializedATN = {
 		'\x3', '\x608B', '\xA72A', '\x8133', '\xB9ED', '\x417C', '\x3BE7', '\x7786', 
-		'\x5964', '\x3', '\x30', '\x11E', '\x4', '\x2', '\t', '\x2', '\x4', '\x3', 
+		'\x5964', '\x3', '\x30', '\x10E', '\x4', '\x2', '\t', '\x2', '\x4', '\x3', 
 		'\t', '\x3', '\x4', '\x4', '\t', '\x4', '\x4', '\x5', '\t', '\x5', '\x4', 
 		'\x6', '\t', '\x6', '\x4', '\a', '\t', '\a', '\x4', '\b', '\t', '\b', 
 		'\x4', '\t', '\t', '\t', '\x4', '\n', '\t', '\n', '\x4', '\v', '\t', '\v', 
@@ -2165,232 +2148,218 @@ public partial class BoaScriptParser : Parser {
 		'\x16', '\t', '\x16', '\x4', '\x17', '\t', '\x17', '\x4', '\x18', '\t', 
 		'\x18', '\x4', '\x19', '\t', '\x19', '\x4', '\x1A', '\t', '\x1A', '\x4', 
 		'\x1B', '\t', '\x1B', '\x4', '\x1C', '\t', '\x1C', '\x4', '\x1D', '\t', 
-		'\x1D', '\x4', '\x1E', '\t', '\x1E', '\x4', '\x1F', '\t', '\x1F', '\x4', 
-		' ', '\t', ' ', '\x3', '\x2', '\x3', '\x2', '\x3', '\x3', '\a', '\x3', 
-		'\x44', '\n', '\x3', '\f', '\x3', '\xE', '\x3', 'G', '\v', '\x3', '\x3', 
-		'\x4', '\x3', '\x4', '\x3', '\x5', '\x3', '\x5', '\x3', '\x6', '\x3', 
-		'\x6', '\x3', '\x6', '\x3', '\x6', '\x3', '\a', '\x3', '\a', '\x3', '\a', 
-		'\x3', '\a', '\x3', '\b', '\x3', '\b', '\x3', '\b', '\x3', '\b', '\x3', 
-		'\b', '\x3', '\t', '\x3', '\t', '\x3', '\t', '\x3', '\t', '\x3', '\t', 
-		'\x3', '\t', '\x5', '\t', '`', '\n', '\t', '\x3', '\n', '\x3', '\n', '\x3', 
-		'\v', '\x3', '\v', '\x3', '\v', '\x3', '\v', '\x3', '\v', '\x3', '\v', 
-		'\x3', '\v', '\x5', '\v', 'k', '\n', '\v', '\x3', '\f', '\x3', '\f', '\x3', 
+		'\x1D', '\x4', '\x1E', '\t', '\x1E', '\x4', '\x1F', '\t', '\x1F', '\x3', 
+		'\x2', '\x3', '\x2', '\x3', '\x3', '\a', '\x3', '\x42', '\n', '\x3', '\f', 
+		'\x3', '\xE', '\x3', '\x45', '\v', '\x3', '\x3', '\x4', '\x3', '\x4', 
+		'\x3', '\x5', '\x3', '\x5', '\x3', '\x6', '\x3', '\x6', '\x3', '\x6', 
+		'\x3', '\x6', '\x3', '\x6', '\x3', '\x6', '\x5', '\x6', 'Q', '\n', '\x6', 
+		'\x3', '\x6', '\x3', '\x6', '\x3', '\x6', '\x3', '\x6', '\x3', '\x6', 
+		'\x3', '\x6', '\x3', '\x6', '\x3', '\x6', '\a', '\x6', '[', '\n', '\x6', 
+		'\f', '\x6', '\xE', '\x6', '^', '\v', '\x6', '\x3', '\a', '\x3', '\a', 
+		'\x3', '\a', '\x3', '\a', '\x3', '\b', '\x3', '\b', '\x3', '\b', '\x3', 
+		'\b', '\x3', '\b', '\x3', '\t', '\x3', '\t', '\x3', '\t', '\x3', '\t', 
+		'\x3', '\t', '\x3', '\t', '\x5', '\t', 'o', '\n', '\t', '\x3', '\n', '\x3', 
+		'\n', '\x3', '\v', '\x3', '\v', '\x3', '\v', '\x3', '\v', '\x3', '\v', 
+		'\x3', '\v', '\x3', '\v', '\x5', '\v', 'z', '\n', '\v', '\x3', '\f', '\x3', 
 		'\f', '\x3', '\f', '\x3', '\f', '\x3', '\f', '\x3', '\f', '\x3', '\f', 
-		'\x3', '\f', '\x3', '\f', '\x5', '\f', 'w', '\n', '\f', '\x3', '\r', '\x3', 
-		'\r', '\x3', '\r', '\x3', '\r', '\x3', '\r', '\x5', '\r', '~', '\n', '\r', 
+		'\x3', '\f', '\x5', '\f', '\x84', '\n', '\f', '\x3', '\r', '\x3', '\r', 
+		'\x3', '\r', '\x3', '\r', '\x3', '\r', '\x5', '\r', '\x8B', '\n', '\r', 
 		'\x3', '\r', '\x3', '\r', '\x3', '\xE', '\x3', '\xE', '\x3', '\xF', '\x3', 
-		'\xF', '\x3', '\xF', '\x3', '\xF', '\x5', '\xF', '\x88', '\n', '\xF', 
-		'\x3', '\xF', '\x3', '\xF', '\x5', '\xF', '\x8C', '\n', '\xF', '\x3', 
+		'\xF', '\x3', '\xF', '\x3', '\xF', '\x5', '\xF', '\x95', '\n', '\xF', 
+		'\x3', '\xF', '\x3', '\xF', '\x5', '\xF', '\x99', '\n', '\xF', '\x3', 
 		'\x10', '\x3', '\x10', '\x3', '\x10', '\x3', '\x10', '\x3', '\x11', '\x3', 
-		'\x11', '\x3', '\x11', '\x3', '\x11', '\x5', '\x11', '\x96', '\n', '\x11', 
+		'\x11', '\x3', '\x11', '\x3', '\x11', '\x5', '\x11', '\xA3', '\n', '\x11', 
 		'\x3', '\x12', '\x3', '\x12', '\x3', '\x13', '\x3', '\x13', '\x5', '\x13', 
-		'\x9C', '\n', '\x13', '\x3', '\x14', '\x3', '\x14', '\x3', '\x14', '\x3', 
-		'\x14', '\a', '\x14', '\xA2', '\n', '\x14', '\f', '\x14', '\xE', '\x14', 
-		'\xA5', '\v', '\x14', '\x3', '\x14', '\x3', '\x14', '\x3', '\x14', '\x3', 
-		'\x14', '\x3', '\x14', '\a', '\x14', '\xAC', '\n', '\x14', '\f', '\x14', 
-		'\xE', '\x14', '\xAF', '\v', '\x14', '\x3', '\x14', '\x3', '\x14', '\x3', 
-		'\x14', '\x3', '\x14', '\a', '\x14', '\xB5', '\n', '\x14', '\f', '\x14', 
-		'\xE', '\x14', '\xB8', '\v', '\x14', '\x5', '\x14', '\xBA', '\n', '\x14', 
-		'\x3', '\x15', '\x5', '\x15', '\xBD', '\n', '\x15', '\x3', '\x15', '\x3', 
-		'\x15', '\x3', '\x15', '\x3', '\x15', '\x3', '\x16', '\x3', '\x16', '\x3', 
-		'\x16', '\x3', '\x16', '\x3', '\x16', '\x3', '\x16', '\x5', '\x16', '\xC9', 
-		'\n', '\x16', '\x3', '\x16', '\x3', '\x16', '\x3', '\x16', '\x3', '\x16', 
-		'\x3', '\x16', '\x3', '\x16', '\x3', '\x17', '\x3', '\x17', '\x3', '\x17', 
-		'\x3', '\x17', '\x3', '\x17', '\x3', '\x17', '\x3', '\x17', '\x5', '\x17', 
-		'\xD8', '\n', '\x17', '\x3', '\x18', '\x3', '\x18', '\x3', '\x18', '\x3', 
-		'\x18', '\x3', '\x18', '\x3', '\x18', '\x3', '\x18', '\x3', '\x18', '\x5', 
-		'\x18', '\xE2', '\n', '\x18', '\x3', '\x19', '\x3', '\x19', '\x3', '\x19', 
-		'\x3', '\x19', '\x3', '\x19', '\x3', '\x19', '\x3', '\x19', '\x3', '\x19', 
-		'\x5', '\x19', '\xEC', '\n', '\x19', '\x5', '\x19', '\xEE', '\n', '\x19', 
-		'\x3', '\x1A', '\x3', '\x1A', '\x3', '\x1A', '\x3', '\x1A', '\x3', '\x1A', 
-		'\x3', '\x1A', '\x3', '\x1A', '\x3', '\x1A', '\x5', '\x1A', '\xF8', '\n', 
-		'\x1A', '\x5', '\x1A', '\xFA', '\n', '\x1A', '\x3', '\x1B', '\x3', '\x1B', 
-		'\x3', '\x1B', '\x3', '\x1C', '\x3', '\x1C', '\x3', '\x1C', '\x3', '\x1D', 
-		'\x3', '\x1D', '\x5', '\x1D', '\x104', '\n', '\x1D', '\x3', '\x1E', '\x3', 
-		'\x1E', '\x3', '\x1E', '\x3', '\x1E', '\a', '\x1E', '\x10A', '\n', '\x1E', 
-		'\f', '\x1E', '\xE', '\x1E', '\x10D', '\v', '\x1E', '\x3', '\x1E', '\x3', 
-		'\x1E', '\x3', '\x1E', '\x3', '\x1F', '\x3', '\x1F', '\x3', '\x1F', '\x3', 
-		'\x1F', '\x3', ' ', '\x3', ' ', '\x3', ' ', '\x3', ' ', '\x5', ' ', '\x11A', 
-		'\n', ' ', '\x3', ' ', '\x3', ' ', '\x3', ' ', '\x4', '\xB6', '\x10B', 
-		'\x2', '!', '\x2', '\x4', '\x6', '\b', '\n', '\f', '\xE', '\x10', '\x12', 
-		'\x14', '\x16', '\x18', '\x1A', '\x1C', '\x1E', ' ', '\"', '$', '&', '(', 
-		'*', ',', '.', '\x30', '\x32', '\x34', '\x36', '\x38', ':', '<', '>', 
-		'\x2', '\x5', '\x3', '\x2', '\xF', '\x14', '\x3', '\x2', '\x16', '\x1B', 
-		'\x3', '\x2', ')', '.', '\x2', '\x12D', '\x2', '@', '\x3', '\x2', '\x2', 
-		'\x2', '\x4', '\x45', '\x3', '\x2', '\x2', '\x2', '\x6', 'H', '\x3', '\x2', 
-		'\x2', '\x2', '\b', 'J', '\x3', '\x2', '\x2', '\x2', '\n', 'L', '\x3', 
-		'\x2', '\x2', '\x2', '\f', 'P', '\x3', '\x2', '\x2', '\x2', '\xE', 'T', 
-		'\x3', '\x2', '\x2', '\x2', '\x10', '_', '\x3', '\x2', '\x2', '\x2', '\x12', 
-		'\x61', '\x3', '\x2', '\x2', '\x2', '\x14', 'j', '\x3', '\x2', '\x2', 
-		'\x2', '\x16', 'v', '\x3', '\x2', '\x2', '\x2', '\x18', '}', '\x3', '\x2', 
-		'\x2', '\x2', '\x1A', '\x81', '\x3', '\x2', '\x2', '\x2', '\x1C', '\x83', 
-		'\x3', '\x2', '\x2', '\x2', '\x1E', '\x8D', '\x3', '\x2', '\x2', '\x2', 
-		' ', '\x91', '\x3', '\x2', '\x2', '\x2', '\"', '\x97', '\x3', '\x2', '\x2', 
-		'\x2', '$', '\x9B', '\x3', '\x2', '\x2', '\x2', '&', '\xB9', '\x3', '\x2', 
-		'\x2', '\x2', '(', '\xBC', '\x3', '\x2', '\x2', '\x2', '*', '\xC2', '\x3', 
-		'\x2', '\x2', '\x2', ',', '\xD7', '\x3', '\x2', '\x2', '\x2', '.', '\xE1', 
-		'\x3', '\x2', '\x2', '\x2', '\x30', '\xED', '\x3', '\x2', '\x2', '\x2', 
-		'\x32', '\xF9', '\x3', '\x2', '\x2', '\x2', '\x34', '\xFB', '\x3', '\x2', 
-		'\x2', '\x2', '\x36', '\xFE', '\x3', '\x2', '\x2', '\x2', '\x38', '\x103', 
-		'\x3', '\x2', '\x2', '\x2', ':', '\x105', '\x3', '\x2', '\x2', '\x2', 
-		'<', '\x111', '\x3', '\x2', '\x2', '\x2', '>', '\x115', '\x3', '\x2', 
-		'\x2', '\x2', '@', '\x41', '\x5', '\x4', '\x3', '\x2', '\x41', '\x3', 
-		'\x3', '\x2', '\x2', '\x2', '\x42', '\x44', '\x5', '\x16', '\f', '\x2', 
-		'\x43', '\x42', '\x3', '\x2', '\x2', '\x2', '\x44', 'G', '\x3', '\x2', 
-		'\x2', '\x2', '\x45', '\x43', '\x3', '\x2', '\x2', '\x2', '\x45', '\x46', 
-		'\x3', '\x2', '\x2', '\x2', '\x46', '\x5', '\x3', '\x2', '\x2', '\x2', 
-		'G', '\x45', '\x3', '\x2', '\x2', '\x2', 'H', 'I', '\t', '\x2', '\x2', 
-		'\x2', 'I', '\a', '\x3', '\x2', '\x2', '\x2', 'J', 'K', '\t', '\x3', '\x2', 
-		'\x2', 'K', '\t', '\x3', '\x2', '\x2', '\x2', 'L', 'M', '\x5', '$', '\x13', 
-		'\x2', 'M', 'N', '\x5', '\b', '\x5', '\x2', 'N', 'O', '\x5', '$', '\x13', 
-		'\x2', 'O', '\v', '\x3', '\x2', '\x2', '\x2', 'P', 'Q', '\a', '!', '\x2', 
-		'\x2', 'Q', 'R', '\x5', '\x10', '\t', '\x2', 'R', 'S', '\a', '\"', '\x2', 
-		'\x2', 'S', '\r', '\x3', '\x2', '\x2', '\x2', 'T', 'U', '\x5', '\x12', 
-		'\n', '\x2', 'U', 'V', '\a', '!', '\x2', '\x2', 'V', 'W', '\x5', '&', 
-		'\x14', '\x2', 'W', 'X', '\a', '\"', '\x2', '\x2', 'X', '\xF', '\x3', 
-		'\x2', '\x2', '\x2', 'Y', '`', '\a', '$', '\x2', '\x2', 'Z', '`', '\a', 
-		'%', '\x2', '\x2', '[', '`', '\a', '&', '\x2', '\x2', '\\', '`', '\a', 
-		'\'', '\x2', '\x2', ']', '`', '\a', '(', '\x2', '\x2', '^', '`', '\x5', 
-		'\f', '\a', '\x2', '_', 'Y', '\x3', '\x2', '\x2', '\x2', '_', 'Z', '\x3', 
-		'\x2', '\x2', '\x2', '_', '[', '\x3', '\x2', '\x2', '\x2', '_', '\\', 
-		'\x3', '\x2', '\x2', '\x2', '_', ']', '\x3', '\x2', '\x2', '\x2', '_', 
-		'^', '\x3', '\x2', '\x2', '\x2', '`', '\x11', '\x3', '\x2', '\x2', '\x2', 
-		'\x61', '\x62', '\a', '/', '\x2', '\x2', '\x62', '\x13', '\x3', '\x2', 
-		'\x2', '\x2', '\x63', 'k', '\a', ')', '\x2', '\x2', '\x64', 'k', '\a', 
-		'*', '\x2', '\x2', '\x65', 'k', '\a', '+', '\x2', '\x2', '\x66', 'k', 
-		'\a', ',', '\x2', '\x2', 'g', 'k', '\a', '-', '\x2', '\x2', 'h', 'k', 
-		'\a', '.', '\x2', '\x2', 'i', 'k', '\x5', '&', '\x14', '\x2', 'j', '\x63', 
-		'\x3', '\x2', '\x2', '\x2', 'j', '\x64', '\x3', '\x2', '\x2', '\x2', 'j', 
-		'\x65', '\x3', '\x2', '\x2', '\x2', 'j', '\x66', '\x3', '\x2', '\x2', 
-		'\x2', 'j', 'g', '\x3', '\x2', '\x2', '\x2', 'j', 'h', '\x3', '\x2', '\x2', 
-		'\x2', 'j', 'i', '\x3', '\x2', '\x2', '\x2', 'k', '\x15', '\x3', '\x2', 
-		'\x2', '\x2', 'l', 'w', '\x5', '\x18', '\r', '\x2', 'm', 'w', '\x5', ',', 
-		'\x17', '\x2', 'n', 'w', '\x5', '*', '\x16', '\x2', 'o', 'w', '\x5', '\x30', 
-		'\x19', '\x2', 'p', 'w', '\x5', '\x32', '\x1A', '\x2', 'q', 'w', '\x5', 
-		'\x34', '\x1B', '\x2', 'r', 'w', '\x5', ' ', '\x11', '\x2', 's', 'w', 
-		'\x5', ':', '\x1E', '\x2', 't', 'w', '\x5', '<', '\x1F', '\x2', 'u', 'w', 
-		'\x5', '\x1A', '\xE', '\x2', 'v', 'l', '\x3', '\x2', '\x2', '\x2', 'v', 
-		'm', '\x3', '\x2', '\x2', '\x2', 'v', 'n', '\x3', '\x2', '\x2', '\x2', 
-		'v', 'o', '\x3', '\x2', '\x2', '\x2', 'v', 'p', '\x3', '\x2', '\x2', '\x2', 
-		'v', 'q', '\x3', '\x2', '\x2', '\x2', 'v', 'r', '\x3', '\x2', '\x2', '\x2', 
-		'v', 's', '\x3', '\x2', '\x2', '\x2', 'v', 't', '\x3', '\x2', '\x2', '\x2', 
-		'v', 'u', '\x3', '\x2', '\x2', '\x2', 'w', '\x17', '\x3', '\x2', '\x2', 
-		'\x2', 'x', '~', '\x5', '\x1C', '\xF', '\x2', 'y', '~', '\x5', '\x1E', 
-		'\x10', '\x2', 'z', '~', '\x5', '.', '\x18', '\x2', '{', '~', '\x5', '\x36', 
-		'\x1C', '\x2', '|', '~', '\x5', '>', ' ', '\x2', '}', 'x', '\x3', '\x2', 
-		'\x2', '\x2', '}', 'y', '\x3', '\x2', '\x2', '\x2', '}', 'z', '\x3', '\x2', 
-		'\x2', '\x2', '}', '{', '\x3', '\x2', '\x2', '\x2', '}', '|', '\x3', '\x2', 
-		'\x2', '\x2', '~', '\x7F', '\x3', '\x2', '\x2', '\x2', '\x7F', '\x80', 
-		'\a', '#', '\x2', '\x2', '\x80', '\x19', '\x3', '\x2', '\x2', '\x2', '\x81', 
-		'\x82', '\a', '#', '\x2', '\x2', '\x82', '\x1B', '\x3', '\x2', '\x2', 
-		'\x2', '\x83', '\x84', '\a', '\x1C', '\x2', '\x2', '\x84', '\x87', '\x5', 
-		'\x12', '\n', '\x2', '\x85', '\x86', '\a', '\x3', '\x2', '\x2', '\x86', 
-		'\x88', '\x5', '\x10', '\t', '\x2', '\x87', '\x85', '\x3', '\x2', '\x2', 
-		'\x2', '\x87', '\x88', '\x3', '\x2', '\x2', '\x2', '\x88', '\x8B', '\x3', 
-		'\x2', '\x2', '\x2', '\x89', '\x8A', '\a', '\x15', '\x2', '\x2', '\x8A', 
-		'\x8C', '\x5', '&', '\x14', '\x2', '\x8B', '\x89', '\x3', '\x2', '\x2', 
-		'\x2', '\x8B', '\x8C', '\x3', '\x2', '\x2', '\x2', '\x8C', '\x1D', '\x3', 
-		'\x2', '\x2', '\x2', '\x8D', '\x8E', '\x5', '\x12', '\n', '\x2', '\x8E', 
-		'\x8F', '\a', '\x15', '\x2', '\x2', '\x8F', '\x90', '\x5', '&', '\x14', 
-		'\x2', '\x90', '\x1F', '\x3', '\x2', '\x2', '\x2', '\x91', '\x92', '\x5', 
-		'\x12', '\n', '\x2', '\x92', '\x95', '\x5', '\x6', '\x4', '\x2', '\x93', 
-		'\x96', '\x5', '\x12', '\n', '\x2', '\x94', '\x96', '\a', '.', '\x2', 
-		'\x2', '\x95', '\x93', '\x3', '\x2', '\x2', '\x2', '\x95', '\x94', '\x3', 
-		'\x2', '\x2', '\x2', '\x95', '\x96', '\x3', '\x2', '\x2', '\x2', '\x96', 
-		'!', '\x3', '\x2', '\x2', '\x2', '\x97', '\x98', '\t', '\x2', '\x2', '\x2', 
-		'\x98', '#', '\x3', '\x2', '\x2', '\x2', '\x99', '\x9C', '\x5', '\x12', 
-		'\n', '\x2', '\x9A', '\x9C', '\t', '\x4', '\x2', '\x2', '\x9B', '\x99', 
-		'\x3', '\x2', '\x2', '\x2', '\x9B', '\x9A', '\x3', '\x2', '\x2', '\x2', 
-		'\x9C', '%', '\x3', '\x2', '\x2', '\x2', '\x9D', '\xA3', '\x5', '$', '\x13', 
-		'\x2', '\x9E', '\x9F', '\x5', '\"', '\x12', '\x2', '\x9F', '\xA0', '\x5', 
-		'&', '\x14', '\x2', '\xA0', '\xA2', '\x3', '\x2', '\x2', '\x2', '\xA1', 
-		'\x9E', '\x3', '\x2', '\x2', '\x2', '\xA2', '\xA5', '\x3', '\x2', '\x2', 
-		'\x2', '\xA3', '\xA1', '\x3', '\x2', '\x2', '\x2', '\xA3', '\xA4', '\x3', 
-		'\x2', '\x2', '\x2', '\xA4', '\xBA', '\x3', '\x2', '\x2', '\x2', '\xA5', 
-		'\xA3', '\x3', '\x2', '\x2', '\x2', '\xA6', '\xA7', '\a', '\x1F', '\x2', 
-		'\x2', '\xA7', '\xAD', '\x5', '$', '\x13', '\x2', '\xA8', '\xA9', '\x5', 
-		'\"', '\x12', '\x2', '\xA9', '\xAA', '\x5', '&', '\x14', '\x2', '\xAA', 
-		'\xAC', '\x3', '\x2', '\x2', '\x2', '\xAB', '\xA8', '\x3', '\x2', '\x2', 
-		'\x2', '\xAC', '\xAF', '\x3', '\x2', '\x2', '\x2', '\xAD', '\xAB', '\x3', 
-		'\x2', '\x2', '\x2', '\xAD', '\xAE', '\x3', '\x2', '\x2', '\x2', '\xAE', 
-		'\xB0', '\x3', '\x2', '\x2', '\x2', '\xAF', '\xAD', '\x3', '\x2', '\x2', 
-		'\x2', '\xB0', '\xB6', '\a', ' ', '\x2', '\x2', '\xB1', '\xB2', '\x5', 
-		'\"', '\x12', '\x2', '\xB2', '\xB3', '\x5', '&', '\x14', '\x2', '\xB3', 
-		'\xB5', '\x3', '\x2', '\x2', '\x2', '\xB4', '\xB1', '\x3', '\x2', '\x2', 
-		'\x2', '\xB5', '\xB8', '\x3', '\x2', '\x2', '\x2', '\xB6', '\xB7', '\x3', 
-		'\x2', '\x2', '\x2', '\xB6', '\xB4', '\x3', '\x2', '\x2', '\x2', '\xB7', 
-		'\xBA', '\x3', '\x2', '\x2', '\x2', '\xB8', '\xB6', '\x3', '\x2', '\x2', 
-		'\x2', '\xB9', '\x9D', '\x3', '\x2', '\x2', '\x2', '\xB9', '\xA6', '\x3', 
-		'\x2', '\x2', '\x2', '\xBA', '\'', '\x3', '\x2', '\x2', '\x2', '\xBB', 
-		'\xBD', '\a', '#', '\x2', '\x2', '\xBC', '\xBB', '\x3', '\x2', '\x2', 
-		'\x2', '\xBC', '\xBD', '\x3', '\x2', '\x2', '\x2', '\xBD', '\xBE', '\x3', 
-		'\x2', '\x2', '\x2', '\xBE', '\xBF', '\a', '\x1D', '\x2', '\x2', '\xBF', 
-		'\xC0', '\x5', '\x4', '\x3', '\x2', '\xC0', '\xC1', '\a', '\x1E', '\x2', 
-		'\x2', '\xC1', ')', '\x3', '\x2', '\x2', '\x2', '\xC2', '\xC3', '\a', 
-		'\x4', '\x2', '\x2', '\xC3', '\xC4', '\a', '\x1F', '\x2', '\x2', '\xC4', 
-		'\xC5', '\x5', '\x1C', '\xF', '\x2', '\xC5', '\xC8', '\a', '\x5', '\x2', 
-		'\x2', '\xC6', '\xC9', '\x5', '\n', '\x6', '\x2', '\xC7', '\xC9', '\a', 
-		')', '\x2', '\x2', '\xC8', '\xC6', '\x3', '\x2', '\x2', '\x2', '\xC8', 
-		'\xC7', '\x3', '\x2', '\x2', '\x2', '\xC9', '\xCA', '\x3', '\x2', '\x2', 
-		'\x2', '\xCA', '\xCB', '\a', '\x5', '\x2', '\x2', '\xCB', '\xCC', '\x5', 
-		'\x16', '\f', '\x2', '\xCC', '\xCD', '\x3', '\x2', '\x2', '\x2', '\xCD', 
-		'\xCE', '\a', ' ', '\x2', '\x2', '\xCE', '\xCF', '\x5', '(', '\x15', '\x2', 
-		'\xCF', '+', '\x3', '\x2', '\x2', '\x2', '\xD0', '\xD1', '\a', '\x6', 
-		'\x2', '\x2', '\xD1', '\xD2', '\a', '\x1F', '\x2', '\x2', '\xD2', '\xD8', 
-		'\x5', '\n', '\x6', '\x2', '\xD3', '\xD4', '\x5', '\n', '\x6', '\x2', 
-		'\xD4', '\xD5', '\a', ' ', '\x2', '\x2', '\xD5', '\xD6', '\x5', '(', '\x15', 
-		'\x2', '\xD6', '\xD8', '\x3', '\x2', '\x2', '\x2', '\xD7', '\xD0', '\x3', 
-		'\x2', '\x2', '\x2', '\xD7', '\xD3', '\x3', '\x2', '\x2', '\x2', '\xD8', 
-		'-', '\x3', '\x2', '\x2', '\x2', '\xD9', '\xDA', '\a', '\a', '\x2', '\x2', 
-		'\xDA', '\xDB', '\x5', '(', '\x15', '\x2', '\xDB', '\xDC', '\a', '\x6', 
-		'\x2', '\x2', '\xDC', '\xDD', '\a', '\x1F', '\x2', '\x2', '\xDD', '\xDE', 
-		'\x5', '\n', '\x6', '\x2', '\xDE', '\xE2', '\x3', '\x2', '\x2', '\x2', 
-		'\xDF', '\xE0', '\a', ')', '\x2', '\x2', '\xE0', '\xE2', '\a', ' ', '\x2', 
-		'\x2', '\xE1', '\xD9', '\x3', '\x2', '\x2', '\x2', '\xE1', '\xDF', '\x3', 
-		'\x2', '\x2', '\x2', '\xE2', '/', '\x3', '\x2', '\x2', '\x2', '\xE3', 
-		'\xE4', '\a', '\b', '\x2', '\x2', '\xE4', '\xE5', '\a', '\x1F', '\x2', 
-		'\x2', '\xE5', '\xEE', '\x5', '\n', '\x6', '\x2', '\xE6', '\xE7', '\a', 
-		')', '\x2', '\x2', '\xE7', '\xE8', '\a', ' ', '\x2', '\x2', '\xE8', '\xEB', 
-		'\x5', '(', '\x15', '\x2', '\xE9', '\xEC', '\x5', '\x32', '\x1A', '\x2', 
-		'\xEA', '\xEC', '\x5', '\x34', '\x1B', '\x2', '\xEB', '\xE9', '\x3', '\x2', 
-		'\x2', '\x2', '\xEB', '\xEA', '\x3', '\x2', '\x2', '\x2', '\xEB', '\xEC', 
-		'\x3', '\x2', '\x2', '\x2', '\xEC', '\xEE', '\x3', '\x2', '\x2', '\x2', 
-		'\xED', '\xE3', '\x3', '\x2', '\x2', '\x2', '\xED', '\xE6', '\x3', '\x2', 
-		'\x2', '\x2', '\xEE', '\x31', '\x3', '\x2', '\x2', '\x2', '\xEF', '\xF0', 
-		'\a', '\t', '\x2', '\x2', '\xF0', '\xF1', '\a', '\x1F', '\x2', '\x2', 
-		'\xF1', '\xFA', '\x5', '\n', '\x6', '\x2', '\xF2', '\xF3', '\a', ')', 
-		'\x2', '\x2', '\xF3', '\xF4', '\a', ' ', '\x2', '\x2', '\xF4', '\xF7', 
-		'\x5', '(', '\x15', '\x2', '\xF5', '\xF8', '\x5', '\x32', '\x1A', '\x2', 
-		'\xF6', '\xF8', '\x5', '\x34', '\x1B', '\x2', '\xF7', '\xF5', '\x3', '\x2', 
-		'\x2', '\x2', '\xF7', '\xF6', '\x3', '\x2', '\x2', '\x2', '\xF7', '\xF8', 
-		'\x3', '\x2', '\x2', '\x2', '\xF8', '\xFA', '\x3', '\x2', '\x2', '\x2', 
-		'\xF9', '\xEF', '\x3', '\x2', '\x2', '\x2', '\xF9', '\xF2', '\x3', '\x2', 
-		'\x2', '\x2', '\xFA', '\x33', '\x3', '\x2', '\x2', '\x2', '\xFB', '\xFC', 
-		'\a', '\n', '\x2', '\x2', '\xFC', '\xFD', '\x5', '(', '\x15', '\x2', '\xFD', 
-		'\x35', '\x3', '\x2', '\x2', '\x2', '\xFE', '\xFF', '\a', '\v', '\x2', 
-		'\x2', '\xFF', '\x100', '\a', ',', '\x2', '\x2', '\x100', '\x37', '\x3', 
-		'\x2', '\x2', '\x2', '\x101', '\x104', '\x5', '\x1C', '\xF', '\x2', '\x102', 
-		'\x104', '\x5', '\x1E', '\x10', '\x2', '\x103', '\x101', '\x3', '\x2', 
-		'\x2', '\x2', '\x103', '\x102', '\x3', '\x2', '\x2', '\x2', '\x104', '\x39', 
-		'\x3', '\x2', '\x2', '\x2', '\x105', '\x106', '\a', '\f', '\x2', '\x2', 
-		'\x106', '\x107', '\a', '/', '\x2', '\x2', '\x107', '\x10B', '\a', '\x1F', 
-		'\x2', '\x2', '\x108', '\x10A', '\x5', '\x38', '\x1D', '\x2', '\x109', 
-		'\x108', '\x3', '\x2', '\x2', '\x2', '\x10A', '\x10D', '\x3', '\x2', '\x2', 
-		'\x2', '\x10B', '\x10C', '\x3', '\x2', '\x2', '\x2', '\x10B', '\x109', 
-		'\x3', '\x2', '\x2', '\x2', '\x10C', '\x10E', '\x3', '\x2', '\x2', '\x2', 
-		'\x10D', '\x10B', '\x3', '\x2', '\x2', '\x2', '\x10E', '\x10F', '\a', 
-		' ', '\x2', '\x2', '\x10F', '\x110', '\x5', '(', '\x15', '\x2', '\x110', 
-		';', '\x3', '\x2', '\x2', '\x2', '\x111', '\x112', '\a', '\r', '\x2', 
-		'\x2', '\x112', '\x113', '\a', '/', '\x2', '\x2', '\x113', '\x114', '\x5', 
-		'(', '\x15', '\x2', '\x114', '=', '\x3', '\x2', '\x2', '\x2', '\x115', 
-		'\x116', '\a', '\xE', '\x2', '\x2', '\x116', '\x119', '\a', '\x1F', '\x2', 
-		'\x2', '\x117', '\x11A', '\x5', '\x12', '\n', '\x2', '\x118', '\x11A', 
-		'\x5', '\x14', '\v', '\x2', '\x119', '\x117', '\x3', '\x2', '\x2', '\x2', 
-		'\x119', '\x118', '\x3', '\x2', '\x2', '\x2', '\x11A', '\x11B', '\x3', 
-		'\x2', '\x2', '\x2', '\x11B', '\x11C', '\a', ' ', '\x2', '\x2', '\x11C', 
-		'?', '\x3', '\x2', '\x2', '\x2', '\x1A', '\x45', '_', 'j', 'v', '}', '\x87', 
-		'\x8B', '\x95', '\x9B', '\xA3', '\xAD', '\xB6', '\xB9', '\xBC', '\xC8', 
-		'\xD7', '\xE1', '\xEB', '\xED', '\xF7', '\xF9', '\x103', '\x10B', '\x119',
+		'\xA9', '\n', '\x13', '\x3', '\x14', '\x5', '\x14', '\xAC', '\n', '\x14', 
+		'\x3', '\x14', '\x3', '\x14', '\x3', '\x14', '\x3', '\x14', '\x5', '\x14', 
+		'\xB2', '\n', '\x14', '\x3', '\x15', '\x3', '\x15', '\x3', '\x15', '\x3', 
+		'\x15', '\x3', '\x15', '\x3', '\x15', '\x5', '\x15', '\xBA', '\n', '\x15', 
+		'\x3', '\x15', '\x3', '\x15', '\x3', '\x15', '\x3', '\x15', '\x3', '\x15', 
+		'\x3', '\x15', '\x3', '\x16', '\x3', '\x16', '\x3', '\x16', '\x3', '\x16', 
+		'\x3', '\x16', '\x3', '\x16', '\x5', '\x16', '\xC8', '\n', '\x16', '\x3', 
+		'\x17', '\x3', '\x17', '\x3', '\x17', '\x3', '\x17', '\x3', '\x17', '\x3', 
+		'\x17', '\x3', '\x17', '\x3', '\x17', '\x5', '\x17', '\xD2', '\n', '\x17', 
+		'\x3', '\x18', '\x3', '\x18', '\x3', '\x18', '\x3', '\x18', '\x5', '\x18', 
+		'\xD8', '\n', '\x18', '\x3', '\x18', '\x3', '\x18', '\x3', '\x18', '\x3', 
+		'\x18', '\x5', '\x18', '\xDE', '\n', '\x18', '\x3', '\x19', '\x3', '\x19', 
+		'\x3', '\x19', '\x3', '\x19', '\x5', '\x19', '\xE4', '\n', '\x19', '\x3', 
+		'\x19', '\x3', '\x19', '\x3', '\x19', '\x3', '\x19', '\x5', '\x19', '\xEA', 
+		'\n', '\x19', '\x3', '\x1A', '\x3', '\x1A', '\x3', '\x1A', '\x3', '\x1B', 
+		'\x3', '\x1B', '\x3', '\x1B', '\x3', '\x1C', '\x3', '\x1C', '\x5', '\x1C', 
+		'\xF4', '\n', '\x1C', '\x3', '\x1D', '\x3', '\x1D', '\x3', '\x1D', '\x3', 
+		'\x1D', '\a', '\x1D', '\xFA', '\n', '\x1D', '\f', '\x1D', '\xE', '\x1D', 
+		'\xFD', '\v', '\x1D', '\x3', '\x1D', '\x3', '\x1D', '\x3', '\x1D', '\x3', 
+		'\x1E', '\x3', '\x1E', '\x3', '\x1E', '\x3', '\x1E', '\x3', '\x1F', '\x3', 
+		'\x1F', '\x3', '\x1F', '\x3', '\x1F', '\x5', '\x1F', '\x10A', '\n', '\x1F', 
+		'\x3', '\x1F', '\x3', '\x1F', '\x3', '\x1F', '\x3', '\xFB', '\x3', '\n', 
+		' ', '\x2', '\x4', '\x6', '\b', '\n', '\f', '\xE', '\x10', '\x12', '\x14', 
+		'\x16', '\x18', '\x1A', '\x1C', '\x1E', ' ', '\"', '$', '&', '(', '*', 
+		',', '.', '\x30', '\x32', '\x34', '\x36', '\x38', ':', '<', '\x2', '\x5', 
+		'\x3', '\x2', '\xF', '\x14', '\x3', '\x2', '\x16', '\x1B', '\x3', '\x2', 
+		')', '.', '\x2', '\x11C', '\x2', '>', '\x3', '\x2', '\x2', '\x2', '\x4', 
+		'\x43', '\x3', '\x2', '\x2', '\x2', '\x6', '\x46', '\x3', '\x2', '\x2', 
+		'\x2', '\b', 'H', '\x3', '\x2', '\x2', '\x2', '\n', 'P', '\x3', '\x2', 
+		'\x2', '\x2', '\f', '_', '\x3', '\x2', '\x2', '\x2', '\xE', '\x63', '\x3', 
+		'\x2', '\x2', '\x2', '\x10', 'n', '\x3', '\x2', '\x2', '\x2', '\x12', 
+		'p', '\x3', '\x2', '\x2', '\x2', '\x14', 'y', '\x3', '\x2', '\x2', '\x2', 
+		'\x16', '\x83', '\x3', '\x2', '\x2', '\x2', '\x18', '\x8A', '\x3', '\x2', 
+		'\x2', '\x2', '\x1A', '\x8E', '\x3', '\x2', '\x2', '\x2', '\x1C', '\x90', 
+		'\x3', '\x2', '\x2', '\x2', '\x1E', '\x9A', '\x3', '\x2', '\x2', '\x2', 
+		' ', '\x9E', '\x3', '\x2', '\x2', '\x2', '\"', '\xA4', '\x3', '\x2', '\x2', 
+		'\x2', '$', '\xA8', '\x3', '\x2', '\x2', '\x2', '&', '\xAB', '\x3', '\x2', 
+		'\x2', '\x2', '(', '\xB3', '\x3', '\x2', '\x2', '\x2', '*', '\xC7', '\x3', 
+		'\x2', '\x2', '\x2', ',', '\xD1', '\x3', '\x2', '\x2', '\x2', '.', '\xD3', 
+		'\x3', '\x2', '\x2', '\x2', '\x30', '\xDF', '\x3', '\x2', '\x2', '\x2', 
+		'\x32', '\xEB', '\x3', '\x2', '\x2', '\x2', '\x34', '\xEE', '\x3', '\x2', 
+		'\x2', '\x2', '\x36', '\xF3', '\x3', '\x2', '\x2', '\x2', '\x38', '\xF5', 
+		'\x3', '\x2', '\x2', '\x2', ':', '\x101', '\x3', '\x2', '\x2', '\x2', 
+		'<', '\x105', '\x3', '\x2', '\x2', '\x2', '>', '?', '\x5', '\x4', '\x3', 
+		'\x2', '?', '\x3', '\x3', '\x2', '\x2', '\x2', '@', '\x42', '\x5', '\x16', 
+		'\f', '\x2', '\x41', '@', '\x3', '\x2', '\x2', '\x2', '\x42', '\x45', 
+		'\x3', '\x2', '\x2', '\x2', '\x43', '\x41', '\x3', '\x2', '\x2', '\x2', 
+		'\x43', '\x44', '\x3', '\x2', '\x2', '\x2', '\x44', '\x5', '\x3', '\x2', 
+		'\x2', '\x2', '\x45', '\x43', '\x3', '\x2', '\x2', '\x2', '\x46', 'G', 
+		'\t', '\x2', '\x2', '\x2', 'G', '\a', '\x3', '\x2', '\x2', '\x2', 'H', 
+		'I', '\t', '\x3', '\x2', '\x2', 'I', '\t', '\x3', '\x2', '\x2', '\x2', 
+		'J', 'K', '\b', '\x6', '\x1', '\x2', 'K', 'L', '\a', '\x1F', '\x2', '\x2', 
+		'L', 'M', '\x5', '\n', '\x6', '\x2', 'M', 'N', '\a', ' ', '\x2', '\x2', 
+		'N', 'Q', '\x3', '\x2', '\x2', '\x2', 'O', 'Q', '\x5', '$', '\x13', '\x2', 
+		'P', 'J', '\x3', '\x2', '\x2', '\x2', 'P', 'O', '\x3', '\x2', '\x2', '\x2', 
+		'Q', '\\', '\x3', '\x2', '\x2', '\x2', 'R', 'S', '\f', '\x6', '\x2', '\x2', 
+		'S', 'T', '\x5', '\b', '\x5', '\x2', 'T', 'U', '\x5', '\n', '\x6', '\a', 
+		'U', '[', '\x3', '\x2', '\x2', '\x2', 'V', 'W', '\f', '\x5', '\x2', '\x2', 
+		'W', 'X', '\x5', '\x6', '\x4', '\x2', 'X', 'Y', '\x5', '\n', '\x6', '\x6', 
+		'Y', '[', '\x3', '\x2', '\x2', '\x2', 'Z', 'R', '\x3', '\x2', '\x2', '\x2', 
+		'Z', 'V', '\x3', '\x2', '\x2', '\x2', '[', '^', '\x3', '\x2', '\x2', '\x2', 
+		'\\', 'Z', '\x3', '\x2', '\x2', '\x2', '\\', ']', '\x3', '\x2', '\x2', 
+		'\x2', ']', '\v', '\x3', '\x2', '\x2', '\x2', '^', '\\', '\x3', '\x2', 
+		'\x2', '\x2', '_', '`', '\a', '!', '\x2', '\x2', '`', '\x61', '\x5', '\x10', 
+		'\t', '\x2', '\x61', '\x62', '\a', '\"', '\x2', '\x2', '\x62', '\r', '\x3', 
+		'\x2', '\x2', '\x2', '\x63', '\x64', '\x5', '\x12', '\n', '\x2', '\x64', 
+		'\x65', '\a', '!', '\x2', '\x2', '\x65', '\x66', '\x5', '\n', '\x6', '\x2', 
+		'\x66', 'g', '\a', '\"', '\x2', '\x2', 'g', '\xF', '\x3', '\x2', '\x2', 
+		'\x2', 'h', 'o', '\a', '$', '\x2', '\x2', 'i', 'o', '\a', '%', '\x2', 
+		'\x2', 'j', 'o', '\a', '&', '\x2', '\x2', 'k', 'o', '\a', '\'', '\x2', 
+		'\x2', 'l', 'o', '\a', '(', '\x2', '\x2', 'm', 'o', '\x5', '\f', '\a', 
+		'\x2', 'n', 'h', '\x3', '\x2', '\x2', '\x2', 'n', 'i', '\x3', '\x2', '\x2', 
+		'\x2', 'n', 'j', '\x3', '\x2', '\x2', '\x2', 'n', 'k', '\x3', '\x2', '\x2', 
+		'\x2', 'n', 'l', '\x3', '\x2', '\x2', '\x2', 'n', 'm', '\x3', '\x2', '\x2', 
+		'\x2', 'o', '\x11', '\x3', '\x2', '\x2', '\x2', 'p', 'q', '\a', '/', '\x2', 
+		'\x2', 'q', '\x13', '\x3', '\x2', '\x2', '\x2', 'r', 'z', '\a', ')', '\x2', 
+		'\x2', 's', 'z', '\a', '*', '\x2', '\x2', 't', 'z', '\a', '+', '\x2', 
+		'\x2', 'u', 'z', '\a', ',', '\x2', '\x2', 'v', 'z', '\a', '-', '\x2', 
+		'\x2', 'w', 'z', '\a', '.', '\x2', '\x2', 'x', 'z', '\x5', '\n', '\x6', 
+		'\x2', 'y', 'r', '\x3', '\x2', '\x2', '\x2', 'y', 's', '\x3', '\x2', '\x2', 
+		'\x2', 'y', 't', '\x3', '\x2', '\x2', '\x2', 'y', 'u', '\x3', '\x2', '\x2', 
+		'\x2', 'y', 'v', '\x3', '\x2', '\x2', '\x2', 'y', 'w', '\x3', '\x2', '\x2', 
+		'\x2', 'y', 'x', '\x3', '\x2', '\x2', '\x2', 'z', '\x15', '\x3', '\x2', 
+		'\x2', '\x2', '{', '\x84', '\x5', '\x18', '\r', '\x2', '|', '\x84', '\x5', 
+		'*', '\x16', '\x2', '}', '\x84', '\x5', '(', '\x15', '\x2', '~', '\x84', 
+		'\x5', '.', '\x18', '\x2', '\x7F', '\x84', '\x5', ' ', '\x11', '\x2', 
+		'\x80', '\x84', '\x5', '\x38', '\x1D', '\x2', '\x81', '\x84', '\x5', ':', 
+		'\x1E', '\x2', '\x82', '\x84', '\x5', '\x1A', '\xE', '\x2', '\x83', '{', 
+		'\x3', '\x2', '\x2', '\x2', '\x83', '|', '\x3', '\x2', '\x2', '\x2', '\x83', 
+		'}', '\x3', '\x2', '\x2', '\x2', '\x83', '~', '\x3', '\x2', '\x2', '\x2', 
+		'\x83', '\x7F', '\x3', '\x2', '\x2', '\x2', '\x83', '\x80', '\x3', '\x2', 
+		'\x2', '\x2', '\x83', '\x81', '\x3', '\x2', '\x2', '\x2', '\x83', '\x82', 
+		'\x3', '\x2', '\x2', '\x2', '\x84', '\x17', '\x3', '\x2', '\x2', '\x2', 
+		'\x85', '\x8B', '\x5', '\x1C', '\xF', '\x2', '\x86', '\x8B', '\x5', '\x1E', 
+		'\x10', '\x2', '\x87', '\x8B', '\x5', ',', '\x17', '\x2', '\x88', '\x8B', 
+		'\x5', '\x34', '\x1B', '\x2', '\x89', '\x8B', '\x5', '<', '\x1F', '\x2', 
+		'\x8A', '\x85', '\x3', '\x2', '\x2', '\x2', '\x8A', '\x86', '\x3', '\x2', 
+		'\x2', '\x2', '\x8A', '\x87', '\x3', '\x2', '\x2', '\x2', '\x8A', '\x88', 
+		'\x3', '\x2', '\x2', '\x2', '\x8A', '\x89', '\x3', '\x2', '\x2', '\x2', 
+		'\x8B', '\x8C', '\x3', '\x2', '\x2', '\x2', '\x8C', '\x8D', '\a', '#', 
+		'\x2', '\x2', '\x8D', '\x19', '\x3', '\x2', '\x2', '\x2', '\x8E', '\x8F', 
+		'\a', '#', '\x2', '\x2', '\x8F', '\x1B', '\x3', '\x2', '\x2', '\x2', '\x90', 
+		'\x91', '\a', '\x1C', '\x2', '\x2', '\x91', '\x94', '\x5', '\x12', '\n', 
+		'\x2', '\x92', '\x93', '\a', '\x3', '\x2', '\x2', '\x93', '\x95', '\x5', 
+		'\x10', '\t', '\x2', '\x94', '\x92', '\x3', '\x2', '\x2', '\x2', '\x94', 
+		'\x95', '\x3', '\x2', '\x2', '\x2', '\x95', '\x98', '\x3', '\x2', '\x2', 
+		'\x2', '\x96', '\x97', '\a', '\x15', '\x2', '\x2', '\x97', '\x99', '\x5', 
+		'\n', '\x6', '\x2', '\x98', '\x96', '\x3', '\x2', '\x2', '\x2', '\x98', 
+		'\x99', '\x3', '\x2', '\x2', '\x2', '\x99', '\x1D', '\x3', '\x2', '\x2', 
+		'\x2', '\x9A', '\x9B', '\x5', '\x12', '\n', '\x2', '\x9B', '\x9C', '\a', 
+		'\x15', '\x2', '\x2', '\x9C', '\x9D', '\x5', '\n', '\x6', '\x2', '\x9D', 
+		'\x1F', '\x3', '\x2', '\x2', '\x2', '\x9E', '\x9F', '\x5', '\x12', '\n', 
+		'\x2', '\x9F', '\xA2', '\x5', '\x6', '\x4', '\x2', '\xA0', '\xA3', '\x5', 
+		'\x12', '\n', '\x2', '\xA1', '\xA3', '\a', '.', '\x2', '\x2', '\xA2', 
+		'\xA0', '\x3', '\x2', '\x2', '\x2', '\xA2', '\xA1', '\x3', '\x2', '\x2', 
+		'\x2', '\xA2', '\xA3', '\x3', '\x2', '\x2', '\x2', '\xA3', '!', '\x3', 
+		'\x2', '\x2', '\x2', '\xA4', '\xA5', '\t', '\x2', '\x2', '\x2', '\xA5', 
+		'#', '\x3', '\x2', '\x2', '\x2', '\xA6', '\xA9', '\x5', '\x12', '\n', 
+		'\x2', '\xA7', '\xA9', '\t', '\x4', '\x2', '\x2', '\xA8', '\xA6', '\x3', 
+		'\x2', '\x2', '\x2', '\xA8', '\xA7', '\x3', '\x2', '\x2', '\x2', '\xA9', 
+		'%', '\x3', '\x2', '\x2', '\x2', '\xAA', '\xAC', '\a', '#', '\x2', '\x2', 
+		'\xAB', '\xAA', '\x3', '\x2', '\x2', '\x2', '\xAB', '\xAC', '\x3', '\x2', 
+		'\x2', '\x2', '\xAC', '\xAD', '\x3', '\x2', '\x2', '\x2', '\xAD', '\xAE', 
+		'\a', '\x1D', '\x2', '\x2', '\xAE', '\xAF', '\x5', '\x4', '\x3', '\x2', 
+		'\xAF', '\xB1', '\a', '\x1E', '\x2', '\x2', '\xB0', '\xB2', '\a', '#', 
+		'\x2', '\x2', '\xB1', '\xB0', '\x3', '\x2', '\x2', '\x2', '\xB1', '\xB2', 
+		'\x3', '\x2', '\x2', '\x2', '\xB2', '\'', '\x3', '\x2', '\x2', '\x2', 
+		'\xB3', '\xB4', '\a', '\x4', '\x2', '\x2', '\xB4', '\xB5', '\a', '\x1F', 
+		'\x2', '\x2', '\xB5', '\xB6', '\x5', '\x1C', '\xF', '\x2', '\xB6', '\xB9', 
+		'\a', '\x5', '\x2', '\x2', '\xB7', '\xBA', '\x5', '\n', '\x6', '\x2', 
+		'\xB8', '\xBA', '\a', ')', '\x2', '\x2', '\xB9', '\xB7', '\x3', '\x2', 
+		'\x2', '\x2', '\xB9', '\xB8', '\x3', '\x2', '\x2', '\x2', '\xBA', '\xBB', 
+		'\x3', '\x2', '\x2', '\x2', '\xBB', '\xBC', '\a', '\x5', '\x2', '\x2', 
+		'\xBC', '\xBD', '\x5', '\x16', '\f', '\x2', '\xBD', '\xBE', '\x3', '\x2', 
+		'\x2', '\x2', '\xBE', '\xBF', '\a', ' ', '\x2', '\x2', '\xBF', '\xC0', 
+		'\x5', '&', '\x14', '\x2', '\xC0', ')', '\x3', '\x2', '\x2', '\x2', '\xC1', 
+		'\xC2', '\a', '\x6', '\x2', '\x2', '\xC2', '\xC3', '\a', '\x1F', '\x2', 
+		'\x2', '\xC3', '\xC8', '\x5', '\n', '\x6', '\x2', '\xC4', '\xC5', '\a', 
+		')', '\x2', '\x2', '\xC5', '\xC6', '\a', ' ', '\x2', '\x2', '\xC6', '\xC8', 
+		'\x5', '&', '\x14', '\x2', '\xC7', '\xC1', '\x3', '\x2', '\x2', '\x2', 
+		'\xC7', '\xC4', '\x3', '\x2', '\x2', '\x2', '\xC8', '+', '\x3', '\x2', 
+		'\x2', '\x2', '\xC9', '\xCA', '\a', '\a', '\x2', '\x2', '\xCA', '\xCB', 
+		'\x5', '&', '\x14', '\x2', '\xCB', '\xCC', '\a', '\x6', '\x2', '\x2', 
+		'\xCC', '\xCD', '\a', '\x1F', '\x2', '\x2', '\xCD', '\xCE', '\x5', '\n', 
+		'\x6', '\x2', '\xCE', '\xD2', '\x3', '\x2', '\x2', '\x2', '\xCF', '\xD0', 
+		'\a', ')', '\x2', '\x2', '\xD0', '\xD2', '\a', ' ', '\x2', '\x2', '\xD1', 
+		'\xC9', '\x3', '\x2', '\x2', '\x2', '\xD1', '\xCF', '\x3', '\x2', '\x2', 
+		'\x2', '\xD2', '-', '\x3', '\x2', '\x2', '\x2', '\xD3', '\xD4', '\a', 
+		'\b', '\x2', '\x2', '\xD4', '\xD7', '\a', '\x1F', '\x2', '\x2', '\xD5', 
+		'\xD8', '\x5', '\n', '\x6', '\x2', '\xD6', '\xD8', '\a', ')', '\x2', '\x2', 
+		'\xD7', '\xD5', '\x3', '\x2', '\x2', '\x2', '\xD7', '\xD6', '\x3', '\x2', 
+		'\x2', '\x2', '\xD8', '\xD9', '\x3', '\x2', '\x2', '\x2', '\xD9', '\xDA', 
+		'\a', ' ', '\x2', '\x2', '\xDA', '\xDD', '\x5', '&', '\x14', '\x2', '\xDB', 
+		'\xDE', '\x5', '\x30', '\x19', '\x2', '\xDC', '\xDE', '\x5', '\x32', '\x1A', 
+		'\x2', '\xDD', '\xDB', '\x3', '\x2', '\x2', '\x2', '\xDD', '\xDC', '\x3', 
+		'\x2', '\x2', '\x2', '\xDD', '\xDE', '\x3', '\x2', '\x2', '\x2', '\xDE', 
+		'/', '\x3', '\x2', '\x2', '\x2', '\xDF', '\xE0', '\a', '\t', '\x2', '\x2', 
+		'\xE0', '\xE3', '\a', '\x1F', '\x2', '\x2', '\xE1', '\xE4', '\x5', '\n', 
+		'\x6', '\x2', '\xE2', '\xE4', '\a', ')', '\x2', '\x2', '\xE3', '\xE1', 
+		'\x3', '\x2', '\x2', '\x2', '\xE3', '\xE2', '\x3', '\x2', '\x2', '\x2', 
+		'\xE4', '\xE5', '\x3', '\x2', '\x2', '\x2', '\xE5', '\xE6', '\a', ' ', 
+		'\x2', '\x2', '\xE6', '\xE9', '\x5', '&', '\x14', '\x2', '\xE7', '\xEA', 
+		'\x5', '\x30', '\x19', '\x2', '\xE8', '\xEA', '\x5', '\x32', '\x1A', '\x2', 
+		'\xE9', '\xE7', '\x3', '\x2', '\x2', '\x2', '\xE9', '\xE8', '\x3', '\x2', 
+		'\x2', '\x2', '\xE9', '\xEA', '\x3', '\x2', '\x2', '\x2', '\xEA', '\x31', 
+		'\x3', '\x2', '\x2', '\x2', '\xEB', '\xEC', '\a', '\n', '\x2', '\x2', 
+		'\xEC', '\xED', '\x5', '&', '\x14', '\x2', '\xED', '\x33', '\x3', '\x2', 
+		'\x2', '\x2', '\xEE', '\xEF', '\a', '\v', '\x2', '\x2', '\xEF', '\xF0', 
+		'\a', ',', '\x2', '\x2', '\xF0', '\x35', '\x3', '\x2', '\x2', '\x2', '\xF1', 
+		'\xF4', '\x5', '\x1C', '\xF', '\x2', '\xF2', '\xF4', '\x5', '\x1E', '\x10', 
+		'\x2', '\xF3', '\xF1', '\x3', '\x2', '\x2', '\x2', '\xF3', '\xF2', '\x3', 
+		'\x2', '\x2', '\x2', '\xF4', '\x37', '\x3', '\x2', '\x2', '\x2', '\xF5', 
+		'\xF6', '\a', '\f', '\x2', '\x2', '\xF6', '\xF7', '\a', '/', '\x2', '\x2', 
+		'\xF7', '\xFB', '\a', '\x1F', '\x2', '\x2', '\xF8', '\xFA', '\x5', '\x36', 
+		'\x1C', '\x2', '\xF9', '\xF8', '\x3', '\x2', '\x2', '\x2', '\xFA', '\xFD', 
+		'\x3', '\x2', '\x2', '\x2', '\xFB', '\xFC', '\x3', '\x2', '\x2', '\x2', 
+		'\xFB', '\xF9', '\x3', '\x2', '\x2', '\x2', '\xFC', '\xFE', '\x3', '\x2', 
+		'\x2', '\x2', '\xFD', '\xFB', '\x3', '\x2', '\x2', '\x2', '\xFE', '\xFF', 
+		'\a', ' ', '\x2', '\x2', '\xFF', '\x100', '\x5', '&', '\x14', '\x2', '\x100', 
+		'\x39', '\x3', '\x2', '\x2', '\x2', '\x101', '\x102', '\a', '\r', '\x2', 
+		'\x2', '\x102', '\x103', '\a', '/', '\x2', '\x2', '\x103', '\x104', '\x5', 
+		'&', '\x14', '\x2', '\x104', ';', '\x3', '\x2', '\x2', '\x2', '\x105', 
+		'\x106', '\a', '\xE', '\x2', '\x2', '\x106', '\x109', '\a', '\x1F', '\x2', 
+		'\x2', '\x107', '\x10A', '\x5', '\x12', '\n', '\x2', '\x108', '\x10A', 
+		'\x5', '\x14', '\v', '\x2', '\x109', '\x107', '\x3', '\x2', '\x2', '\x2', 
+		'\x109', '\x108', '\x3', '\x2', '\x2', '\x2', '\x10A', '\x10B', '\x3', 
+		'\x2', '\x2', '\x2', '\x10B', '\x10C', '\a', ' ', '\x2', '\x2', '\x10C', 
+		'=', '\x3', '\x2', '\x2', '\x2', '\x1A', '\x43', 'P', 'Z', '\\', 'n', 
+		'y', '\x83', '\x8A', '\x94', '\x98', '\xA2', '\xA8', '\xAB', '\xB1', '\xB9', 
+		'\xC7', '\xD1', '\xD7', '\xDD', '\xE3', '\xE9', '\xF3', '\xFB', '\x109',
 	};
 
 	public static readonly ATN _ATN =

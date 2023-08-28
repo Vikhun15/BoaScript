@@ -56,11 +56,11 @@ public interface IBoaScriptVisitor<Result> : IParseTreeVisitor<Result> {
 	/// <return>The visitor result.</return>
 	Result VisitLogicalOp([NotNull] BoaScriptParser.LogicalOpContext context);
 	/// <summary>
-	/// Visit a parse tree produced by <see cref="BoaScriptParser.condition"/>.
+	/// Visit a parse tree produced by <see cref="BoaScriptParser.expression"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	/// <return>The visitor result.</return>
-	Result VisitCondition([NotNull] BoaScriptParser.ConditionContext context);
+	Result VisitExpression([NotNull] BoaScriptParser.ExpressionContext context);
 	/// <summary>
 	/// Visit a parse tree produced by <see cref="BoaScriptParser.listType"/>.
 	/// </summary>
@@ -139,12 +139,6 @@ public interface IBoaScriptVisitor<Result> : IParseTreeVisitor<Result> {
 	/// <param name="context">The parse tree.</param>
 	/// <return>The visitor result.</return>
 	Result VisitSimpleExpression([NotNull] BoaScriptParser.SimpleExpressionContext context);
-	/// <summary>
-	/// Visit a parse tree produced by <see cref="BoaScriptParser.expression"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	/// <return>The visitor result.</return>
-	Result VisitExpression([NotNull] BoaScriptParser.ExpressionContext context);
 	/// <summary>
 	/// Visit a parse tree produced by <see cref="BoaScriptParser.block"/>.
 	/// </summary>

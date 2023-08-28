@@ -40,5 +40,22 @@ namespace AntlrTester
                 return null;
             }
         }
+
+        public bool ToBoolean(string text)
+        {
+            if(text == "true")
+            {
+                return true;
+            }
+            else if(text == "false")
+            {
+                return false;
+            }
+            else
+            {
+                Console.WriteLine("Error, wrong data type!");
+                return false;
+            }
+        }
     }
 }
