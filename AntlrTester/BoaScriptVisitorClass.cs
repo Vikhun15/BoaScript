@@ -218,6 +218,7 @@ namespace AntlrTester
 
         public override object VisitElseStatement([NotNull] BoaScriptParser.ElseStatementContext context)
         {
+            //Ezt miért látogatja meg?
             return base.VisitElseStatement(context);
         }
 
