@@ -40,6 +40,58 @@ namespace AntlrTester
                 return null;
             }
         }
+        public Type GetDataType(BoaScriptParser.AllDataContext data)
+        {
+
+            if (data.BOOLEAN() != null)
+            {
+                return typeof(bool);
+            }
+            if (data.NULL() != null)
+            {
+                return null;
+            }
+            if (data.CHAR() != null)
+            {
+                return typeof(char);
+            }
+            if (data.STRING() != null)
+            {
+                return typeof(string);
+            }
+            if (data.FLOAT() != null)
+            {
+                return typeof(float);
+            }
+            if (data.INT() != null)
+            {
+                return typeof(int);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        public bool ValidLogicalOp(BoaScriptParser.LogicalOpContext context)
+        {
+            return !(context.GREATER() == null &&
+                context.GREATEREQ() == null &&
+                context.LESS() == null &&
+                context.LESSEQ() == null &&
+                context.EQUAL() == null &&
+                context.NEQUAL() == null);
+        }
+
+        public bool ValidArithmeticOp(BoaScriptParser.ArithmeticOpContext context)
+        {
+            return !(context.DIV() == null &&
+                     context.MINUS() == null &&
+                     context.MOD() == null &&
+                     context.MULT() == null &&
+                     context.PLUS() == null &&
+                     context.POW() == null);
+        }
 
         public bool ToBoolean(string text)
         {

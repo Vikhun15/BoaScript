@@ -12,12 +12,10 @@ namespace AntlrTester
         public BoaScriptParser.SimpleExpressionContext leftSide = null;
         public BoaScriptParser.SimpleExpressionContext rightSide = null;
 
-
-
         public bool Evaluate(BoaScriptParser.ExpressionContext context, Env env)
         {
-            DataTypes dt = new DataTypes();
 
+            DataTypes dt = new DataTypes();
 
             if (context.simpleExpression() != null)
             {
@@ -28,39 +26,17 @@ namespace AntlrTester
 
             leftSide = context.expression()[1].simpleExpression();
             rightSide = context.expression()[1].simpleExpression();
-
             if (context.expression()[0].simpleExpression().varName() != null)
             {
-                try
-                {
-                    leftSide = env[context.expression()[0].simpleExpression().varName().GetText()].Value;
-                }
-                catch
-                {
-                    Console.WriteLine($"error at ({context.Start.Line},{context.Start.Column}), variable doesn't exist");
-                }
+                leftSide = env[context.expression()[0].simpleExpression().varName().GetText()].Value;
             }
             if (context.expression()[1].simpleExpression().varName() != null)
             {
-                try
-                {
-                    rightSide = env[context.expression()[1].simpleExpression().varName().GetText()].Value;
-                }
-                catch
-                {
-                    Console.WriteLine($"error at ({context.Start.Line},{context.Start.Column}), variable doesn't exist");
-                }
+                rightSide = env[context.expression()[1].simpleExpression().varName().GetText()].Value;
             }
 
 
-
-
-            if (dt.GetDataType(leftSide) != dt.GetDataType(rightSide))
-            {
-                Console.WriteLine($"error at ({context.Start.Line},{context.Start.Column}): wrong data types");
-                return false;
-            }
-            if(context.logicalOp().EQUAL() != null)
+            if (context.logicalOp().EQUAL() != null)
             {
                 return leftSide.GetText() == rightSide.GetText();
             }

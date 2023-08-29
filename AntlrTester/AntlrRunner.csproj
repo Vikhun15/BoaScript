@@ -50,7 +50,8 @@
     <Compile Include="BoaScriptLexer.cs" />
     <Compile Include="BoaScriptParser.cs" />
     <Compile Include="BoaScriptVisitor.cs" />
-    <Compile Include="BoaScriptVisitorClass.cs" />
+    <Compile Include="BoaScriptVisitorChecker.cs" />
+    <Compile Include="BoaScriptVisitorExecutor.cs" />
     <Compile Include="BSType.cs" />
     <Compile Include="Condition.cs" />
     <Compile Include="DataTypes.cs" />

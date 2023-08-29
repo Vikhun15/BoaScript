@@ -26,15 +26,14 @@ namespace AntlrTester
         {
             var ast = ReadAst("file.boa");
 
-            //for (int i = 0; i < ast.ChildCount; i++)
-            //{
-
-            //    var child = ast.GetChild(i);
-            //    Console.WriteLine(child.GetText());
-            //}
-
             var visitor = new BoaScriptVisitor();
+
+            //Console.ForegroundColor = ConsoleColor.Red;
+
             visitor.Visit(ast);
+
+            //Console.ForegroundColor = ConsoleColor.Gray;
+            //Console.WriteLine("done");
         }
     }
 }
