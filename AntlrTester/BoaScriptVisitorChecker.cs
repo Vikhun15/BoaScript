@@ -39,11 +39,11 @@ namespace AntlrTester
             count++;
         }
 
-        private void AddVariableToScope(ParserRuleContext context, Symbol symbol, Env nEnv) 
+        private void AddVariableToScope(ParserRuleContext context, Symbol symbol) 
         {
             try
             {
-                nEnv[symbol.Name] = symbol;
+                env[symbol.Name] = symbol;
             }
             catch
             {
@@ -99,7 +99,12 @@ namespace AntlrTester
         {
             env = new Env("main");
             ts = new TypeSystem();
-            return base.VisitProgram(context);
+            var result = base.VisitProgram(context);
+
+            env = env.ParentEnv();
+            Console.WriteLine(env.ToString());
+
+            return result;
         }
 
         public override object VisitAssignStatement([NotNull] BoaScriptParser.AssignStatementContext context)
@@ -135,7 +140,6 @@ namespace AntlrTester
             return base.VisitAssignStatement(context);
         }
 
-
         public override object VisitVariableDeclaration([NotNull] BoaScriptParser.VariableDeclarationContext context)
         {
             var varName = context.varName().GetText();
@@ -157,7 +161,7 @@ namespace AntlrTester
                     var expression = context.expression();
                     var typeName = GetType(expression.simpleExpression());
                     var symbol = new Symbol(varName, typeName, expression.simpleExpression());
-                    AddVariableToScope(context.varName(), symbol, env);
+                    AddVariableToScope(context.varName(), symbol);
                 }
             }
             else
@@ -166,7 +170,7 @@ namespace AntlrTester
                 if(context.expression() != null)
                 {
                     var symbol = new Symbol(varName, type);
-                    AddVariableToScope(context.varName(), symbol, env);
+                    AddVariableToScope(context.varName(), symbol);
                 }
                 else
                 {
@@ -174,7 +178,7 @@ namespace AntlrTester
                     if (expressionType.InheritsFrom(type))
                     {
                         var symbol = new Symbol(context.varName().GetText(), type);
-                        AddVariableToScope(context.varName(), symbol, env);
+                        AddVariableToScope(context.varName(), symbol);
                     }
                 }
             }
@@ -387,8 +391,17 @@ namespace AntlrTester
 
         public override object VisitBlock([NotNull] BoaScriptParser.BlockContext context)
         {
-            Console.WriteLine(env.ToString());
-            return base.VisitBlock(context);
+
+            var result = base.VisitBlock(context);
+
+            var temp = env;
+
+            env = env.Parent;
+
+            env.AddEnv(temp.name, temp);
+
+
+            return result;
         }
 
         public override object VisitIfStatement([NotNull] BoaScriptParser.IfStatementContext context)
@@ -457,32 +470,10 @@ namespace AntlrTester
 
                 var symbol = new Symbol(context.ID().GetText(), new TypeSystem().CreateType("function"));
 
-                Env nEnv = new Env(context.ID().GetText());
+                AddVariableToScope(context, symbol);
 
-                foreach (BoaScriptParser.ParameterContext ctx in context.parameter())
-                {
-                    if(ctx.variableDeclaration() != null)
-                    {
-                        base.VisitVariableDeclaration(ctx.variableDeclaration());
-                        AddVariableToScope(ctx, new Symbol(
-                                                ctx.variableDeclaration().varName().GetText(),
-                                                GetType(ctx.variableDeclaration().expression().simpleExpression())),
-                                                nEnv);
-                    }
-                    if (ctx.assignStatement() != null)
-                    {
-                        try
-                        {
-                            Symbol variable = env[ctx.assignStatement().varName().GetText()];
-                            nEnv[variable.Name] = variable;
-                        }
-                        catch
-                        {
-                            WriteError($"Variable with name '{ctx.assignStatement().varName().GetText()}' doesn't exist in the current context", ctx.assignStatement().varName());
-                        }
-                    }
-                }
-                env.AddEnv(nEnv);
+                env = new Env(context.ID().GetText(), env);
+
             }
             else
             {
@@ -491,33 +482,11 @@ namespace AntlrTester
 
                     var symbol = new Symbol(context.ID().GetText(), new TypeSystem().CreateType("function"));
 
-                    Env nEnv = new Env(context.ID().GetText());
+                    AddVariableToScope(context, symbol);
 
-                    foreach (BoaScriptParser.ParameterContext ctx in context.parameter())
-                    {
-                        if (ctx.variableDeclaration() != null)
-                        {
-                            base.VisitVariableDeclaration(ctx.variableDeclaration());
-                            //Azt kell megoldani, hogy a megfelelő scope-ba lehessen pakolászni a változókat
-                            AddVariableToScope(ctx, new Symbol(
-                                                    ctx.variableDeclaration().varName().GetText(),
-                                                    GetType(ctx.variableDeclaration().expression().simpleExpression())),
-                                                    nEnv);
-                        }
-                        if (ctx.assignStatement() != null)
-                        {
-                            try
-                            {
-                                Symbol variable = env[ctx.assignStatement().varName().GetText()];
-                                nEnv[variable.Name] = variable;
-                            }
-                            catch
-                            {
-                                WriteError($"Variable with name '{ctx.assignStatement().varName().GetText()}' doesn't exist in the current context", ctx.assignStatement().varName());
-                            }
-                        }
-                    }
-                    env.AddEnv(nEnv);
+                    env = new Env(context.ID().GetText(), this.env);
+
+
                 }
                 else
                 {
@@ -533,15 +502,24 @@ namespace AntlrTester
         {
             if (!env.ContainsVariable(context.ID().GetText()))
             {
-                Env nEnv = new Env(context.ID().GetText());
-                env.AddEnv(nEnv);
+
+                var symbol = new Symbol(context.ID().GetText(), new TypeSystem().CreateType("class"));
+
+                AddVariableToScope(context, symbol);
+
+                env = new Env(context.ID().GetText(), this.env);
+
             }
             else
             {
                 if (!(env[context.ID().GetText()].Type.Name == "class"))
                 {
-                    Env nEnv = new Env(context.ID().GetText());
-                    env.AddEnv(nEnv);
+                    var symbol = new Symbol(context.ID().GetText(), new TypeSystem().CreateType("class"));
+
+                    AddVariableToScope(context, symbol);
+
+                    env = new Env(context.ID().GetText(), this.env);
+
                 }
                 else
                 {

@@ -9,38 +9,39 @@ namespace AntlrTester
     public class Env
     {
         public string name { get; set; }
+        public Env Parent { get; set; }
         private Dictionary<string, Symbol> table;
-        private List<Env> subenvs;
+        private Dictionary<string, Env> subenvs;
 
-        public Env(string name)
+        public Env(string name, Env previous = null)
         {
-            this.table = new Dictionary<string, Symbol>();
             this.name = name;
-            this.subenvs = new List<Env>();
+            this.table = new Dictionary<string, Symbol>();
+            this.Parent = previous;
+            this.subenvs = new Dictionary<string, Env>();
         }
 
-        public void AddEnv(Env nEnv)
-        {
-            subenvs.Add(nEnv);
-        }
 
         public void AddVariable(Symbol variable)
         {
             this.table.Add(variable.Name, variable);
         }
 
+        public void AddEnv(string name, Env nEnv)
+        {
+            this.subenvs.Add(name, nEnv);
+        }
+
+        public Env GetEnv(string name)
+        {
+            return this.subenvs[name];
+        }
+
         public Symbol this[string name]
         {
             get
             {
-                if (this.table.ContainsKey(name))
-                {
-                    return table[name];
-                }
-                else
-                {
-                    return null;
-                }
+                return this.table.ContainsKey(name) ? this.table[name] : this.Parent?[name];
             }
             set
             {
@@ -50,33 +51,48 @@ namespace AntlrTester
                 }
                 this.table[name] = value;
             }
+
         }
 
         public override string ToString()
         {
             StringBuilder builder = new StringBuilder();
 
-            if (subenvs.Count > 0)
-            {
-                foreach(Env envs in subenvs)
-                {
-                    builder.Append(envs.ToString());
-                }
-            }
+            //builder.AppendLine($"\nName of scope: {this.name}");
 
             builder.AppendLine("--------------------");
-            builder.AppendLine($"env with name {this.name}");
             foreach (var symbol in this.table.Values)
             {
                 builder.AppendLine(symbol.ToString());
             }
 
+            if(subenvs.Count > 0)
+            {
+                foreach(Env env in subenvs.Values)
+                {
+                    builder.AppendLine(env.ToString());
+                }
+            }
+
+
             return builder.ToString();
+        }
+
+        public Env ParentEnv()
+        {
+            if(Parent != null)
+            {
+                return Parent.ParentEnv();
+            }
+            else
+            {
+                return this;
+            }
         }
 
         public bool ContainsVariable(string name)
         {
-            return table.ContainsKey(name);
+            return this.table.ContainsKey(name) ? true : (this.Parent == null ? false : this.Parent.table.ContainsKey(name));
         }
     }
 }
