@@ -8,20 +8,39 @@ namespace AntlrTester
 {
     public class Env
     {
-        public Env Previous { get; set; }
+        public string name { get; set; }
         private Dictionary<string, Symbol> table;
+        private List<Env> subenvs;
 
-        public Env(Env previous = null)
+        public Env(string name)
         {
             this.table = new Dictionary<string, Symbol>();
-            this.Previous = previous;
+            this.name = name;
+            this.subenvs = new List<Env>();
+        }
+
+        public void AddEnv(Env nEnv)
+        {
+            subenvs.Add(nEnv);
+        }
+
+        public void AddVariable(Symbol variable)
+        {
+            this.table.Add(variable.Name, variable);
         }
 
         public Symbol this[string name]
         {
             get
             {
-                return this.table.ContainsKey(name) ? this.table[name] : this.Previous[name];
+                if (this.table.ContainsKey(name))
+                {
+                    return table[name];
+                }
+                else
+                {
+                    return null;
+                }
             }
             set
             {
@@ -37,13 +56,16 @@ namespace AntlrTester
         {
             StringBuilder builder = new StringBuilder();
 
-            if (Previous != null)
+            if (subenvs.Count > 0)
             {
-                builder.Append(this.Previous.ToString());
+                foreach(Env envs in subenvs)
+                {
+                    builder.Append(envs.ToString());
+                }
             }
 
             builder.AppendLine("--------------------");
-
+            builder.AppendLine($"env with name {this.name}");
             foreach (var symbol in this.table.Values)
             {
                 builder.AppendLine(symbol.ToString());

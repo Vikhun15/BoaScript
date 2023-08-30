@@ -24,6 +24,8 @@ namespace AntlrTester
         public BSType FLOAT { get; private set; }
         public BSType INT { get; private set; }
         public BSType ERROR { get; private set; }
+        public BSType FUNCTION { get; private set; }
+        public BSType CLASS { get; private set; }
 
         private void InitializeConstants()
         {
@@ -34,11 +36,15 @@ namespace AntlrTester
             this.FLOAT = new BSType("float");
             this.INT = new BSType("int");
             this.ERROR = new BSType("ErrorType");
+            this.FUNCTION = new BSType("Function");
+            this.CLASS = new BSType("Class");
 
             this.NULL.Parents.Add(this.STRING);
             this.ERROR.Parents.Add(this.INT);
             this.ERROR.Parents.Add(this.BOOLEAN);
             this.ERROR.Parents.Add(this.NULL);
+            this.STRING.Parents.Add(this.CHAR);
+            this.FLOAT.Parents.Add(this.INT);
 
             types[this.BOOLEAN.Name] = this.BOOLEAN;
             types[this.NULL.Name] = this.NULL;
@@ -47,6 +53,8 @@ namespace AntlrTester
             types[this.FLOAT.Name] = this.FLOAT;
             types[this.INT.Name] = this.INT;
             types[this.ERROR.Name] = this.ERROR;
+            types[this.FUNCTION.Name] = this.FUNCTION;
+            types[this.CLASS.Name] = this.CLASS;
         }
 
         public BSType this[string name]

@@ -146,6 +146,12 @@ public interface IBoaScriptVisitor<Result> : IParseTreeVisitor<Result> {
 	/// <return>The visitor result.</return>
 	Result VisitBlock([NotNull] BoaScriptParser.BlockContext context);
 	/// <summary>
+	/// Visit a parse tree produced by <see cref="BoaScriptParser.inBlock"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitInBlock([NotNull] BoaScriptParser.InBlockContext context);
+	/// <summary>
 	/// Visit a parse tree produced by <see cref="BoaScriptParser.forStatement"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>

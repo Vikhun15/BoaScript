@@ -28,12 +28,8 @@ namespace AntlrTester
 
             var visitor = new BoaScriptVisitor();
 
-            //Console.ForegroundColor = ConsoleColor.Red;
-
             visitor.Visit(ast);
 
-            //Console.ForegroundColor = ConsoleColor.Gray;
-            //Console.WriteLine("done");
         }
     }
 }

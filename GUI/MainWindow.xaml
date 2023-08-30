@@ -7,6 +7,12 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <TextBox Grid.Column="0" x:Name="myErrors"/>
+        <TextBox Grid.Column="1" x:Name="myCode" TextChanged="CodeChanged"/>
 
     </Grid>
 </Window>

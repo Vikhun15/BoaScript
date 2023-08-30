@@ -85,18 +85,19 @@ simpleExpression : varName
 
 
 block : END_LINE? CURLYS statementList CURLYE END_LINE?;
+inBlock : END_LINE? CURLYS statementList CURLYE END_LINE?;
 
 //Ciklusok
 
-forStatement: 'for' BRACKETS (variableDeclaration ';' (expression|BOOLEAN)';'statement) BRACKETE block;
-whileStatement : 'while' BRACKETS expression|BOOLEAN BRACKETE block;
-dowhileStatement : 'do' block 'while' BRACKETS expression|BOOLEAN BRACKETE;
+forStatement: 'for' BRACKETS (variableDeclaration ';' (expression|BOOLEAN)';'statement) BRACKETE inBlock;
+whileStatement : 'while' BRACKETS (expression|BOOLEAN) BRACKETE inBlock;
+dowhileStatement : 'do' inBlock 'while' BRACKETS (expression|BOOLEAN) BRACKETE;
 
 //Elágazások
 
-ifStatement : 'if' BRACKETS (expression|BOOLEAN) BRACKETE block (elseifStatement|elseStatement)?;
-elseifStatement : 'else if' BRACKETS (expression|BOOLEAN) BRACKETE block (elseifStatement|elseStatement)?;
-elseStatement: 'else' block;
+ifStatement : 'if' BRACKETS (expression|BOOLEAN) BRACKETE inBlock (elseifStatement|elseStatement)?;
+elseifStatement : 'else if' BRACKETS (expression|BOOLEAN) BRACKETE inBlock (elseifStatement|elseStatement)?;
+elseStatement: 'else' inBlock;
 
 //Import
 
@@ -126,4 +127,6 @@ INT : [0-9]+;
 ID : [a-zA-Z][a-zA-Z0-9]*;
 
 //Üres köz
-WHITESPACE : ('\t'|' '|'\r') -> skip;
+COMMENTS : ('//.*?')|('/*.*?*/');
+
+WHITESPACE : ('\t'|' '|'\r'|COMMENTS) -> skip;
