@@ -14,7 +14,7 @@ namespace AntlrTester
 {
     public class BoaScriptVisitor : BoaScriptBaseVisitor<object>
     {
-        Env env;
+        public Env env;
         TypeSystem ts;
         public int count = 0;
         public List<Error> errors = new List<Error>();
@@ -152,7 +152,7 @@ namespace AntlrTester
                     if (context.expression().simpleExpression() != null)
                     {
                         DataTypes dt = new DataTypes();
-                        if(dt.GetDataType(context.expression().simpleExpression()) == null && context.expression().simpleExpression().NULL() ==  null)
+                        if(dt.GetDataType(new SimpleExpression(context.expression().simpleExpression())) == null && context.expression().simpleExpression().NULL() ==  null)
                         {
                             return base.VisitVariableDeclaration(context);
                         }
@@ -202,7 +202,7 @@ namespace AntlrTester
                     if (context.expression().simpleExpression() != null)
                     {
                         DataTypes dt = new DataTypes();
-                        if (dt.GetDataType(context.expression().simpleExpression()) == null && context.expression().simpleExpression().NULL() == null)
+                        if (dt.GetDataType(new SimpleExpression(context.expression().simpleExpression())) == null && context.expression().simpleExpression().NULL() == null)
                         {
                             WriteError("Invalid value for variable declaration", context.expression().simpleExpression());
                         }
@@ -255,14 +255,14 @@ namespace AntlrTester
 
             DataTypes dt = new DataTypes();
 
-            BoaScriptParser.SimpleExpressionContext leftSide = null;
-            BoaScriptParser.SimpleExpressionContext rightSide = null;
+            SimpleExpression leftSide = null;
+            SimpleExpression rightSide = null;
 
 
             if (context.simpleExpression() == null)
             {
-                leftSide = context.expression()[0].simpleExpression();
-                rightSide = context.expression()[1].simpleExpression();
+                leftSide = new SimpleExpression(context.expression()[0].simpleExpression());
+                rightSide = new SimpleExpression(context.expression()[1].simpleExpression());
 
 
                 if (context.expression()[0].simpleExpression().varName() != null)
@@ -314,7 +314,7 @@ namespace AntlrTester
                     }
                     else
                     {
-                        value = Convert.ToInt32(val);
+                        value = Convert.ToInt32(val.GetValue());
                     }
                 }
                 else
@@ -338,7 +338,7 @@ namespace AntlrTester
             DataTypes dt = new DataTypes();
             if(context.simpleExpression() != null)
             {
-                if(dt.GetDataType(context.simpleExpression()) == null && context.simpleExpression().NULL() == null)
+                if(dt.GetDataType(new SimpleExpression(context.simpleExpression())) == null && context.simpleExpression().NULL() == null)
                 {
                     WriteError("Wrong data type", context.simpleExpression());
                 }
@@ -365,15 +365,37 @@ namespace AntlrTester
                 {
                     if (context.expression()[0].simpleExpression() != null)
                     {
-
-                        if(context.expression()[0].simpleExpression().INT() == null)
+                        if (context.expression()[0].simpleExpression().varName() != null)
                         {
-                            WriteError("Wrong data type, expected 'int'", context.expression()[0]);
+                            if (dt.GetDataType(env[context.expression()[0].simpleExpression().varName().ID().GetText()].Value) != typeof(int))
+                            {
+                                WriteError("Wrong data type, expected 'int'", context.expression()[0]);
+                            }
+                        }
+                        else
+                        {
+                            if (context.expression()[0].simpleExpression().INT() == null)
+                            {
+                                WriteError("Wrong data type, expected 'int'", context.expression()[0]);
+                            }
                         }
                     }
-                    if (context.expression()[1].simpleExpression().INT() == null)
+                    if (context.expression()[1].simpleExpression() != null)
                     {
-                        WriteError("Wrong data type, expected 'int'", context.expression()[1]);
+                        if (context.expression()[1].simpleExpression().varName() != null)
+                        {
+                            if (dt.GetDataType(env[context.expression()[1].simpleExpression().varName().ID().GetText()].Value) != typeof(int))
+                            {
+                                WriteError("Wrong data type, expected 'int'", context.expression()[1]);
+                            }
+                        }
+                        else
+                        {
+                            if (context.expression()[1].simpleExpression().INT() == null)
+                            {
+                                WriteError("Wrong data type, expected 'int'", context.expression()[1]);
+                            }
+                        }
                     }
                     int? leftSide = CheckMath(context.expression()[0]);
                     int? rightSide = CheckMath(context.expression()[1]);

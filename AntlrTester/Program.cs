@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -29,6 +30,10 @@ namespace AntlrTester
             var visitor = new BoaScriptVisitor();
 
             visitor.Visit(ast);
+
+            var executor = new BoaScriptVisitorExecutor(visitor.env);
+
+            executor.Visit(ast);
 
         }
     }

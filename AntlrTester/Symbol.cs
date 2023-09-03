@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Antlr4.Runtime;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,7 +11,7 @@ namespace AntlrTester
     {
         public string Name { get; set; }
         public BSType Type { get; set; }
-        public BoaScriptParser.SimpleExpressionContext Value { get; set; }
+        public SimpleExpression Value { get; set; }
 
         public Symbol(string name, BSType type)
         {
@@ -23,7 +24,7 @@ namespace AntlrTester
         {
             this.Name = name; 
             this.Type = type;
-            this.Value = value;
+            this.Value = new SimpleExpression(value);
         }
 
         public override string ToString()

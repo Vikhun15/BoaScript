@@ -89,7 +89,7 @@ inBlock : END_LINE? CURLYS statementList CURLYE END_LINE?;
 
 //Ciklusok
 
-forStatement: 'for' BRACKETS (variableDeclaration ';' (expression|BOOLEAN)';'statement) BRACKETE inBlock;
+forStatement: 'for' BRACKETS (variableDeclaration ';' (expression|BOOLEAN)';'(assignStatement|expression)) BRACKETE inBlock;
 whileStatement : 'while' BRACKETS (expression|BOOLEAN) BRACKETE inBlock;
 dowhileStatement : 'do' inBlock 'while' BRACKETS (expression|BOOLEAN) BRACKETE;
 

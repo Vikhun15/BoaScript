@@ -8,30 +8,30 @@ namespace AntlrTester
 {
     public class DataTypes
     {
-        public Type GetDataType(BoaScriptParser.SimpleExpressionContext data)
+        public Type GetDataType(SimpleExpression data)
         {
 
-            if(data.BOOLEAN() != null)
+            if(data.BOOLEAN != null)
             {
                 return typeof(bool);
             }
-            if (data.NULL() != null)
+            if (data.NULL != null)
             {
                 return null;
             }
-            if (data.CHAR() != null)
+            if (data.CHAR != null)
             {
                 return typeof(char);
             }
-            if (data.STRING() != null)
+            if (data.STRING != null)
             {
                 return typeof(string);
             }
-            if (data.FLOAT() != null)
+            if (data.FLOAT != null)
             {
                 return typeof(float);
             }
-            if (data.INT() != null)
+            if (data.INT != null)
             {
                 return typeof(int);
             }
@@ -91,6 +91,38 @@ namespace AntlrTester
                      context.MULT() == null &&
                      context.PLUS() == null &&
                      context.POW() == null);
+        }
+
+        public string ArithmeticOp(BoaScriptParser.ArithmeticOpContext context)
+        {
+            if(context.DIV() != null)
+            {
+                return "/";
+            }
+            if (context.MULT() != null)
+            {
+                return "*";
+            }
+            if (context.PLUS() != null)
+            {
+                return "+";
+            }
+            if (context.MINUS() != null)
+            {
+                return "-";
+            }
+            if (context.MOD() != null)
+            {
+                return "%";
+            }
+            if (context.POW() != null)
+            {
+                return "^";
+            }
+            else
+            {
+                return "";
+            }
         }
 
         public bool ToBoolean(string text)

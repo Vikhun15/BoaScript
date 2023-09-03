@@ -1445,13 +1445,16 @@ public partial class BoaScriptParser : Parser {
 		[System.Diagnostics.DebuggerNonUserCode] public VariableDeclarationContext variableDeclaration() {
 			return GetRuleContext<VariableDeclarationContext>(0);
 		}
-		[System.Diagnostics.DebuggerNonUserCode] public StatementContext statement() {
-			return GetRuleContext<StatementContext>(0);
+		[System.Diagnostics.DebuggerNonUserCode] public ExpressionContext[] expression() {
+			return GetRuleContexts<ExpressionContext>();
 		}
-		[System.Diagnostics.DebuggerNonUserCode] public ExpressionContext expression() {
-			return GetRuleContext<ExpressionContext>(0);
+		[System.Diagnostics.DebuggerNonUserCode] public ExpressionContext expression(int i) {
+			return GetRuleContext<ExpressionContext>(i);
 		}
 		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode BOOLEAN() { return GetToken(BoaScriptParser.BOOLEAN, 0); }
+		[System.Diagnostics.DebuggerNonUserCode] public AssignStatementContext assignStatement() {
+			return GetRuleContext<AssignStatementContext>(0);
+		}
 		public ForStatementContext(ParserRuleContext parent, int invokingState)
 			: base(parent, invokingState)
 		{
@@ -1499,12 +1502,26 @@ public partial class BoaScriptParser : Parser {
 			}
 			State = 196;
 			Match(T__2);
-			State = 197;
-			statement();
-			}
 			State = 199;
+			ErrorHandler.Sync(this);
+			switch ( Interpreter.AdaptivePredict(TokenStream,17,Context) ) {
+			case 1:
+				{
+				State = 197;
+				assignStatement();
+				}
+				break;
+			case 2:
+				{
+				State = 198;
+				expression(0);
+				}
+				break;
+			}
+			}
+			State = 201;
 			Match(BRACKETE);
-			State = 200;
+			State = 202;
 			inBlock();
 			}
 		}
@@ -1549,29 +1566,29 @@ public partial class BoaScriptParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 202;
+			State = 204;
 			Match(T__3);
-			State = 203;
+			State = 205;
 			Match(BRACKETS);
-			State = 206;
+			State = 208;
 			ErrorHandler.Sync(this);
-			switch ( Interpreter.AdaptivePredict(TokenStream,17,Context) ) {
+			switch ( Interpreter.AdaptivePredict(TokenStream,18,Context) ) {
 			case 1:
 				{
-				State = 204;
+				State = 206;
 				expression(0);
 				}
 				break;
 			case 2:
 				{
-				State = 205;
+				State = 207;
 				Match(BOOLEAN);
 				}
 				break;
 			}
-			State = 208;
+			State = 210;
 			Match(BRACKETE);
-			State = 209;
+			State = 211;
 			inBlock();
 			}
 		}
@@ -1616,31 +1633,31 @@ public partial class BoaScriptParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 211;
-			Match(T__4);
-			State = 212;
-			inBlock();
 			State = 213;
-			Match(T__3);
+			Match(T__4);
 			State = 214;
+			inBlock();
+			State = 215;
+			Match(T__3);
+			State = 216;
 			Match(BRACKETS);
-			State = 217;
+			State = 219;
 			ErrorHandler.Sync(this);
-			switch ( Interpreter.AdaptivePredict(TokenStream,18,Context) ) {
+			switch ( Interpreter.AdaptivePredict(TokenStream,19,Context) ) {
 			case 1:
 				{
-				State = 215;
+				State = 217;
 				expression(0);
 				}
 				break;
 			case 2:
 				{
-				State = 216;
+				State = 218;
 				Match(BOOLEAN);
 				}
 				break;
 			}
-			State = 219;
+			State = 221;
 			Match(BRACKETE);
 			}
 		}
@@ -1691,42 +1708,42 @@ public partial class BoaScriptParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 221;
+			State = 223;
 			Match(T__5);
-			State = 222;
+			State = 224;
 			Match(BRACKETS);
-			State = 225;
+			State = 227;
 			ErrorHandler.Sync(this);
-			switch ( Interpreter.AdaptivePredict(TokenStream,19,Context) ) {
+			switch ( Interpreter.AdaptivePredict(TokenStream,20,Context) ) {
 			case 1:
 				{
-				State = 223;
+				State = 225;
 				expression(0);
 				}
 				break;
 			case 2:
 				{
-				State = 224;
+				State = 226;
 				Match(BOOLEAN);
 				}
 				break;
 			}
-			State = 227;
+			State = 229;
 			Match(BRACKETE);
-			State = 228;
+			State = 230;
 			inBlock();
-			State = 231;
+			State = 233;
 			ErrorHandler.Sync(this);
 			switch (TokenStream.LA(1)) {
 			case T__6:
 				{
-				State = 229;
+				State = 231;
 				elseifStatement();
 				}
 				break;
 			case T__7:
 				{
-				State = 230;
+				State = 232;
 				elseStatement();
 				}
 				break;
@@ -1741,7 +1758,6 @@ public partial class BoaScriptParser : Parser {
 			case T__11:
 			case VAR:
 			case CURLYE:
-			case BRACKETE:
 			case END_LINE:
 			case ID:
 				break;
@@ -1797,42 +1813,42 @@ public partial class BoaScriptParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 233;
+			State = 235;
 			Match(T__6);
-			State = 234;
+			State = 236;
 			Match(BRACKETS);
-			State = 237;
+			State = 239;
 			ErrorHandler.Sync(this);
-			switch ( Interpreter.AdaptivePredict(TokenStream,21,Context) ) {
+			switch ( Interpreter.AdaptivePredict(TokenStream,22,Context) ) {
 			case 1:
 				{
-				State = 235;
+				State = 237;
 				expression(0);
 				}
 				break;
 			case 2:
 				{
-				State = 236;
+				State = 238;
 				Match(BOOLEAN);
 				}
 				break;
 			}
-			State = 239;
+			State = 241;
 			Match(BRACKETE);
-			State = 240;
+			State = 242;
 			inBlock();
-			State = 243;
+			State = 245;
 			ErrorHandler.Sync(this);
 			switch (TokenStream.LA(1)) {
 			case T__6:
 				{
-				State = 241;
+				State = 243;
 				elseifStatement();
 				}
 				break;
 			case T__7:
 				{
-				State = 242;
+				State = 244;
 				elseStatement();
 				}
 				break;
@@ -1847,7 +1863,6 @@ public partial class BoaScriptParser : Parser {
 			case T__11:
 			case VAR:
 			case CURLYE:
-			case BRACKETE:
 			case END_LINE:
 			case ID:
 				break;
@@ -1891,9 +1906,9 @@ public partial class BoaScriptParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 245;
+			State = 247;
 			Match(T__7);
-			State = 246;
+			State = 248;
 			inBlock();
 			}
 		}
@@ -1930,9 +1945,9 @@ public partial class BoaScriptParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 248;
+			State = 250;
 			Match(T__8);
-			State = 249;
+			State = 251;
 			Match(STRING);
 			}
 		}
@@ -1974,18 +1989,18 @@ public partial class BoaScriptParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 253;
+			State = 255;
 			ErrorHandler.Sync(this);
 			switch (TokenStream.LA(1)) {
 			case VAR:
 				{
-				State = 251;
+				State = 253;
 				variableDeclaration();
 				}
 				break;
 			case ID:
 				{
-				State = 252;
+				State = 254;
 				assignStatement();
 				}
 				break;
@@ -2039,31 +2054,31 @@ public partial class BoaScriptParser : Parser {
 			int _alt;
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 255;
-			Match(T__9);
-			State = 256;
-			Match(ID);
 			State = 257;
+			Match(T__9);
+			State = 258;
+			Match(ID);
+			State = 259;
 			Match(BRACKETS);
-			State = 261;
+			State = 263;
 			ErrorHandler.Sync(this);
-			_alt = Interpreter.AdaptivePredict(TokenStream,24,Context);
+			_alt = Interpreter.AdaptivePredict(TokenStream,25,Context);
 			while ( _alt!=1 && _alt!=global::Antlr4.Runtime.Atn.ATN.INVALID_ALT_NUMBER ) {
 				if ( _alt==1+1 ) {
 					{
 					{
-					State = 258;
+					State = 260;
 					parameter();
 					}
 					} 
 				}
-				State = 263;
+				State = 265;
 				ErrorHandler.Sync(this);
-				_alt = Interpreter.AdaptivePredict(TokenStream,24,Context);
+				_alt = Interpreter.AdaptivePredict(TokenStream,25,Context);
 			}
-			State = 264;
+			State = 266;
 			Match(BRACKETE);
-			State = 265;
+			State = 267;
 			block();
 			}
 		}
@@ -2103,11 +2118,11 @@ public partial class BoaScriptParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 267;
-			Match(T__10);
-			State = 268;
-			Match(ID);
 			State = 269;
+			Match(T__10);
+			State = 270;
+			Match(ID);
+			State = 271;
 			block();
 			}
 		}
@@ -2151,27 +2166,27 @@ public partial class BoaScriptParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 271;
+			State = 273;
 			Match(T__11);
-			State = 272;
+			State = 274;
 			Match(BRACKETS);
-			State = 275;
+			State = 277;
 			ErrorHandler.Sync(this);
-			switch ( Interpreter.AdaptivePredict(TokenStream,25,Context) ) {
+			switch ( Interpreter.AdaptivePredict(TokenStream,26,Context) ) {
 			case 1:
 				{
-				State = 273;
+				State = 275;
 				varName();
 				}
 				break;
 			case 2:
 				{
-				State = 274;
+				State = 276;
 				allData();
 				}
 				break;
 			}
-			State = 277;
+			State = 279;
 			Match(BRACKETE);
 			}
 		}
@@ -2202,7 +2217,7 @@ public partial class BoaScriptParser : Parser {
 
 	private static char[] _serializedATN = {
 		'\x3', '\x608B', '\xA72A', '\x8133', '\xB9ED', '\x417C', '\x3BE7', '\x7786', 
-		'\x5964', '\x3', '\x31', '\x11A', '\x4', '\x2', '\t', '\x2', '\x4', '\x3', 
+		'\x5964', '\x3', '\x31', '\x11C', '\x4', '\x2', '\t', '\x2', '\x4', '\x3', 
 		'\t', '\x3', '\x4', '\x4', '\t', '\x4', '\x4', '\x5', '\t', '\x5', '\x4', 
 		'\x6', '\t', '\x6', '\x4', '\a', '\t', '\a', '\x4', '\b', '\t', '\b', 
 		'\x4', '\t', '\t', '\t', '\x4', '\n', '\t', '\n', '\x4', '\v', '\t', '\v', 
@@ -2241,88 +2256,88 @@ public partial class BoaScriptParser : Parser {
 		'\xB7', '\n', '\x15', '\x3', '\x15', '\x3', '\x15', '\x3', '\x15', '\x3', 
 		'\x15', '\x5', '\x15', '\xBD', '\n', '\x15', '\x3', '\x16', '\x3', '\x16', 
 		'\x3', '\x16', '\x3', '\x16', '\x3', '\x16', '\x3', '\x16', '\x5', '\x16', 
-		'\xC5', '\n', '\x16', '\x3', '\x16', '\x3', '\x16', '\x3', '\x16', '\x3', 
-		'\x16', '\x3', '\x16', '\x3', '\x16', '\x3', '\x17', '\x3', '\x17', '\x3', 
-		'\x17', '\x3', '\x17', '\x5', '\x17', '\xD1', '\n', '\x17', '\x3', '\x17', 
-		'\x3', '\x17', '\x3', '\x17', '\x3', '\x18', '\x3', '\x18', '\x3', '\x18', 
-		'\x3', '\x18', '\x3', '\x18', '\x3', '\x18', '\x5', '\x18', '\xDC', '\n', 
-		'\x18', '\x3', '\x18', '\x3', '\x18', '\x3', '\x19', '\x3', '\x19', '\x3', 
-		'\x19', '\x3', '\x19', '\x5', '\x19', '\xE4', '\n', '\x19', '\x3', '\x19', 
-		'\x3', '\x19', '\x3', '\x19', '\x3', '\x19', '\x5', '\x19', '\xEA', '\n', 
-		'\x19', '\x3', '\x1A', '\x3', '\x1A', '\x3', '\x1A', '\x3', '\x1A', '\x5', 
-		'\x1A', '\xF0', '\n', '\x1A', '\x3', '\x1A', '\x3', '\x1A', '\x3', '\x1A', 
-		'\x3', '\x1A', '\x5', '\x1A', '\xF6', '\n', '\x1A', '\x3', '\x1B', '\x3', 
-		'\x1B', '\x3', '\x1B', '\x3', '\x1C', '\x3', '\x1C', '\x3', '\x1C', '\x3', 
-		'\x1D', '\x3', '\x1D', '\x5', '\x1D', '\x100', '\n', '\x1D', '\x3', '\x1E', 
-		'\x3', '\x1E', '\x3', '\x1E', '\x3', '\x1E', '\a', '\x1E', '\x106', '\n', 
-		'\x1E', '\f', '\x1E', '\xE', '\x1E', '\x109', '\v', '\x1E', '\x3', '\x1E', 
-		'\x3', '\x1E', '\x3', '\x1E', '\x3', '\x1F', '\x3', '\x1F', '\x3', '\x1F', 
-		'\x3', '\x1F', '\x3', ' ', '\x3', ' ', '\x3', ' ', '\x3', ' ', '\x5', 
-		' ', '\x116', '\n', ' ', '\x3', ' ', '\x3', ' ', '\x3', ' ', '\x3', '\x107', 
-		'\x3', '\n', '!', '\x2', '\x4', '\x6', '\b', '\n', '\f', '\xE', '\x10', 
-		'\x12', '\x14', '\x16', '\x18', '\x1A', '\x1C', '\x1E', ' ', '\"', '$', 
-		'&', '(', '*', ',', '.', '\x30', '\x32', '\x34', '\x36', '\x38', ':', 
-		'<', '>', '\x2', '\x5', '\x3', '\x2', '\xF', '\x14', '\x3', '\x2', '\x16', 
-		'\x1B', '\x3', '\x2', ')', '.', '\x2', '\x129', '\x2', '@', '\x3', '\x2', 
-		'\x2', '\x2', '\x4', '\x45', '\x3', '\x2', '\x2', '\x2', '\x6', 'H', '\x3', 
-		'\x2', '\x2', '\x2', '\b', 'J', '\x3', '\x2', '\x2', '\x2', '\n', 'R', 
-		'\x3', '\x2', '\x2', '\x2', '\f', '\x61', '\x3', '\x2', '\x2', '\x2', 
-		'\xE', '\x65', '\x3', '\x2', '\x2', '\x2', '\x10', 'p', '\x3', '\x2', 
-		'\x2', '\x2', '\x12', 'r', '\x3', '\x2', '\x2', '\x2', '\x14', '{', '\x3', 
-		'\x2', '\x2', '\x2', '\x16', '\x85', '\x3', '\x2', '\x2', '\x2', '\x18', 
-		'\x8C', '\x3', '\x2', '\x2', '\x2', '\x1A', '\x90', '\x3', '\x2', '\x2', 
-		'\x2', '\x1C', '\x92', '\x3', '\x2', '\x2', '\x2', '\x1E', '\x9C', '\x3', 
-		'\x2', '\x2', '\x2', ' ', '\xA0', '\x3', '\x2', '\x2', '\x2', '\"', '\xA6', 
-		'\x3', '\x2', '\x2', '\x2', '$', '\xAA', '\x3', '\x2', '\x2', '\x2', '&', 
-		'\xAD', '\x3', '\x2', '\x2', '\x2', '(', '\xB6', '\x3', '\x2', '\x2', 
-		'\x2', '*', '\xBE', '\x3', '\x2', '\x2', '\x2', ',', '\xCC', '\x3', '\x2', 
-		'\x2', '\x2', '.', '\xD5', '\x3', '\x2', '\x2', '\x2', '\x30', '\xDF', 
-		'\x3', '\x2', '\x2', '\x2', '\x32', '\xEB', '\x3', '\x2', '\x2', '\x2', 
-		'\x34', '\xF7', '\x3', '\x2', '\x2', '\x2', '\x36', '\xFA', '\x3', '\x2', 
-		'\x2', '\x2', '\x38', '\xFF', '\x3', '\x2', '\x2', '\x2', ':', '\x101', 
-		'\x3', '\x2', '\x2', '\x2', '<', '\x10D', '\x3', '\x2', '\x2', '\x2', 
-		'>', '\x111', '\x3', '\x2', '\x2', '\x2', '@', '\x41', '\x5', '\x4', '\x3', 
-		'\x2', '\x41', '\x3', '\x3', '\x2', '\x2', '\x2', '\x42', '\x44', '\x5', 
-		'\x16', '\f', '\x2', '\x43', '\x42', '\x3', '\x2', '\x2', '\x2', '\x44', 
-		'G', '\x3', '\x2', '\x2', '\x2', '\x45', '\x43', '\x3', '\x2', '\x2', 
-		'\x2', '\x45', '\x46', '\x3', '\x2', '\x2', '\x2', '\x46', '\x5', '\x3', 
-		'\x2', '\x2', '\x2', 'G', '\x45', '\x3', '\x2', '\x2', '\x2', 'H', 'I', 
-		'\t', '\x2', '\x2', '\x2', 'I', '\a', '\x3', '\x2', '\x2', '\x2', 'J', 
-		'K', '\t', '\x3', '\x2', '\x2', 'K', '\t', '\x3', '\x2', '\x2', '\x2', 
-		'L', 'M', '\b', '\x6', '\x1', '\x2', 'M', 'N', '\a', '\x1F', '\x2', '\x2', 
-		'N', 'O', '\x5', '\n', '\x6', '\x2', 'O', 'P', '\a', ' ', '\x2', '\x2', 
-		'P', 'S', '\x3', '\x2', '\x2', '\x2', 'Q', 'S', '\x5', '$', '\x13', '\x2', 
-		'R', 'L', '\x3', '\x2', '\x2', '\x2', 'R', 'Q', '\x3', '\x2', '\x2', '\x2', 
-		'S', '^', '\x3', '\x2', '\x2', '\x2', 'T', 'U', '\f', '\x6', '\x2', '\x2', 
-		'U', 'V', '\x5', '\b', '\x5', '\x2', 'V', 'W', '\x5', '\n', '\x6', '\a', 
-		'W', ']', '\x3', '\x2', '\x2', '\x2', 'X', 'Y', '\f', '\x5', '\x2', '\x2', 
-		'Y', 'Z', '\x5', '\x6', '\x4', '\x2', 'Z', '[', '\x5', '\n', '\x6', '\x6', 
-		'[', ']', '\x3', '\x2', '\x2', '\x2', '\\', 'T', '\x3', '\x2', '\x2', 
-		'\x2', '\\', 'X', '\x3', '\x2', '\x2', '\x2', ']', '`', '\x3', '\x2', 
-		'\x2', '\x2', '^', '\\', '\x3', '\x2', '\x2', '\x2', '^', '_', '\x3', 
-		'\x2', '\x2', '\x2', '_', '\v', '\x3', '\x2', '\x2', '\x2', '`', '^', 
-		'\x3', '\x2', '\x2', '\x2', '\x61', '\x62', '\a', '!', '\x2', '\x2', '\x62', 
-		'\x63', '\x5', '\x10', '\t', '\x2', '\x63', '\x64', '\a', '\"', '\x2', 
-		'\x2', '\x64', '\r', '\x3', '\x2', '\x2', '\x2', '\x65', '\x66', '\x5', 
-		'\x12', '\n', '\x2', '\x66', 'g', '\a', '!', '\x2', '\x2', 'g', 'h', '\x5', 
-		'\n', '\x6', '\x2', 'h', 'i', '\a', '\"', '\x2', '\x2', 'i', '\xF', '\x3', 
-		'\x2', '\x2', '\x2', 'j', 'q', '\a', '$', '\x2', '\x2', 'k', 'q', '\a', 
-		'%', '\x2', '\x2', 'l', 'q', '\a', '&', '\x2', '\x2', 'm', 'q', '\a', 
-		'\'', '\x2', '\x2', 'n', 'q', '\a', '(', '\x2', '\x2', 'o', 'q', '\x5', 
-		'\f', '\a', '\x2', 'p', 'j', '\x3', '\x2', '\x2', '\x2', 'p', 'k', '\x3', 
-		'\x2', '\x2', '\x2', 'p', 'l', '\x3', '\x2', '\x2', '\x2', 'p', 'm', '\x3', 
-		'\x2', '\x2', '\x2', 'p', 'n', '\x3', '\x2', '\x2', '\x2', 'p', 'o', '\x3', 
-		'\x2', '\x2', '\x2', 'q', '\x11', '\x3', '\x2', '\x2', '\x2', 'r', 's', 
-		'\a', '/', '\x2', '\x2', 's', '\x13', '\x3', '\x2', '\x2', '\x2', 't', 
-		'|', '\a', ')', '\x2', '\x2', 'u', '|', '\a', '*', '\x2', '\x2', 'v', 
-		'|', '\a', '+', '\x2', '\x2', 'w', '|', '\a', ',', '\x2', '\x2', 'x', 
-		'|', '\a', '-', '\x2', '\x2', 'y', '|', '\a', '.', '\x2', '\x2', 'z', 
-		'|', '\x5', '\n', '\x6', '\x2', '{', 't', '\x3', '\x2', '\x2', '\x2', 
-		'{', 'u', '\x3', '\x2', '\x2', '\x2', '{', 'v', '\x3', '\x2', '\x2', '\x2', 
-		'{', 'w', '\x3', '\x2', '\x2', '\x2', '{', 'x', '\x3', '\x2', '\x2', '\x2', 
-		'{', 'y', '\x3', '\x2', '\x2', '\x2', '{', 'z', '\x3', '\x2', '\x2', '\x2', 
-		'|', '\x15', '\x3', '\x2', '\x2', '\x2', '}', '\x86', '\x5', '\x18', '\r', 
-		'\x2', '~', '\x86', '\x5', ',', '\x17', '\x2', '\x7F', '\x86', '\x5', 
+		'\xC5', '\n', '\x16', '\x3', '\x16', '\x3', '\x16', '\x3', '\x16', '\x5', 
+		'\x16', '\xCA', '\n', '\x16', '\x3', '\x16', '\x3', '\x16', '\x3', '\x16', 
+		'\x3', '\x17', '\x3', '\x17', '\x3', '\x17', '\x3', '\x17', '\x5', '\x17', 
+		'\xD3', '\n', '\x17', '\x3', '\x17', '\x3', '\x17', '\x3', '\x17', '\x3', 
+		'\x18', '\x3', '\x18', '\x3', '\x18', '\x3', '\x18', '\x3', '\x18', '\x3', 
+		'\x18', '\x5', '\x18', '\xDE', '\n', '\x18', '\x3', '\x18', '\x3', '\x18', 
+		'\x3', '\x19', '\x3', '\x19', '\x3', '\x19', '\x3', '\x19', '\x5', '\x19', 
+		'\xE6', '\n', '\x19', '\x3', '\x19', '\x3', '\x19', '\x3', '\x19', '\x3', 
+		'\x19', '\x5', '\x19', '\xEC', '\n', '\x19', '\x3', '\x1A', '\x3', '\x1A', 
+		'\x3', '\x1A', '\x3', '\x1A', '\x5', '\x1A', '\xF2', '\n', '\x1A', '\x3', 
+		'\x1A', '\x3', '\x1A', '\x3', '\x1A', '\x3', '\x1A', '\x5', '\x1A', '\xF8', 
+		'\n', '\x1A', '\x3', '\x1B', '\x3', '\x1B', '\x3', '\x1B', '\x3', '\x1C', 
+		'\x3', '\x1C', '\x3', '\x1C', '\x3', '\x1D', '\x3', '\x1D', '\x5', '\x1D', 
+		'\x102', '\n', '\x1D', '\x3', '\x1E', '\x3', '\x1E', '\x3', '\x1E', '\x3', 
+		'\x1E', '\a', '\x1E', '\x108', '\n', '\x1E', '\f', '\x1E', '\xE', '\x1E', 
+		'\x10B', '\v', '\x1E', '\x3', '\x1E', '\x3', '\x1E', '\x3', '\x1E', '\x3', 
+		'\x1F', '\x3', '\x1F', '\x3', '\x1F', '\x3', '\x1F', '\x3', ' ', '\x3', 
+		' ', '\x3', ' ', '\x3', ' ', '\x5', ' ', '\x118', '\n', ' ', '\x3', ' ', 
+		'\x3', ' ', '\x3', ' ', '\x3', '\x109', '\x3', '\n', '!', '\x2', '\x4', 
+		'\x6', '\b', '\n', '\f', '\xE', '\x10', '\x12', '\x14', '\x16', '\x18', 
+		'\x1A', '\x1C', '\x1E', ' ', '\"', '$', '&', '(', '*', ',', '.', '\x30', 
+		'\x32', '\x34', '\x36', '\x38', ':', '<', '>', '\x2', '\x5', '\x3', '\x2', 
+		'\xF', '\x14', '\x3', '\x2', '\x16', '\x1B', '\x3', '\x2', ')', '.', '\x2', 
+		'\x12C', '\x2', '@', '\x3', '\x2', '\x2', '\x2', '\x4', '\x45', '\x3', 
+		'\x2', '\x2', '\x2', '\x6', 'H', '\x3', '\x2', '\x2', '\x2', '\b', 'J', 
+		'\x3', '\x2', '\x2', '\x2', '\n', 'R', '\x3', '\x2', '\x2', '\x2', '\f', 
+		'\x61', '\x3', '\x2', '\x2', '\x2', '\xE', '\x65', '\x3', '\x2', '\x2', 
+		'\x2', '\x10', 'p', '\x3', '\x2', '\x2', '\x2', '\x12', 'r', '\x3', '\x2', 
+		'\x2', '\x2', '\x14', '{', '\x3', '\x2', '\x2', '\x2', '\x16', '\x85', 
+		'\x3', '\x2', '\x2', '\x2', '\x18', '\x8C', '\x3', '\x2', '\x2', '\x2', 
+		'\x1A', '\x90', '\x3', '\x2', '\x2', '\x2', '\x1C', '\x92', '\x3', '\x2', 
+		'\x2', '\x2', '\x1E', '\x9C', '\x3', '\x2', '\x2', '\x2', ' ', '\xA0', 
+		'\x3', '\x2', '\x2', '\x2', '\"', '\xA6', '\x3', '\x2', '\x2', '\x2', 
+		'$', '\xAA', '\x3', '\x2', '\x2', '\x2', '&', '\xAD', '\x3', '\x2', '\x2', 
+		'\x2', '(', '\xB6', '\x3', '\x2', '\x2', '\x2', '*', '\xBE', '\x3', '\x2', 
+		'\x2', '\x2', ',', '\xCE', '\x3', '\x2', '\x2', '\x2', '.', '\xD7', '\x3', 
+		'\x2', '\x2', '\x2', '\x30', '\xE1', '\x3', '\x2', '\x2', '\x2', '\x32', 
+		'\xED', '\x3', '\x2', '\x2', '\x2', '\x34', '\xF9', '\x3', '\x2', '\x2', 
+		'\x2', '\x36', '\xFC', '\x3', '\x2', '\x2', '\x2', '\x38', '\x101', '\x3', 
+		'\x2', '\x2', '\x2', ':', '\x103', '\x3', '\x2', '\x2', '\x2', '<', '\x10F', 
+		'\x3', '\x2', '\x2', '\x2', '>', '\x113', '\x3', '\x2', '\x2', '\x2', 
+		'@', '\x41', '\x5', '\x4', '\x3', '\x2', '\x41', '\x3', '\x3', '\x2', 
+		'\x2', '\x2', '\x42', '\x44', '\x5', '\x16', '\f', '\x2', '\x43', '\x42', 
+		'\x3', '\x2', '\x2', '\x2', '\x44', 'G', '\x3', '\x2', '\x2', '\x2', '\x45', 
+		'\x43', '\x3', '\x2', '\x2', '\x2', '\x45', '\x46', '\x3', '\x2', '\x2', 
+		'\x2', '\x46', '\x5', '\x3', '\x2', '\x2', '\x2', 'G', '\x45', '\x3', 
+		'\x2', '\x2', '\x2', 'H', 'I', '\t', '\x2', '\x2', '\x2', 'I', '\a', '\x3', 
+		'\x2', '\x2', '\x2', 'J', 'K', '\t', '\x3', '\x2', '\x2', 'K', '\t', '\x3', 
+		'\x2', '\x2', '\x2', 'L', 'M', '\b', '\x6', '\x1', '\x2', 'M', 'N', '\a', 
+		'\x1F', '\x2', '\x2', 'N', 'O', '\x5', '\n', '\x6', '\x2', 'O', 'P', '\a', 
+		' ', '\x2', '\x2', 'P', 'S', '\x3', '\x2', '\x2', '\x2', 'Q', 'S', '\x5', 
+		'$', '\x13', '\x2', 'R', 'L', '\x3', '\x2', '\x2', '\x2', 'R', 'Q', '\x3', 
+		'\x2', '\x2', '\x2', 'S', '^', '\x3', '\x2', '\x2', '\x2', 'T', 'U', '\f', 
+		'\x6', '\x2', '\x2', 'U', 'V', '\x5', '\b', '\x5', '\x2', 'V', 'W', '\x5', 
+		'\n', '\x6', '\a', 'W', ']', '\x3', '\x2', '\x2', '\x2', 'X', 'Y', '\f', 
+		'\x5', '\x2', '\x2', 'Y', 'Z', '\x5', '\x6', '\x4', '\x2', 'Z', '[', '\x5', 
+		'\n', '\x6', '\x6', '[', ']', '\x3', '\x2', '\x2', '\x2', '\\', 'T', '\x3', 
+		'\x2', '\x2', '\x2', '\\', 'X', '\x3', '\x2', '\x2', '\x2', ']', '`', 
+		'\x3', '\x2', '\x2', '\x2', '^', '\\', '\x3', '\x2', '\x2', '\x2', '^', 
+		'_', '\x3', '\x2', '\x2', '\x2', '_', '\v', '\x3', '\x2', '\x2', '\x2', 
+		'`', '^', '\x3', '\x2', '\x2', '\x2', '\x61', '\x62', '\a', '!', '\x2', 
+		'\x2', '\x62', '\x63', '\x5', '\x10', '\t', '\x2', '\x63', '\x64', '\a', 
+		'\"', '\x2', '\x2', '\x64', '\r', '\x3', '\x2', '\x2', '\x2', '\x65', 
+		'\x66', '\x5', '\x12', '\n', '\x2', '\x66', 'g', '\a', '!', '\x2', '\x2', 
+		'g', 'h', '\x5', '\n', '\x6', '\x2', 'h', 'i', '\a', '\"', '\x2', '\x2', 
+		'i', '\xF', '\x3', '\x2', '\x2', '\x2', 'j', 'q', '\a', '$', '\x2', '\x2', 
+		'k', 'q', '\a', '%', '\x2', '\x2', 'l', 'q', '\a', '&', '\x2', '\x2', 
+		'm', 'q', '\a', '\'', '\x2', '\x2', 'n', 'q', '\a', '(', '\x2', '\x2', 
+		'o', 'q', '\x5', '\f', '\a', '\x2', 'p', 'j', '\x3', '\x2', '\x2', '\x2', 
+		'p', 'k', '\x3', '\x2', '\x2', '\x2', 'p', 'l', '\x3', '\x2', '\x2', '\x2', 
+		'p', 'm', '\x3', '\x2', '\x2', '\x2', 'p', 'n', '\x3', '\x2', '\x2', '\x2', 
+		'p', 'o', '\x3', '\x2', '\x2', '\x2', 'q', '\x11', '\x3', '\x2', '\x2', 
+		'\x2', 'r', 's', '\a', '/', '\x2', '\x2', 's', '\x13', '\x3', '\x2', '\x2', 
+		'\x2', 't', '|', '\a', ')', '\x2', '\x2', 'u', '|', '\a', '*', '\x2', 
+		'\x2', 'v', '|', '\a', '+', '\x2', '\x2', 'w', '|', '\a', ',', '\x2', 
+		'\x2', 'x', '|', '\a', '-', '\x2', '\x2', 'y', '|', '\a', '.', '\x2', 
+		'\x2', 'z', '|', '\x5', '\n', '\x6', '\x2', '{', 't', '\x3', '\x2', '\x2', 
+		'\x2', '{', 'u', '\x3', '\x2', '\x2', '\x2', '{', 'v', '\x3', '\x2', '\x2', 
+		'\x2', '{', 'w', '\x3', '\x2', '\x2', '\x2', '{', 'x', '\x3', '\x2', '\x2', 
+		'\x2', '{', 'y', '\x3', '\x2', '\x2', '\x2', '{', 'z', '\x3', '\x2', '\x2', 
+		'\x2', '|', '\x15', '\x3', '\x2', '\x2', '\x2', '}', '\x86', '\x5', '\x18', 
+		'\r', '\x2', '~', '\x86', '\x5', ',', '\x17', '\x2', '\x7F', '\x86', '\x5', 
 		'*', '\x16', '\x2', '\x80', '\x86', '\x5', '\x30', '\x19', '\x2', '\x81', 
 		'\x86', '\x5', ' ', '\x11', '\x2', '\x82', '\x86', '\x5', ':', '\x1E', 
 		'\x2', '\x83', '\x86', '\x5', '<', '\x1F', '\x2', '\x84', '\x86', '\x5', 
@@ -2377,66 +2392,68 @@ public partial class BoaScriptParser : Parser {
 		'\xF', '\x2', '\xC1', '\xC4', '\a', '\x5', '\x2', '\x2', '\xC2', '\xC5', 
 		'\x5', '\n', '\x6', '\x2', '\xC3', '\xC5', '\a', ')', '\x2', '\x2', '\xC4', 
 		'\xC2', '\x3', '\x2', '\x2', '\x2', '\xC4', '\xC3', '\x3', '\x2', '\x2', 
-		'\x2', '\xC5', '\xC6', '\x3', '\x2', '\x2', '\x2', '\xC6', '\xC7', '\a', 
-		'\x5', '\x2', '\x2', '\xC7', '\xC8', '\x5', '\x16', '\f', '\x2', '\xC8', 
-		'\xC9', '\x3', '\x2', '\x2', '\x2', '\xC9', '\xCA', '\a', ' ', '\x2', 
-		'\x2', '\xCA', '\xCB', '\x5', '(', '\x15', '\x2', '\xCB', '+', '\x3', 
-		'\x2', '\x2', '\x2', '\xCC', '\xCD', '\a', '\x6', '\x2', '\x2', '\xCD', 
-		'\xD0', '\a', '\x1F', '\x2', '\x2', '\xCE', '\xD1', '\x5', '\n', '\x6', 
-		'\x2', '\xCF', '\xD1', '\a', ')', '\x2', '\x2', '\xD0', '\xCE', '\x3', 
-		'\x2', '\x2', '\x2', '\xD0', '\xCF', '\x3', '\x2', '\x2', '\x2', '\xD1', 
-		'\xD2', '\x3', '\x2', '\x2', '\x2', '\xD2', '\xD3', '\a', ' ', '\x2', 
-		'\x2', '\xD3', '\xD4', '\x5', '(', '\x15', '\x2', '\xD4', '-', '\x3', 
-		'\x2', '\x2', '\x2', '\xD5', '\xD6', '\a', '\a', '\x2', '\x2', '\xD6', 
-		'\xD7', '\x5', '(', '\x15', '\x2', '\xD7', '\xD8', '\a', '\x6', '\x2', 
-		'\x2', '\xD8', '\xDB', '\a', '\x1F', '\x2', '\x2', '\xD9', '\xDC', '\x5', 
-		'\n', '\x6', '\x2', '\xDA', '\xDC', '\a', ')', '\x2', '\x2', '\xDB', '\xD9', 
-		'\x3', '\x2', '\x2', '\x2', '\xDB', '\xDA', '\x3', '\x2', '\x2', '\x2', 
-		'\xDC', '\xDD', '\x3', '\x2', '\x2', '\x2', '\xDD', '\xDE', '\a', ' ', 
-		'\x2', '\x2', '\xDE', '/', '\x3', '\x2', '\x2', '\x2', '\xDF', '\xE0', 
-		'\a', '\b', '\x2', '\x2', '\xE0', '\xE3', '\a', '\x1F', '\x2', '\x2', 
-		'\xE1', '\xE4', '\x5', '\n', '\x6', '\x2', '\xE2', '\xE4', '\a', ')', 
-		'\x2', '\x2', '\xE3', '\xE1', '\x3', '\x2', '\x2', '\x2', '\xE3', '\xE2', 
-		'\x3', '\x2', '\x2', '\x2', '\xE4', '\xE5', '\x3', '\x2', '\x2', '\x2', 
-		'\xE5', '\xE6', '\a', ' ', '\x2', '\x2', '\xE6', '\xE9', '\x5', '(', '\x15', 
-		'\x2', '\xE7', '\xEA', '\x5', '\x32', '\x1A', '\x2', '\xE8', '\xEA', '\x5', 
-		'\x34', '\x1B', '\x2', '\xE9', '\xE7', '\x3', '\x2', '\x2', '\x2', '\xE9', 
-		'\xE8', '\x3', '\x2', '\x2', '\x2', '\xE9', '\xEA', '\x3', '\x2', '\x2', 
-		'\x2', '\xEA', '\x31', '\x3', '\x2', '\x2', '\x2', '\xEB', '\xEC', '\a', 
-		'\t', '\x2', '\x2', '\xEC', '\xEF', '\a', '\x1F', '\x2', '\x2', '\xED', 
-		'\xF0', '\x5', '\n', '\x6', '\x2', '\xEE', '\xF0', '\a', ')', '\x2', '\x2', 
-		'\xEF', '\xED', '\x3', '\x2', '\x2', '\x2', '\xEF', '\xEE', '\x3', '\x2', 
-		'\x2', '\x2', '\xF0', '\xF1', '\x3', '\x2', '\x2', '\x2', '\xF1', '\xF2', 
-		'\a', ' ', '\x2', '\x2', '\xF2', '\xF5', '\x5', '(', '\x15', '\x2', '\xF3', 
-		'\xF6', '\x5', '\x32', '\x1A', '\x2', '\xF4', '\xF6', '\x5', '\x34', '\x1B', 
-		'\x2', '\xF5', '\xF3', '\x3', '\x2', '\x2', '\x2', '\xF5', '\xF4', '\x3', 
-		'\x2', '\x2', '\x2', '\xF5', '\xF6', '\x3', '\x2', '\x2', '\x2', '\xF6', 
-		'\x33', '\x3', '\x2', '\x2', '\x2', '\xF7', '\xF8', '\a', '\n', '\x2', 
-		'\x2', '\xF8', '\xF9', '\x5', '(', '\x15', '\x2', '\xF9', '\x35', '\x3', 
-		'\x2', '\x2', '\x2', '\xFA', '\xFB', '\a', '\v', '\x2', '\x2', '\xFB', 
-		'\xFC', '\a', ',', '\x2', '\x2', '\xFC', '\x37', '\x3', '\x2', '\x2', 
-		'\x2', '\xFD', '\x100', '\x5', '\x1C', '\xF', '\x2', '\xFE', '\x100', 
-		'\x5', '\x1E', '\x10', '\x2', '\xFF', '\xFD', '\x3', '\x2', '\x2', '\x2', 
-		'\xFF', '\xFE', '\x3', '\x2', '\x2', '\x2', '\x100', '\x39', '\x3', '\x2', 
-		'\x2', '\x2', '\x101', '\x102', '\a', '\f', '\x2', '\x2', '\x102', '\x103', 
-		'\a', '/', '\x2', '\x2', '\x103', '\x107', '\a', '\x1F', '\x2', '\x2', 
-		'\x104', '\x106', '\x5', '\x38', '\x1D', '\x2', '\x105', '\x104', '\x3', 
-		'\x2', '\x2', '\x2', '\x106', '\x109', '\x3', '\x2', '\x2', '\x2', '\x107', 
-		'\x108', '\x3', '\x2', '\x2', '\x2', '\x107', '\x105', '\x3', '\x2', '\x2', 
-		'\x2', '\x108', '\x10A', '\x3', '\x2', '\x2', '\x2', '\x109', '\x107', 
-		'\x3', '\x2', '\x2', '\x2', '\x10A', '\x10B', '\a', ' ', '\x2', '\x2', 
-		'\x10B', '\x10C', '\x5', '&', '\x14', '\x2', '\x10C', ';', '\x3', '\x2', 
-		'\x2', '\x2', '\x10D', '\x10E', '\a', '\r', '\x2', '\x2', '\x10E', '\x10F', 
-		'\a', '/', '\x2', '\x2', '\x10F', '\x110', '\x5', '&', '\x14', '\x2', 
-		'\x110', '=', '\x3', '\x2', '\x2', '\x2', '\x111', '\x112', '\a', '\xE', 
-		'\x2', '\x2', '\x112', '\x115', '\a', '\x1F', '\x2', '\x2', '\x113', '\x116', 
-		'\x5', '\x12', '\n', '\x2', '\x114', '\x116', '\x5', '\x14', '\v', '\x2', 
-		'\x115', '\x113', '\x3', '\x2', '\x2', '\x2', '\x115', '\x114', '\x3', 
-		'\x2', '\x2', '\x2', '\x116', '\x117', '\x3', '\x2', '\x2', '\x2', '\x117', 
-		'\x118', '\a', ' ', '\x2', '\x2', '\x118', '?', '\x3', '\x2', '\x2', '\x2', 
-		'\x1C', '\x45', 'R', '\\', '^', 'p', '{', '\x85', '\x8C', '\x96', '\x9A', 
-		'\xA4', '\xAA', '\xAD', '\xB3', '\xB6', '\xBC', '\xC4', '\xD0', '\xDB', 
-		'\xE3', '\xE9', '\xEF', '\xF5', '\xFF', '\x107', '\x115',
+		'\x2', '\xC5', '\xC6', '\x3', '\x2', '\x2', '\x2', '\xC6', '\xC9', '\a', 
+		'\x5', '\x2', '\x2', '\xC7', '\xCA', '\x5', '\x1E', '\x10', '\x2', '\xC8', 
+		'\xCA', '\x5', '\n', '\x6', '\x2', '\xC9', '\xC7', '\x3', '\x2', '\x2', 
+		'\x2', '\xC9', '\xC8', '\x3', '\x2', '\x2', '\x2', '\xCA', '\xCB', '\x3', 
+		'\x2', '\x2', '\x2', '\xCB', '\xCC', '\a', ' ', '\x2', '\x2', '\xCC', 
+		'\xCD', '\x5', '(', '\x15', '\x2', '\xCD', '+', '\x3', '\x2', '\x2', '\x2', 
+		'\xCE', '\xCF', '\a', '\x6', '\x2', '\x2', '\xCF', '\xD2', '\a', '\x1F', 
+		'\x2', '\x2', '\xD0', '\xD3', '\x5', '\n', '\x6', '\x2', '\xD1', '\xD3', 
+		'\a', ')', '\x2', '\x2', '\xD2', '\xD0', '\x3', '\x2', '\x2', '\x2', '\xD2', 
+		'\xD1', '\x3', '\x2', '\x2', '\x2', '\xD3', '\xD4', '\x3', '\x2', '\x2', 
+		'\x2', '\xD4', '\xD5', '\a', ' ', '\x2', '\x2', '\xD5', '\xD6', '\x5', 
+		'(', '\x15', '\x2', '\xD6', '-', '\x3', '\x2', '\x2', '\x2', '\xD7', '\xD8', 
+		'\a', '\a', '\x2', '\x2', '\xD8', '\xD9', '\x5', '(', '\x15', '\x2', '\xD9', 
+		'\xDA', '\a', '\x6', '\x2', '\x2', '\xDA', '\xDD', '\a', '\x1F', '\x2', 
+		'\x2', '\xDB', '\xDE', '\x5', '\n', '\x6', '\x2', '\xDC', '\xDE', '\a', 
+		')', '\x2', '\x2', '\xDD', '\xDB', '\x3', '\x2', '\x2', '\x2', '\xDD', 
+		'\xDC', '\x3', '\x2', '\x2', '\x2', '\xDE', '\xDF', '\x3', '\x2', '\x2', 
+		'\x2', '\xDF', '\xE0', '\a', ' ', '\x2', '\x2', '\xE0', '/', '\x3', '\x2', 
+		'\x2', '\x2', '\xE1', '\xE2', '\a', '\b', '\x2', '\x2', '\xE2', '\xE5', 
+		'\a', '\x1F', '\x2', '\x2', '\xE3', '\xE6', '\x5', '\n', '\x6', '\x2', 
+		'\xE4', '\xE6', '\a', ')', '\x2', '\x2', '\xE5', '\xE3', '\x3', '\x2', 
+		'\x2', '\x2', '\xE5', '\xE4', '\x3', '\x2', '\x2', '\x2', '\xE6', '\xE7', 
+		'\x3', '\x2', '\x2', '\x2', '\xE7', '\xE8', '\a', ' ', '\x2', '\x2', '\xE8', 
+		'\xEB', '\x5', '(', '\x15', '\x2', '\xE9', '\xEC', '\x5', '\x32', '\x1A', 
+		'\x2', '\xEA', '\xEC', '\x5', '\x34', '\x1B', '\x2', '\xEB', '\xE9', '\x3', 
+		'\x2', '\x2', '\x2', '\xEB', '\xEA', '\x3', '\x2', '\x2', '\x2', '\xEB', 
+		'\xEC', '\x3', '\x2', '\x2', '\x2', '\xEC', '\x31', '\x3', '\x2', '\x2', 
+		'\x2', '\xED', '\xEE', '\a', '\t', '\x2', '\x2', '\xEE', '\xF1', '\a', 
+		'\x1F', '\x2', '\x2', '\xEF', '\xF2', '\x5', '\n', '\x6', '\x2', '\xF0', 
+		'\xF2', '\a', ')', '\x2', '\x2', '\xF1', '\xEF', '\x3', '\x2', '\x2', 
+		'\x2', '\xF1', '\xF0', '\x3', '\x2', '\x2', '\x2', '\xF2', '\xF3', '\x3', 
+		'\x2', '\x2', '\x2', '\xF3', '\xF4', '\a', ' ', '\x2', '\x2', '\xF4', 
+		'\xF7', '\x5', '(', '\x15', '\x2', '\xF5', '\xF8', '\x5', '\x32', '\x1A', 
+		'\x2', '\xF6', '\xF8', '\x5', '\x34', '\x1B', '\x2', '\xF7', '\xF5', '\x3', 
+		'\x2', '\x2', '\x2', '\xF7', '\xF6', '\x3', '\x2', '\x2', '\x2', '\xF7', 
+		'\xF8', '\x3', '\x2', '\x2', '\x2', '\xF8', '\x33', '\x3', '\x2', '\x2', 
+		'\x2', '\xF9', '\xFA', '\a', '\n', '\x2', '\x2', '\xFA', '\xFB', '\x5', 
+		'(', '\x15', '\x2', '\xFB', '\x35', '\x3', '\x2', '\x2', '\x2', '\xFC', 
+		'\xFD', '\a', '\v', '\x2', '\x2', '\xFD', '\xFE', '\a', ',', '\x2', '\x2', 
+		'\xFE', '\x37', '\x3', '\x2', '\x2', '\x2', '\xFF', '\x102', '\x5', '\x1C', 
+		'\xF', '\x2', '\x100', '\x102', '\x5', '\x1E', '\x10', '\x2', '\x101', 
+		'\xFF', '\x3', '\x2', '\x2', '\x2', '\x101', '\x100', '\x3', '\x2', '\x2', 
+		'\x2', '\x102', '\x39', '\x3', '\x2', '\x2', '\x2', '\x103', '\x104', 
+		'\a', '\f', '\x2', '\x2', '\x104', '\x105', '\a', '/', '\x2', '\x2', '\x105', 
+		'\x109', '\a', '\x1F', '\x2', '\x2', '\x106', '\x108', '\x5', '\x38', 
+		'\x1D', '\x2', '\x107', '\x106', '\x3', '\x2', '\x2', '\x2', '\x108', 
+		'\x10B', '\x3', '\x2', '\x2', '\x2', '\x109', '\x10A', '\x3', '\x2', '\x2', 
+		'\x2', '\x109', '\x107', '\x3', '\x2', '\x2', '\x2', '\x10A', '\x10C', 
+		'\x3', '\x2', '\x2', '\x2', '\x10B', '\x109', '\x3', '\x2', '\x2', '\x2', 
+		'\x10C', '\x10D', '\a', ' ', '\x2', '\x2', '\x10D', '\x10E', '\x5', '&', 
+		'\x14', '\x2', '\x10E', ';', '\x3', '\x2', '\x2', '\x2', '\x10F', '\x110', 
+		'\a', '\r', '\x2', '\x2', '\x110', '\x111', '\a', '/', '\x2', '\x2', '\x111', 
+		'\x112', '\x5', '&', '\x14', '\x2', '\x112', '=', '\x3', '\x2', '\x2', 
+		'\x2', '\x113', '\x114', '\a', '\xE', '\x2', '\x2', '\x114', '\x117', 
+		'\a', '\x1F', '\x2', '\x2', '\x115', '\x118', '\x5', '\x12', '\n', '\x2', 
+		'\x116', '\x118', '\x5', '\x14', '\v', '\x2', '\x117', '\x115', '\x3', 
+		'\x2', '\x2', '\x2', '\x117', '\x116', '\x3', '\x2', '\x2', '\x2', '\x118', 
+		'\x119', '\x3', '\x2', '\x2', '\x2', '\x119', '\x11A', '\a', ' ', '\x2', 
+		'\x2', '\x11A', '?', '\x3', '\x2', '\x2', '\x2', '\x1D', '\x45', 'R', 
+		'\\', '^', 'p', '{', '\x85', '\x8C', '\x96', '\x9A', '\xA4', '\xAA', '\xAD', 
+		'\xB3', '\xB6', '\xBC', '\xC4', '\xC9', '\xD2', '\xDD', '\xE5', '\xEB', 
+		'\xF1', '\xF7', '\x101', '\x109', '\x117',
 	};
 
 	public static readonly ATN _ATN =
