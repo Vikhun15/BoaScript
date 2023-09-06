@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -10,30 +11,14 @@ namespace AntlrTester
     public class BoaScriptVisitorExecutor : BoaScriptBaseVisitor<object>
     {
         Env env;
-        TypeSystem ts;
 
         public BoaScriptVisitorExecutor(Env env) 
         {
             this.env = env;
         }
 
-        public object VisitInBlock_([NotNull] BoaScriptParser.InBlockContext context)
+        public override object VisitInBlock([NotNull] BoaScriptParser.InBlockContext context)
         {
-            foreach(var temp in context.statementList().statement())
-            {
-                if(temp.statementLine() != null)
-                {
-                    if(temp.statementLine().printStatement() != null)
-                    {
-                        VisitPrintStatement_(temp.statementLine().printStatement());
-                    }
-                    if (temp.statementLine().assignStatement() != null)
-                    {
-                        VisitAssignStatement_(temp.statementLine().assignStatement());
-                    }
-                }
-            }
-
             return base.VisitInBlock(context);
         }
 
@@ -43,67 +28,152 @@ namespace AntlrTester
 
             if(cond.Evaluate(context.expression(), env))
             {
-                return VisitInBlock_(context.inBlock());
+                return VisitInBlock(context.inBlock());
             }
             else
             {
                 if(context.elseifStatement() != null)
                 {
-                    VisitElseifStatement_(context.elseifStatement());
+                    return VisitElseifStatement(context.elseifStatement());
                 }
                 else if (context.elseStatement() != null)
                 {
-                    VisitElseStatement_(context.elseStatement());
+                    return VisitElseStatement(context.elseStatement());
                 }
             }
 
-            return base.VisitIfStatement(context);
+            return null;
         }
 
-        public object VisitElseifStatement_([NotNull] BoaScriptParser.ElseifStatementContext context)
+        public override object VisitElseifStatement([NotNull] BoaScriptParser.ElseifStatementContext context)
         {
             Condition cond = new Condition();
             if (cond.Evaluate(context.expression(), env))
             {
-                VisitInBlock_(context.inBlock());
+                return base.VisitInBlock(context.inBlock());
             }
             else
             {
                 if (context.elseifStatement() != null)
                 {
-                    VisitElseifStatement_(context.elseifStatement());
+                    return base.VisitElseifStatement(context.elseifStatement());
                 }
                 else if (context.elseStatement() != null)
                 {
-                    VisitElseStatement_(context.elseStatement());
+                    return base.VisitElseStatement(context.elseStatement());
                 }
             }
 
-            return base.VisitElseifStatement(context);
+            return null;
         }
 
-        public object VisitElseStatement_([NotNull]BoaScriptParser.ElseStatementContext context)
+        public override object VisitElseStatement([NotNull]BoaScriptParser.ElseStatementContext context)
         {
-            VisitInBlock_(context.inBlock());
-            return base.VisitElseStatement(context);
+            return base.VisitInBlock(context.inBlock());
         }
 
-        public void VisitAssignStatement_([NotNull] BoaScriptParser.AssignStatementContext context)
+        public override object VisitAssignStatement([NotNull] BoaScriptParser.AssignStatementContext context)
         {
             Condition cond = new Condition();
 
-            if(context.expression().logicalOp() != null)
+
+            if(context.expression() != null && context.assignPostfix() == null)
             {
-                env[context.varName().GetText()].Value.value = cond.Evaluate(context.expression(), env);
+                if (context.expression().logicalOp() != null)
+                {
+                    env[context.varName().GetText()].Value.value = cond.Evaluate(context.expression(), env);
+                }
+                else if (context.expression().arithmeticOp() != null)
+                {
+                    env[context.varName().GetText()].Value.value = cond.EvaluateMath(context.expression(), env);
+                }
+                else
+                {
+                    env[context.varName().GetText()].Value.value = context.GetText();
+                }
             }
-            else if(context.expression().arithmeticOp() != null)
+            if(context.assignPrefix() != null)
             {
-                env[context.varName().GetText()].Value.value = cond.EvaluateMath(context.expression(), env);
+                if(context.assignPrefix().INC() != null)
+                {
+                    env[context.varName().GetText()].Value.value = Convert.ToInt32(env[context.varName().GetText()].Value.value) + 1;
+                }
+                if (context.assignPrefix().DEC() != null)
+                {
+                    env[context.varName().GetText()].Value.value = Convert.ToInt32(env[context.varName().GetText()].Value.value) - 1;
+                }
             }
-            else
+            if (context.assignPostfix() != null)
             {
-                env[context.varName().GetText()].Value.value = context.GetText();
+                if (env[context.varName().GetText()].Value.INT != null)
+                {
+                    if (context.assignPostfix().PLUSE() != null)
+                    {
+                        env[context.varName().GetText()].Value.value = Convert.ToInt32(env[context.varName().GetText()].Value.value)
+                                                                     + Convert.ToInt32(cond.EvaluateMath(context.expression(), env));
+                    }
+                    if (context.assignPostfix().MINUSE() != null)
+                    {
+                        env[context.varName().GetText()].Value.value = Convert.ToInt32(env[context.varName().GetText()].Value.value)
+                                                                     - Convert.ToInt32(cond.EvaluateMath(context.expression(), env));
+                    }
+                    if (context.assignPostfix().MULTE() != null)
+                    {
+                        env[context.varName().GetText()].Value.value = Convert.ToInt32(env[context.varName().GetText()].Value.value)
+                                                                     * Convert.ToInt32(cond.EvaluateMath(context.expression(), env));
+                    }
+                    if (context.assignPostfix().DIVE() != null)
+                    {
+                        env[context.varName().GetText()].Value.value = Convert.ToInt32(env[context.varName().GetText()].Value.value)
+                                                                     / Convert.ToInt32(cond.EvaluateMath(context.expression(), env));
+                    }
+                    if (context.assignPostfix().POWE() != null)
+                    {
+                        env[context.varName().GetText()].Value.value = Convert.ToInt32(env[context.varName().GetText()].Value.value)
+                                                                     ^ Convert.ToInt32(cond.EvaluateMath(context.expression(), env));
+                    }
+                    if (context.assignPostfix().MODE() != null)
+                    {
+                        env[context.varName().GetText()].Value.value = Convert.ToInt32(env[context.varName().GetText()].Value.value)
+                                                                     % Convert.ToInt32(cond.EvaluateMath(context.expression(), env));
+                    }
+                }
+                if (env[context.varName().GetText()].Value.FLOAT != null)
+                {
+                    if (context.assignPostfix().PLUSE() != null)
+                    {
+                        env[context.varName().GetText()].Value.value = Convert.ToDouble(env[context.varName().GetText()].Value.value)
+                                                                     + Convert.ToDouble(cond.EvaluateMath(context.expression(), env));
+                    }
+                    if (context.assignPostfix().MINUSE() != null)
+                    {
+                        env[context.varName().GetText()].Value.value = Convert.ToDouble(env[context.varName().GetText()].Value.value)
+                                                                     - Convert.ToDouble(cond.EvaluateMath(context.expression(), env));
+                    }
+                    if (context.assignPostfix().MULTE() != null)
+                    {
+                        env[context.varName().GetText()].Value.value = Convert.ToDouble(env[context.varName().GetText()].Value.value)
+                                                                     * Convert.ToDouble(cond.EvaluateMath(context.expression(), env));
+                    }
+                    if (context.assignPostfix().DIVE() != null)
+                    {
+                        env[context.varName().GetText()].Value.value = Convert.ToDouble(env[context.varName().GetText()].Value.value)
+                                                                     / Convert.ToDouble(cond.EvaluateMath(context.expression(), env));
+                    }
+                    if (context.assignPostfix().POWE() != null)
+                    {
+                        env[context.varName().GetText()].Value.value = Math.Pow(Convert.ToDouble(env[context.varName().GetText()].Value.value),
+                                                                                Convert.ToDouble(cond.EvaluateMath(context.expression(), env)));
+                    }
+                    if (context.assignPostfix().MODE() != null)
+                    {
+                        env[context.varName().GetText()].Value.value = Convert.ToDouble(env[context.varName().GetText()].Value.value)
+                                                                     % Convert.ToDouble(cond.EvaluateMath(context.expression(), env));
+                    }
+                }
             }
+
+            return base.VisitAssignStatement(context);
         }
 
         public override object VisitWhileStatement([NotNull] BoaScriptParser.WhileStatementContext context)
@@ -112,12 +182,12 @@ namespace AntlrTester
             bool expr = cond.Evaluate(context.expression(), env);
             while (expr)
             {
-                VisitInBlock_(context.inBlock());
+                base.VisitInBlock(context.inBlock());
                 expr = cond.Evaluate(context.expression(), env);
             }
 
 
-            return base.VisitWhileStatement(context);
+            return null;
         }
 
         public override object VisitDowhileStatement([NotNull] BoaScriptParser.DowhileStatementContext context)
@@ -126,37 +196,98 @@ namespace AntlrTester
             bool expr = cond.Evaluate(context.expression(), env);
             do
             {
-                VisitInBlock_(context.inBlock());
+                base.VisitInBlock(context.inBlock());
                 expr = cond.Evaluate(context.expression(), env);
             } while (expr);
 
 
-            return base.VisitDowhileStatement(context);
+            return null;
         }
 
         public override object VisitForStatement([NotNull] BoaScriptParser.ForStatementContext context)
         {
-
-            Condition cond = new Condition();
-            for (; cond.Evaluate(context.expression()[0], env); VisitAssignStatement_(context.assignStatement()))
+            if(context.normalFor() != null)
             {
-                //TODO: all the possibilities
-                VisitInBlock_(context.inBlock());
-            }
-
-            return base.VisitForStatement(context);
-        }
-
-        private void VisitPrintStatement_([NotNull] BoaScriptParser.PrintStatementContext context)
-        {
-            if(context.varName() != null)
-            {
-                Console.WriteLine(env[context.varName().ID().GetText()].GetValue());
+                Condition cond = new Condition();
+                for (; cond.Evaluate(context.normalFor().expression()[0], env);)
+                {
+                    base.VisitInBlock(context.inBlock());
+                    VisitAssignStatement(context.normalFor().assignStatement());
+                }
             }
             else
             {
-                Console.WriteLine(context.allData().GetText().Trim('\'').Trim('"'));
+                for(int i = 0; i < Convert.ToInt32(context.INT().GetText()); ++i)
+                {
+                    base.VisitInBlock(context.inBlock());
+                }
             }
+
+            return null;
+        }
+
+        public override object VisitPrintStatement([NotNull] BoaScriptParser.PrintStatementContext context)
+        {
+            if(context.PRINTLINE() != null)
+            {
+                if (context.varName() != null)
+                {
+                    Console.WriteLine(env[context.varName().ID().GetText()].GetValue());
+                }
+                else if (context.allData().expression() != null)
+                {
+                    Condition cond = new Condition();
+                    Console.WriteLine(cond.EvaluateMath(context.allData().expression(), env));
+                }
+                else
+                {
+                    Console.WriteLine(context.allData().GetText().Trim('\'').Trim('"'));
+                }
+            }
+            if (context.PRINT() != null)
+            {
+                if (context.varName() != null)
+                {
+                    Console.Write(env[context.varName().ID().GetText()].GetValue());
+                }
+                else if (context.allData().expression() != null)
+                {
+                    Condition cond = new Condition();
+                    Console.Write(cond.EvaluateMath(context.allData().expression(), env));
+                }
+                else
+                {
+                    Console.Write(context.allData().GetText().Trim('\'').Trim('"'));
+                }
+            }
+            return base.VisitPrintStatement(context);
+        }
+
+        public override object VisitFunctionStatement([NotNull] BoaScriptParser.FunctionStatementContext context)
+        {
+            return null;
+        }
+
+        public override object VisitClassInsideCall([NotNull] BoaScriptParser.ClassInsideCallContext context)
+        {
+            env = env.GetEnv(context.ID().GetText());
+            if(context.callingStatement() != null)
+            {
+                base.VisitCallingStatement(context.callingStatement());
+            }
+            var result = base.VisitClassInsideCall(context);
+            env = env.Parent;
+            return result;
+        }
+
+        public override object VisitCallingStatement([NotNull] BoaScriptParser.CallingStatementContext context)
+        {
+            env = env.GetEnv(context.ID().GetText());
+            var block = env[context.ID().GetText()].Value.blockContext;
+            base.VisitBlock(block);
+            var result = base.VisitCallingStatement(context);
+            env = env.Parent;
+            return result;
         }
     }
 }

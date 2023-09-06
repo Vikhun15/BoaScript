@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Runtime.Remoting.Messaging;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -10,6 +11,7 @@ namespace AntlrTester
     public class SimpleExpression
     {
         public object value { get; set; }
+        public BoaScriptParser.BlockContext blockContext = null;
 
         public object INT = null;
         public object FLOAT = null;
@@ -17,6 +19,8 @@ namespace AntlrTester
         public object CHAR = null;
         public object STRING = null;
         public object NULL = null;
+        public object FUNCTION = null;
+        public object CLASS = null;
 
 
 
@@ -55,9 +59,30 @@ namespace AntlrTester
 
         }
 
+        public SimpleExpression(BoaScriptParser.FunctionStatementContext context)
+        {
+            this.value = null;
+            this.FUNCTION = new object();
+            blockContext = context.block();
+        }
+
+        public SimpleExpression(BoaScriptParser.ClassStatementContext context)
+        {
+            this.value = null;
+            this.CLASS = new object();
+            blockContext = context.block();
+        }
+
         public string GetText()
         {
-            return value.ToString();
+            if(value != null)
+            {
+                return value.ToString();
+            }
+            else
+            {
+                return "block context";
+            }
         }
     }
 }

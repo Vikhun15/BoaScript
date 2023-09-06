@@ -26,6 +26,18 @@ namespace AntlrTester
             this.Type = type;
             this.Value = new SimpleExpression(value);
         }
+        public Symbol(string name, BSType type, BoaScriptParser.FunctionStatementContext value)
+        {
+            this.Name = name;
+            this.Type = type;
+            this.Value = new SimpleExpression(value);
+        }
+        public Symbol(string name, BSType type, BoaScriptParser.ClassStatementContext value)
+        {
+            this.Name = name;
+            this.Type = type;
+            this.Value = new SimpleExpression(value);
+        }
 
         public override string ToString()
         {

@@ -37,11 +37,30 @@ namespace AntlrTester
             return this.subenvs[name];
         }
 
+        public Symbol Getvariable(string name)
+        {
+            if (this.table.ContainsKey(name))
+            {
+                return this.table[name];
+            }
+            else
+            {
+                foreach(Env nEnv in this.subenvs.Values)
+                {
+                    if (nEnv.table.ContainsKey(name))
+                    {
+                        return nEnv[name];
+                    }
+                }
+                return null;
+            }
+        }
+
         public Symbol this[string name]
         {
             get
             {
-                return this.table.ContainsKey(name) ? this.table[name] : this.Parent?[name];
+                return this.table.ContainsKey(name) ? this.table[name] : ParentEnv().Getvariable(name); ;
             }
             set
             {

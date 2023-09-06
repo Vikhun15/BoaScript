@@ -44,35 +44,23 @@ public interface IBoaScriptVisitor<Result> : IParseTreeVisitor<Result> {
 	/// <return>The visitor result.</return>
 	Result VisitStatementList([NotNull] BoaScriptParser.StatementListContext context);
 	/// <summary>
-	/// Visit a parse tree produced by <see cref="BoaScriptParser.arithmeticOp"/>.
+	/// Visit a parse tree produced by <see cref="BoaScriptParser.statement"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	/// <return>The visitor result.</return>
-	Result VisitArithmeticOp([NotNull] BoaScriptParser.ArithmeticOpContext context);
+	Result VisitStatement([NotNull] BoaScriptParser.StatementContext context);
 	/// <summary>
-	/// Visit a parse tree produced by <see cref="BoaScriptParser.logicalOp"/>.
+	/// Visit a parse tree produced by <see cref="BoaScriptParser.statementLine"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	/// <return>The visitor result.</return>
-	Result VisitLogicalOp([NotNull] BoaScriptParser.LogicalOpContext context);
+	Result VisitStatementLine([NotNull] BoaScriptParser.StatementLineContext context);
 	/// <summary>
-	/// Visit a parse tree produced by <see cref="BoaScriptParser.expression"/>.
+	/// Visit a parse tree produced by <see cref="BoaScriptParser.emptyStatement"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	/// <return>The visitor result.</return>
-	Result VisitExpression([NotNull] BoaScriptParser.ExpressionContext context);
-	/// <summary>
-	/// Visit a parse tree produced by <see cref="BoaScriptParser.listType"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	/// <return>The visitor result.</return>
-	Result VisitListType([NotNull] BoaScriptParser.ListTypeContext context);
-	/// <summary>
-	/// Visit a parse tree produced by <see cref="BoaScriptParser.indexing"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	/// <return>The visitor result.</return>
-	Result VisitIndexing([NotNull] BoaScriptParser.IndexingContext context);
+	Result VisitEmptyStatement([NotNull] BoaScriptParser.EmptyStatementContext context);
 	/// <summary>
 	/// Visit a parse tree produced by <see cref="BoaScriptParser.typeName"/>.
 	/// </summary>
@@ -92,24 +80,6 @@ public interface IBoaScriptVisitor<Result> : IParseTreeVisitor<Result> {
 	/// <return>The visitor result.</return>
 	Result VisitAllData([NotNull] BoaScriptParser.AllDataContext context);
 	/// <summary>
-	/// Visit a parse tree produced by <see cref="BoaScriptParser.statement"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	/// <return>The visitor result.</return>
-	Result VisitStatement([NotNull] BoaScriptParser.StatementContext context);
-	/// <summary>
-	/// Visit a parse tree produced by <see cref="BoaScriptParser.statementLine"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	/// <return>The visitor result.</return>
-	Result VisitStatementLine([NotNull] BoaScriptParser.StatementLineContext context);
-	/// <summary>
-	/// Visit a parse tree produced by <see cref="BoaScriptParser.emptyStatement"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	/// <return>The visitor result.</return>
-	Result VisitEmptyStatement([NotNull] BoaScriptParser.EmptyStatementContext context);
-	/// <summary>
 	/// Visit a parse tree produced by <see cref="BoaScriptParser.variableDeclaration"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -122,17 +92,53 @@ public interface IBoaScriptVisitor<Result> : IParseTreeVisitor<Result> {
 	/// <return>The visitor result.</return>
 	Result VisitAssignStatement([NotNull] BoaScriptParser.AssignStatementContext context);
 	/// <summary>
-	/// Visit a parse tree produced by <see cref="BoaScriptParser.arithmeticStatement"/>.
+	/// Visit a parse tree produced by <see cref="BoaScriptParser.listType"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	/// <return>The visitor result.</return>
-	Result VisitArithmeticStatement([NotNull] BoaScriptParser.ArithmeticStatementContext context);
+	Result VisitListType([NotNull] BoaScriptParser.ListTypeContext context);
+	/// <summary>
+	/// Visit a parse tree produced by <see cref="BoaScriptParser.indexing"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitIndexing([NotNull] BoaScriptParser.IndexingContext context);
+	/// <summary>
+	/// Visit a parse tree produced by <see cref="BoaScriptParser.arithmeticOp"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitArithmeticOp([NotNull] BoaScriptParser.ArithmeticOpContext context);
+	/// <summary>
+	/// Visit a parse tree produced by <see cref="BoaScriptParser.assignPrefix"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitAssignPrefix([NotNull] BoaScriptParser.AssignPrefixContext context);
+	/// <summary>
+	/// Visit a parse tree produced by <see cref="BoaScriptParser.assignPostfix"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitAssignPostfix([NotNull] BoaScriptParser.AssignPostfixContext context);
 	/// <summary>
 	/// Visit a parse tree produced by <see cref="BoaScriptParser.operator"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	/// <return>The visitor result.</return>
 	Result VisitOperator([NotNull] BoaScriptParser.OperatorContext context);
+	/// <summary>
+	/// Visit a parse tree produced by <see cref="BoaScriptParser.logicalOp"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitLogicalOp([NotNull] BoaScriptParser.LogicalOpContext context);
+	/// <summary>
+	/// Visit a parse tree produced by <see cref="BoaScriptParser.expression"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitExpression([NotNull] BoaScriptParser.ExpressionContext context);
 	/// <summary>
 	/// Visit a parse tree produced by <see cref="BoaScriptParser.simpleExpression"/>.
 	/// </summary>
@@ -157,6 +163,12 @@ public interface IBoaScriptVisitor<Result> : IParseTreeVisitor<Result> {
 	/// <param name="context">The parse tree.</param>
 	/// <return>The visitor result.</return>
 	Result VisitForStatement([NotNull] BoaScriptParser.ForStatementContext context);
+	/// <summary>
+	/// Visit a parse tree produced by <see cref="BoaScriptParser.normalFor"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitNormalFor([NotNull] BoaScriptParser.NormalForContext context);
 	/// <summary>
 	/// Visit a parse tree produced by <see cref="BoaScriptParser.whileStatement"/>.
 	/// </summary>
@@ -211,6 +223,18 @@ public interface IBoaScriptVisitor<Result> : IParseTreeVisitor<Result> {
 	/// <param name="context">The parse tree.</param>
 	/// <return>The visitor result.</return>
 	Result VisitClassStatement([NotNull] BoaScriptParser.ClassStatementContext context);
+	/// <summary>
+	/// Visit a parse tree produced by <see cref="BoaScriptParser.classInsideCall"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitClassInsideCall([NotNull] BoaScriptParser.ClassInsideCallContext context);
+	/// <summary>
+	/// Visit a parse tree produced by <see cref="BoaScriptParser.callingStatement"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitCallingStatement([NotNull] BoaScriptParser.CallingStatementContext context);
 	/// <summary>
 	/// Visit a parse tree produced by <see cref="BoaScriptParser.printStatement"/>.
 	/// </summary>

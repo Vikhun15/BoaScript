@@ -9,6 +9,8 @@ using System.Threading.Tasks;
 using System.Data;
 using System.Runtime.Remoting.Messaging;
 using System.Diagnostics;
+using System.IO;
+using Antlr4.Runtime.Tree;
 
 namespace AntlrTester
 {
@@ -19,6 +21,17 @@ namespace AntlrTester
         public int count = 0;
         public List<Error> errors = new List<Error>();
 
+
+        public static IParseTree ReadAst(string fileName)
+        {
+            var code = File.ReadAllText(Path.Combine(Environment.CurrentDirectory, fileName));
+            var inputStream = new AntlrInputStream(code);
+            var lexer = new BoaScriptLexer(inputStream);
+            var tokenStream = new CommonTokenStream(lexer);
+            var parser = new BoaScriptParser(tokenStream);
+            var context = parser.program();
+            return context;
+        }
 
         private static string GetPosition(ParserRuleContext ctx)
         {
@@ -109,31 +122,72 @@ namespace AntlrTester
 
         public override object VisitAssignStatement([NotNull] BoaScriptParser.AssignStatementContext context)
         {
-            CheckExpression(context.expression());
+            if(context.expression() != null)
+            {
+                CheckExpression(context.expression());
 
-            BSType expressionType;
+                BSType expressionType;
 
-            if (env.ContainsVariable(context.varName().GetText()))
-            {
-                expressionType = env[context.varName().GetText()].Type;
-            }
-            else if (context.expression().simpleExpression() != null)
-            {
-                expressionType = GetType(context.expression().simpleExpression());
-            }
-            else
-            {
-                expressionType = ts.CreateType("int");
-            }
-            var varName = context.varName().GetText();
-            var symbol = GetVariableFromScope(context.varName(), varName);
-
-            if(symbol != null)
-            {
-                var varType = symbol.Type;
-                if (!expressionType.InheritsFrom(varType))
+                if (env.ContainsVariable(context.varName().GetText()))
                 {
-                    WriteError($"type '{expressionType.Name}' is not assignable to variable '{varName}' of type '{varType.Name}'", context);
+                    expressionType = env[context.varName().GetText()].Type;
+                }
+                else if (context.expression().simpleExpression() != null)
+                {
+                    expressionType = GetType(context.expression().simpleExpression());
+                }
+                else
+                {
+                    expressionType = ts.CreateType("int");
+                }
+                var varName = context.varName().GetText();
+                var symbol = GetVariableFromScope(context.varName(), varName);
+    
+                if(symbol != null)
+                {
+                   var varType = symbol.Type;
+                    if (!expressionType.InheritsFrom(varType))
+                    {
+                        WriteError($"type '{expressionType.Name}' is not assignable to variable '{varName}' of type '{varType.Name}'", context);
+                    }
+                }
+            }
+            if(context.assignPrefix() != null)
+            {
+                try
+                {
+                    var var = env[context.varName().GetText()];
+                    if(var.Value.INT == null)
+                    {
+                        WriteError("Wrong variable type, expected 'int'", context.varName());
+                    }
+                }
+                catch
+                {
+                    WriteError($"Variable {context.varName().GetText()} doesn't exist in the current context", context.varName());
+                }
+            }
+            if (context.assignPostfix() != null)
+            {
+                try
+                {
+                    var var = env[context.varName().GetText()];
+                    if (var.Value.INT == null)
+                    {
+                        WriteError("Wrong variable type, expected 'int'", context.varName());
+                    }
+                    if(context.expression() != null)
+                    {
+                        CheckExpression(context.expression());
+                    }
+                    else
+                    {
+                        WriteError("Missing expression after assignment operator", context.assignPostfix());
+                    }
+                }
+                catch
+                {
+                    WriteError($"Variable {context.varName().GetText()} doesn't exist in the current context", context.varName());
                 }
             }
 
@@ -485,12 +539,24 @@ namespace AntlrTester
             return base.VisitWhileStatement(context);
         }
 
+        public override object VisitForStatement([NotNull] BoaScriptParser.ForStatementContext context)
+        {
+            if(context.INT() != null)
+            {
+                if(Convert.ToInt32(context.INT().GetText()) < 1)
+                {
+                    WriteError("Number cannot be less than 1", context);
+                }
+            }
+            return base.VisitForStatement(context);
+        }
+
         public override object VisitFunctionStatement([NotNull] BoaScriptParser.FunctionStatementContext context)
         {
             if (!env.ContainsVariable(context.ID().GetText()))
             {
 
-                var symbol = new Symbol(context.ID().GetText(), new TypeSystem().CreateType("function"));
+                var symbol = new Symbol(context.ID().GetText(), new TypeSystem().CreateType("function"), context);
 
                 AddVariableToScope(context, symbol);
 
@@ -502,7 +568,7 @@ namespace AntlrTester
                 if (!(env[context.ID().GetText()].Type.Name == "function"))
                 {
 
-                    var symbol = new Symbol(context.ID().GetText(), new TypeSystem().CreateType("function"));
+                    var symbol = new Symbol(context.ID().GetText(), new TypeSystem().CreateType("function"), context);
 
                     AddVariableToScope(context, symbol);
 
@@ -525,7 +591,7 @@ namespace AntlrTester
             if (!env.ContainsVariable(context.ID().GetText()))
             {
 
-                var symbol = new Symbol(context.ID().GetText(), new TypeSystem().CreateType("class"));
+                var symbol = new Symbol(context.ID().GetText(), new TypeSystem().CreateType("class"), context);
 
                 AddVariableToScope(context, symbol);
 
@@ -536,7 +602,7 @@ namespace AntlrTester
             {
                 if (!(env[context.ID().GetText()].Type.Name == "class"))
                 {
-                    var symbol = new Symbol(context.ID().GetText(), new TypeSystem().CreateType("class"));
+                    var symbol = new Symbol(context.ID().GetText(), new TypeSystem().CreateType("class"), context);
 
                     AddVariableToScope(context, symbol);
 
@@ -550,6 +616,101 @@ namespace AntlrTester
             }
 
             return base.VisitClassStatement(context);
+        }
+
+        public override object VisitCallingStatement([NotNull] BoaScriptParser.CallingStatementContext context)
+        {
+            try
+            {
+                var variable = env[context.ID().GetText()];
+            }
+            catch
+            {
+                WriteError($"Function/Class with name {context.ID().GetText()} doesn't exist", context);
+            }
+            return base.VisitCallingStatement(context);
+        }
+
+        public override object VisitClassInsideCall([NotNull] BoaScriptParser.ClassInsideCallContext context)
+        {
+            try
+            {
+                _ = env[context.ID().GetText()];
+                if(context.varName() != null)
+                {
+                    if (env.GetEnv(context.ID().GetText())[context.varName().GetText()] == null)
+                    {
+                        WriteError($"Class parameter exist with name {context.varName().GetText()}", context);
+                    }
+                }
+                if (context.callingStatement() != null)
+                {
+                    if (env.GetEnv(context.ID().GetText())[context.callingStatement().ID().GetText()] == null)
+                    {
+                        WriteError($"Class method exist with name {context.callingStatement().ID().GetText()}", context);
+                    }
+                }
+
+            }
+            catch
+            {
+                WriteError($"Class doesn't exist with name {context.ID().GetText()}", context);
+            }
+            return base.VisitClassInsideCall(context);
+        }
+
+        public override object VisitImportStatement([NotNull] BoaScriptParser.ImportStatementContext context)
+        {
+            string className = "";
+            string filename = "";
+            if(context.STRING() != null)
+            {
+                if (!context.STRING().GetText().EndsWith(".boa"))
+                {
+                    WriteError("Calling of classname/library by filename must end with '.boa' extension", context);
+                }
+                else
+                {
+                    filename = context.STRING().GetText();
+                    className = context.STRING().GetText().Replace(".boa", "");
+                }
+            }
+            if (context.ID() != null)
+            {
+                if (context.ID().GetText().EndsWith(".boa"))
+                {
+                    WriteError("Calling of classname/library by ID cannot end with '.boa' extension", context);
+                }
+                else
+                {
+                    filename = context.ID().GetText() + ".boa";
+                    className = context.ID().GetText();
+                }
+            }
+
+            string path = Path.Combine(Environment.CurrentDirectory, filename);
+
+            if (!File.Exists(path))
+            {
+                WriteError($"Library/File with name {context.STRING().GetText()} doesn't exist", context);
+            }
+            else
+            {
+                try
+                {
+                    var visitor = new BoaScriptVisitor();
+                    visitor.Visit(ReadAst(filename));
+
+                    env.AddEnv(className, visitor.env);
+
+                }
+                catch
+                {
+                    WriteError($"Unable to read library/file {className}",context);
+                }
+            }
+
+            return base.VisitImportStatement(context);
         }
     }
 }
