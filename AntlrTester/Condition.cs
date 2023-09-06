@@ -9,7 +9,7 @@ using NCalc;
 using System.Threading;
 using static BoaScriptParser;
 
-namespace AntlrTester
+namespace AntlrRunner
 {
     internal class Condition
     {

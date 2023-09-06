@@ -12,7 +12,7 @@ using System.Diagnostics;
 using System.IO;
 using Antlr4.Runtime.Tree;
 
-namespace AntlrTester
+namespace AntlrRunner
 {
     public class BoaScriptVisitor : BoaScriptBaseVisitor<object>
     {
