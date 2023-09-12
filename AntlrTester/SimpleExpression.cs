@@ -59,6 +59,56 @@ namespace AntlrRunner
 
         }
 
+        public SimpleExpression(BoaScriptParser.ExpressionContext context, Env env)
+        {
+            Condition cond = new Condition();
+
+            if(context.logicalOp() != null)
+            {
+                this.value = Convert.ToBoolean(cond.Evaluate(context, env));
+                this.BOOLEAN = new object();
+            }
+
+            if(context.arithmeticOp() != null)
+            {
+                this.value = Convert.ToInt32(cond.EvaluateMath(context, env));
+                this.INT = new object();
+            }
+
+            if(context.brExpression() != null)
+            {
+                var temp = new SimpleExpression(context.brExpression().expression(), env);
+                this.value = temp.value;
+                this.blockContext = temp.blockContext;
+                this.INT = temp.INT;
+                this.FLOAT = temp.FLOAT;
+                this.BOOLEAN = temp.BOOLEAN;
+                this.CHAR = temp.CHAR;
+                this.STRING = temp.STRING;
+                this.NULL = temp.NULL;
+                this.FUNCTION = temp.FUNCTION;
+                this.CLASS = temp.CLASS;
+
+            }
+
+            if(context.simpleExpression() != null)
+            {
+
+                var temp = new SimpleExpression(context.simpleExpression());
+                this.value = temp.value;
+                this.blockContext = temp.blockContext;
+                this.INT = temp.INT;
+                this.FLOAT = temp.FLOAT;
+                this.BOOLEAN = temp.BOOLEAN;
+                this.CHAR = temp.CHAR;
+                this.STRING = temp.STRING;
+                this.NULL = temp.NULL;
+                this.FUNCTION = temp.FUNCTION;
+                this.CLASS = temp.CLASS;
+            }
+
+        }
+
         public SimpleExpression(BoaScriptParser.FunctionStatementContext context)
         {
             this.value = null;

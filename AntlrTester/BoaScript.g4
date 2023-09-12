@@ -23,9 +23,9 @@ POWE : '^=';
 MODE : '%=';
 
 //Logikai operátorok
-GREATER : '>'|('is greater than');
+GREATER : '>'|'&gt'|('is greater than');
 GREATEREQ: '>='|('is greater or equal to');
-LESS : '<'|('is less than');
+LESS : '<'|'&lt'|('is less than');
 LESSEQ: '<='|('is less or equal to');
 EQUAL : '=='|('is equal to');
 NEQUAL : '!='|('is not equal to');
@@ -75,35 +75,23 @@ statementList: statement*;
 statement : statementLine
             | whileStatement
             | forStatement
+            | loopStatement
             | ifStatement
             | functionStatement
             | classStatement
             | emptyStatement;
 
-statementLine : (variableDeclaration 
+statementLine : everyStatement END_LINE;
+
+everyStatement : variableDeclaration 
                 | assignStatement 
                 | dowhileStatement 
                 | importStatement 
                 | printStatement
                 | callingStatement
-                | classInsideCall) END_LINE;
+                | classInsideCall;
 
 emptyStatement : END_LINE;
-
-//Változók
-typeName : CHAR_TYPE|STRING_TYPE|FLOAT_TYPE|INT_TYPE|BOOLEAN_TYPE|listType;
-varName : ID;
-allData : BOOLEAN|NULL|CHAR|STRING|FLOAT|INT|expression;
-
-variableDeclaration : VAR varName (':' typeName)? (EQUALS expression)?;
-assignStatement :(varName EQUALS expression)
-                |(assignPrefix varName)
-                |(varName assignPrefix)
-                |(varName assignPostfix expression);
-
-//Listák
-listType : SQUARES typeName SQUAREE;
-indexing : varName SQUARES expression SQUAREE;
 
 //Operátorok
 arithmeticOp : PLUS|MINUS|MULT|DIV|POW|MOD;
@@ -113,12 +101,33 @@ operator : PLUS | MINUS | MULT | DIV | POW | MOD;
 logicalOp : GREATER|GREATEREQ|LESS|LESSEQ|EQUAL|NEQUAL;
 
 expression: expression logicalOp expression |
-         expression arithmeticOp expression |
-         BRACKETS expression BRACKETE |
-         simpleExpression;
+            expression arithmeticOp expression |
+            brExpression|
+            simpleExpression;
+
+brExpression : BRACKETS expression BRACKETE;
 
 simpleExpression : varName
-                        | (BOOLEAN | NULL | CHAR | STRING | FLOAT | INT);
+                        | (BOOLEAN | NULL | CHAR | STRING | FLOAT | INT)
+                        | indexing;
+
+//Változók
+typeName : CHAR_TYPE|STRING_TYPE|FLOAT_TYPE|INT_TYPE|BOOLEAN_TYPE|listType;
+varName : ID;
+allData : BOOLEAN|NULL|CHAR|STRING|FLOAT|INT|indexing|expression;
+
+variableDeclaration : (VAR varName (':' listType) (EQUALS BRACKETS listExpression BRACKETE)?)
+                    | (VAR varName (':' typeName)? (EQUALS expression)?);
+assignStatement :(varName EQUALS expression)
+                |(assignPrefix varName)
+                |(varName assignPrefix)
+                |(varName assignPostfix expression);
+
+//Listák
+listType : 'list' ':' typeName ;
+listExpression : (expression|(expression (fExpression)*?));
+fExpression : ','expression ;
+indexing : varName SQUARES expression SQUAREE;
 
 //Blokkok
 block : END_LINE? CURLYS statementList CURLYE END_LINE?;
@@ -126,9 +135,8 @@ inBlock : END_LINE? CURLYS statementList CURLYE END_LINE?;
 
 
 //Ciklusok
-
-forStatement: 'for' BRACKETS (INT|normalFor) BRACKETE inBlock;
-normalFor: (variableDeclaration ';' (expression|BOOLEAN)';'(assignStatement|expression)) ;
+forStatement: 'for' BRACKETS variableDeclaration ';' ((expression';')|(BOOLEAN';'))  assignStatement BRACKETE inBlock;
+loopStatement: 'loop' BRACKETS INT BRACKETE inBlock;
 
 whileStatement : 'while' BRACKETS (expression|BOOLEAN) BRACKETE inBlock;
 dowhileStatement : 'do' inBlock 'while' BRACKETS (expression|BOOLEAN) BRACKETE;
@@ -154,6 +162,8 @@ classInsideCall : ID'.'(varName|callingStatement);
 callingStatement: ID BRACKETS parameter*? BRACKETE;
 
 //Alapvető parancsok
-printStatement : (PRINT|PRINTLINE) BRACKETS (varName|allData) BRACKETE;
+printStatement : (PRINT|PRINTLINE) BRACKETS (allData|varName|) BRACKETE;
 
 //Turtle parancsok
+
+//TODO => lista, foreach

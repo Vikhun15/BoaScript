@@ -28,7 +28,7 @@ namespace AntlrRunner
 
             if(cond.Evaluate(context.expression(), env))
             {
-                return VisitInBlock(context.inBlock());
+                return base.VisitInBlock(context.inBlock());
             }
             else
             {
@@ -38,7 +38,7 @@ namespace AntlrRunner
                 }
                 else if (context.elseStatement() != null)
                 {
-                    return VisitElseStatement(context.elseStatement());
+                    return base.VisitElseStatement(context.elseStatement());
                 }
             }
 
@@ -56,7 +56,7 @@ namespace AntlrRunner
             {
                 if (context.elseifStatement() != null)
                 {
-                    return base.VisitElseifStatement(context.elseifStatement());
+                    return VisitElseifStatement(context.elseifStatement());
                 }
                 else if (context.elseStatement() != null)
                 {
@@ -206,23 +206,33 @@ namespace AntlrRunner
 
         public override object VisitForStatement([NotNull] BoaScriptParser.ForStatementContext context)
         {
-            if(context.normalFor() != null)
+            Condition cond = new Condition();
+            if(context.expression() != null)
             {
-                Condition cond = new Condition();
-                for (; cond.Evaluate(context.normalFor().expression()[0], env);)
+                for (; cond.Evaluate(context.expression(), env);)
                 {
                     base.VisitInBlock(context.inBlock());
-                    VisitAssignStatement(context.normalFor().assignStatement());
+                    VisitAssignStatement(context.assignStatement());
                 }
             }
             else
             {
-                for(int i = 0; i < Convert.ToInt32(context.INT().GetText()); ++i)
+                for (; Convert.ToBoolean(context.BOOLEAN().GetText());)
                 {
                     base.VisitInBlock(context.inBlock());
+                    VisitAssignStatement(context.assignStatement());
                 }
             }
 
+            return null;
+        }
+
+        public override object VisitLoopStatement([NotNull] BoaScriptParser.LoopStatementContext context)
+        {
+            for (int i = 0; i < Convert.ToInt32(context.INT().GetText()); ++i)
+            {
+                base.VisitInBlock(context.inBlock());
+            }
             return null;
         }
 
@@ -234,10 +244,27 @@ namespace AntlrRunner
                 {
                     Console.WriteLine(env[context.varName().ID().GetText()].GetValue());
                 }
+                else if(context.allData() == null)
+                {
+                    Console.WriteLine();
+                }
                 else if (context.allData().expression() != null)
                 {
                     Condition cond = new Condition();
                     Console.WriteLine(cond.EvaluateMath(context.allData().expression(), env));
+                }
+                else if(context.allData().indexing() != null)
+                {
+                    Condition cond = new Condition();
+                    int index = Convert.ToInt32(cond.EvaluateMath(context.allData().indexing().expression(), env));
+                    if(env[context.allData().indexing().varName().GetText()][index] != null)
+                    {
+                        Console.WriteLine(Convert.ToString(env[context.allData().indexing().varName().GetText()][index].GetValue()));
+                    }
+                    else
+                    {
+                        Console.WriteLine("null");
+                    }
                 }
                 else
                 {
@@ -250,10 +277,19 @@ namespace AntlrRunner
                 {
                     Console.Write(env[context.varName().ID().GetText()].GetValue());
                 }
+                else if (context.allData() == null)
+                {
+                    Console.Write("");
+                }
                 else if (context.allData().expression() != null)
                 {
                     Condition cond = new Condition();
                     Console.Write(cond.EvaluateMath(context.allData().expression(), env));
+                }
+                else if (context.allData().indexing() != null)
+                {
+                    Condition cond = new Condition();
+                    Console.WriteLine(env[context.allData().indexing().varName().GetText()][Convert.ToInt32(cond.EvaluateMath(context.allData().indexing().expression(), env))].GetValue());
                 }
                 else
                 {

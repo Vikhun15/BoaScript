@@ -23,6 +23,12 @@ namespace AntlrRunner
         public BSType STRING { get; private set; }
         public BSType FLOAT { get; private set; }
         public BSType INT { get; private set; }
+        //public BSType LISTBOOLEAN { get; private set; }
+        //public BSType LISTNULL { get; private set; }
+        //public BSType LISTCHAR { get; private set; }
+        //public BSType LISTSTRING { get; private set; }
+        //public BSType LISTFLOAT { get; private set; }
+        //public BSType LISTINT { get; private set; }
         public BSType ERROR { get; private set; }
         public BSType FUNCTION { get; private set; }
         public BSType CLASS { get; private set; }
@@ -35,6 +41,12 @@ namespace AntlrRunner
             this.STRING = new BSType("string");
             this.FLOAT = new BSType("float");
             this.INT = new BSType("int");
+            //this.LISTBOOLEAN = new BSType("list<bool>");
+            //this.LISTNULL = new BSType("list<null>");
+            //this.LISTCHAR = new BSType("list<char>");
+            //this.LISTSTRING = new BSType("list<string>");
+            //this.LISTFLOAT = new BSType("list<float>");
+            //this.LISTINT = new BSType("list<int>");
             this.ERROR = new BSType("ErrorType");
             this.FUNCTION = new BSType("Function");
             this.CLASS = new BSType("Class");

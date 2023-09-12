@@ -11,6 +11,7 @@ using System.Runtime.Remoting.Messaging;
 using System.Diagnostics;
 using System.IO;
 using Antlr4.Runtime.Tree;
+using Antlr.Runtime;
 
 namespace AntlrRunner
 {
@@ -27,7 +28,7 @@ namespace AntlrRunner
             var code = File.ReadAllText(Path.Combine(Environment.CurrentDirectory, fileName));
             var inputStream = new AntlrInputStream(code);
             var lexer = new BoaScriptLexer(inputStream);
-            var tokenStream = new CommonTokenStream(lexer);
+            var tokenStream = new Antlr4.Runtime.CommonTokenStream(lexer);
             var parser = new BoaScriptParser(tokenStream);
             var context = parser.program();
             return context;
@@ -72,7 +73,7 @@ namespace AntlrRunner
             return null;
         }
 
-        BSType GetType(BoaScriptParser.SimpleExpressionContext context)
+        private BSType GetType(BoaScriptParser.SimpleExpressionContext context)
         {
             if(context.varName() != null)
             {
@@ -102,6 +103,34 @@ namespace AntlrRunner
                 return ts.FLOAT;
             }
             if (context.NULL() != null)
+            {
+                return ts.NULL;
+            }
+            return null;
+        }
+        private BSType GetType(string ipt)
+        {
+            if (ipt == "int")
+            {
+                return ts.INT;
+            }
+            if (ipt == "bool")
+            {
+                return ts.BOOLEAN;
+            }
+            if (ipt == "string")
+            {
+                return ts.STRING;
+            }
+            if (ipt == "char")
+            {
+                return ts.CHAR;
+            }
+            if (ipt == "float")
+            {
+                return ts.FLOAT;
+            }
+            if (ipt == "null")
             {
                 return ts.NULL;
             }
@@ -197,43 +226,72 @@ namespace AntlrRunner
         public override object VisitVariableDeclaration([NotNull] BoaScriptParser.VariableDeclarationContext context)
         {
             var varName = context.varName().GetText();
-            CheckVarDecErrors(context);
-            if(context.GetChild(0).GetText() == "var")
+            if (context.listType() == null)
             {
-                if(context.expression() != null)
+                if (context.expression() != null)
                 {
                     CheckExpression(context.expression());
+                    var expression = context.expression();
+                    Symbol symbol;
                     if (context.expression().simpleExpression() != null)
                     {
+                        CheckVarDecErrors(context);
                         DataTypes dt = new DataTypes();
-                        if(dt.GetDataType(new SimpleExpression(context.expression().simpleExpression())) == null && context.expression().simpleExpression().NULL() ==  null)
+                        if (dt.GetDataType(new SimpleExpression(context.expression().simpleExpression())) == null && context.expression().simpleExpression().NULL() == null)
                         {
                             return base.VisitVariableDeclaration(context);
                         }
+                        var typeName = GetType(expression.simpleExpression());
+                        symbol = new Symbol(varName, typeName, expression.simpleExpression());
                     }
 
-                    var expression = context.expression();
-                    var typeName = GetType(expression.simpleExpression());
-                    var symbol = new Symbol(varName, typeName, expression.simpleExpression());
+                    else
+                    {
+                        var typeName = GetType(context.typeName().GetText());
+                        symbol = new Symbol(varName, typeName, expression, env);
+                    }
+
                     AddVariableToScope(context.varName(), symbol);
                 }
             }
             else
             {
-                var type = ts[context.typeName().GetText()];
-                if(context.expression() != null)
+                if (context.listExpression().expression() != null)
                 {
-                    var symbol = new Symbol(varName, type);
-                    AddVariableToScope(context.varName(), symbol);
-                }
-                else
-                {
-                    var expressionType = GetType(context.expression().simpleExpression());
-                    if (expressionType.InheritsFrom(type))
+                    var typeName = (context.listExpression().expression().simpleExpression() != null
+                                            ? GetType(context.listExpression().expression().simpleExpression())
+                                            : GetType(context.listType().typeName().GetText()));
+
+                    if (typeName.Name != context.listType().typeName().GetText())
                     {
-                        var symbol = new Symbol(context.varName().GetText(), type);
+                        WriteError("Wrong variable type", context.listExpression().expression());
+                    }
+                    else
+                    {
+                        var symbol = new Symbol(varName, typeName);
+                        symbol.Add(new Symbol("", typeName, context.listExpression().expression(), env));
+
+                        if (context.listExpression().fExpression() != null)
+                        {
+                            foreach (BoaScriptParser.FExpressionContext fExpr in context.listExpression().fExpression())
+                            {
+                                var tempTypeName = (fExpr.expression().simpleExpression() != null
+                                                ? GetType(fExpr.expression().simpleExpression())
+                                                : GetType(context.listType().typeName().GetText()));
+                                if (typeName.Name != tempTypeName.Name || tempTypeName.Name != context.listType().typeName().GetText())
+                                {
+                                    WriteError("Wrong variable type", fExpr);
+                                }
+                                else
+                                {
+                                    symbol.Add(new Symbol("", typeName, fExpr.expression(), env));
+                                }
+                            }
+                        }
                         AddVariableToScope(context.varName(), symbol);
                     }
+
+
                 }
             }
 
@@ -252,7 +310,10 @@ namespace AntlrRunner
                 else
                 {
                     CheckExpression(context.expression());
-                    MatchDataType(context);
+                    if(context.typeName() != null)
+                    {
+                        MatchDataType(context);
+                    }
                     if (context.expression().simpleExpression() != null)
                     {
                         DataTypes dt = new DataTypes();
@@ -480,6 +541,37 @@ namespace AntlrRunner
             return result;
         }
 
+        public override object VisitIndexing([NotNull] BoaScriptParser.IndexingContext context)
+        {
+            try
+            {
+                var variable = env[context.varName().GetText()];
+
+                if(variable.ListValue == null)
+                {
+                    WriteError($"Variable with name {context.varName().GetText()} is not a 'List'", context.varName());
+                }
+                else
+                {
+                    try
+                    {
+                        Condition cond = new Condition();
+                        _ = variable[Convert.ToInt32(cond.EvaluateMath(context.expression(), env))];
+                    }
+                    catch
+                    {
+                        WriteError("Wrong expression used in indexing", context.expression());
+                    }
+                }
+
+            }
+            catch
+            {
+                WriteError($"Variable with name '{context.varName().GetText()}' doesn't exist", context.varName());
+            }
+            return base.VisitIndexing(context);
+        }
+
         public override object VisitIfStatement([NotNull] BoaScriptParser.IfStatementContext context)
         {
             CheckExpression(context.expression());
@@ -541,14 +633,16 @@ namespace AntlrRunner
 
         public override object VisitForStatement([NotNull] BoaScriptParser.ForStatementContext context)
         {
-            if(context.INT() != null)
-            {
-                if(Convert.ToInt32(context.INT().GetText()) < 1)
-                {
-                    WriteError("Number cannot be less than 1", context);
-                }
-            }
             return base.VisitForStatement(context);
+        }
+
+        public override object VisitLoopStatement([NotNull] BoaScriptParser.LoopStatementContext context)
+        {
+            if (Convert.ToInt32(context.INT().GetText()) < 1)
+            {
+                WriteError("Number cannot be less than 1", context);
+            }
+            return base.VisitLoopStatement(context);
         }
 
         public override object VisitFunctionStatement([NotNull] BoaScriptParser.FunctionStatementContext context)

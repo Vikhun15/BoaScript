@@ -28,7 +28,7 @@ namespace AntlrRunner
             }
 
 
-            leftSide = new SimpleExpression(context.expression()[1].simpleExpression());
+            leftSide = new SimpleExpression(context.expression()[0].simpleExpression());
             rightSide = new SimpleExpression(context.expression()[1].simpleExpression());
             if (context.expression()[0].simpleExpression().varName() != null)
             {
