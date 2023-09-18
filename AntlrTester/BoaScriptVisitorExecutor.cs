@@ -227,6 +227,17 @@ namespace AntlrRunner
             return null;
         }
 
+        public override object VisitForeachStatement([NotNull] BoaScriptParser.ForeachStatementContext context)
+        {
+            foreach(var x in env[context.varName().GetText()].ListValue)
+            {
+                env[context.ID().GetText()].Value = x.Value;
+                VisitInBlock(context.inBlock());
+            }
+
+            return null;
+        }
+
         public override object VisitLoopStatement([NotNull] BoaScriptParser.LoopStatementContext context)
         {
             for (int i = 0; i < Convert.ToInt32(context.INT().GetText()); ++i)

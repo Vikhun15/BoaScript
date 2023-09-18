@@ -194,6 +194,12 @@ public interface IBoaScriptVisitor<Result> : IParseTreeVisitor<Result> {
 	/// <return>The visitor result.</return>
 	Result VisitLoopStatement([NotNull] BoaScriptParser.LoopStatementContext context);
 	/// <summary>
+	/// Visit a parse tree produced by <see cref="BoaScriptParser.foreachStatement"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitForeachStatement([NotNull] BoaScriptParser.ForeachStatementContext context);
+	/// <summary>
 	/// Visit a parse tree produced by <see cref="BoaScriptParser.whileStatement"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>

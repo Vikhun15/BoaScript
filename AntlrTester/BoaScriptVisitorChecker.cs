@@ -616,11 +616,12 @@ namespace AntlrRunner
             }
             if(context.allData() != null)
             {
-                DataTypes dt = new DataTypes();
-                if (dt.GetDataType(context.allData()) == null && context.allData().NULL() == null && context.allData().expression() == null)
+                if(context.allData().indexing() != null)
                 {
-                    WriteError("incorrect data type", context.allData());
-                    count++;
+                    if (!env.ContainsVariable(context.allData().indexing().varName().GetText()))
+                    {
+                        WriteError($"list variable with name '{context.allData().indexing().varName().GetText()}' doesn't exist", context.allData().indexing().varName());
+                    }
                 }
             }
             return base.VisitPrintStatement(context);
@@ -634,6 +635,25 @@ namespace AntlrRunner
         public override object VisitForStatement([NotNull] BoaScriptParser.ForStatementContext context)
         {
             return base.VisitForStatement(context);
+        }
+
+        public override object VisitForeachStatement([NotNull] BoaScriptParser.ForeachStatementContext context)
+        {
+            if (!env.ContainsVariable(context.varName().GetText()))
+            {
+                WriteError($"list variable with name '{context.varName().GetText()}' doesn't exist", context.varName());
+            }
+            if (env.ContainsVariable(context.ID().GetText()))
+            {
+                WriteError($"variable with name '{context.ID().GetText()}' is already in scope", context.varName());
+            }
+            BSType varType = env[context.varName().GetText()].ListValue[0].Type;
+            Symbol var = new Symbol(context.ID().GetText(), varType);
+            var.Value = env[context.varName().GetText()].ListValue[0].Value;
+
+            AddVariableToScope(context.varName(), var);
+
+            return base.VisitForeachStatement(context);
         }
 
         public override object VisitLoopStatement([NotNull] BoaScriptParser.LoopStatementContext context)

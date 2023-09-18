@@ -75,6 +75,7 @@ statementList: statement*;
 statement : statementLine
             | whileStatement
             | forStatement
+            | foreachStatement
             | loopStatement
             | ifStatement
             | functionStatement
@@ -137,6 +138,7 @@ inBlock : END_LINE? CURLYS statementList CURLYE END_LINE?;
 //Ciklusok
 forStatement: 'for' BRACKETS variableDeclaration ';' ((expression';')|(BOOLEAN';'))  assignStatement BRACKETE inBlock;
 loopStatement: 'loop' BRACKETS INT BRACKETE inBlock;
+foreachStatement: 'foreach' BRACKETS ID ('in'|':') varName BRACKETE inBlock;
 
 whileStatement : 'while' BRACKETS (expression|BOOLEAN) BRACKETE inBlock;
 dowhileStatement : 'do' inBlock 'while' BRACKETS (expression|BOOLEAN) BRACKETE;
@@ -167,3 +169,32 @@ printStatement : (PRINT|PRINTLINE) BRACKETS (allData|varName|) BRACKETE;
 //Turtle parancsok
 
 //TODO => lista, foreach
+
+/*
+    Dataparse metódusok
+
+    Convert.ToInt(var obj) var => int
+    Convert.ToString(var obj) var => string
+    Convert.ToBool(var obj) var => bool
+    Convert.ToFloat(var obj) var => float
+
+    string metódusok
+
+    .Length() string => int
+    .Split(char a) string => list : string
+    .Replace(char a, char b) string => string
+    .ToUpper() string => string
+    .ToLower() string => string
+    string.Concat(string, string*) string* => string
+    .IndexOf(char a) string => int
+
+    int metódusok
+
+    .Abs() int => int
+    .Pow(int x) int => int
+    .Sqrt(int x?) int => float
+    .Round(int x?) int => float 
+    int.Max(int a, int b) int, int => int
+    int.Min(int a, int b) int, int => int
+
+ */
