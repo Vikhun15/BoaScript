@@ -168,8 +168,6 @@ printStatement : (PRINT|PRINTLINE) BRACKETS (allData|varName|) BRACKETE;
 
 //Turtle parancsok
 
-//TODO => lista, foreach
-
 /*
     Dataparse metódusok
 
