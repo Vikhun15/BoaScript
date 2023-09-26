@@ -64,10 +64,6 @@ namespace AntlrRunner
             }
             set
             {
-                if (this.table.ContainsKey(name))
-                {
-                    throw new Exception($"Name {name} is already in scope");
-                }
                 this.table[name] = value;
             }
 
@@ -76,6 +72,8 @@ namespace AntlrRunner
         public override string ToString()
         {
             StringBuilder builder = new StringBuilder();
+
+            //builder.AppendLine("____________________");
 
             //builder.AppendLine($"\nName of scope: {this.name}");
 

@@ -73,7 +73,7 @@ namespace AntlrRunner
             }
         }
 
-        public bool ValidLogicalOp(BoaScriptParser.LogicalOpContext context)
+        public bool ValidLogicalOp(BoaScriptParser.CompOpContext context)
         {
             return !(context.GREATER() == null &&
                 context.GREATEREQ() == null &&

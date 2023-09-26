@@ -143,9 +143,6 @@ namespace AntlrRunner
             ts = new TypeSystem();
             var result = base.VisitProgram(context);
 
-            env = env.ParentEnv();
-            Console.WriteLine(env.ToString());
-
             return result;
         }
 
@@ -245,9 +242,19 @@ namespace AntlrRunner
                         symbol = new Symbol(varName, typeName, expression.simpleExpression());
                     }
 
-                    else
+                    else if(context.typeName() != null)
                     {
                         var typeName = GetType(context.typeName().GetText());
+                        symbol = new Symbol(varName, typeName, expression, env);
+                    }
+                    else if(context.expression().arithmeticOp() != null)
+                    {
+                        var typeName = ts["float"];
+                        symbol = new Symbol(varName, typeName, expression, env);
+                    }
+                    else
+                    {
+                        var typeName = ts["bool"];
                         symbol = new Symbol(varName, typeName, expression, env);
                     }
 
@@ -373,40 +380,41 @@ namespace AntlrRunner
             SimpleExpression leftSide = null;
             SimpleExpression rightSide = null;
 
+            var result = cond.Evaluate(context, env);
 
-            if (context.simpleExpression() == null)
-            {
-                leftSide = new SimpleExpression(context.expression()[0].simpleExpression());
-                rightSide = new SimpleExpression(context.expression()[1].simpleExpression());
+            //if (context.simpleExpression() == null)
+            //{
+            //    leftSide = new SimpleExpression(context.expression()[0].simpleExpression());
+            //    rightSide = new SimpleExpression(context.expression()[1].simpleExpression());
 
 
-                if (context.expression()[0].simpleExpression().varName() != null)
-                {
-                    try
-                    {
-                        leftSide = env[context.expression()[0].simpleExpression().varName().GetText()].Value;
-                    }
-                    catch
-                    {
-                        WriteError($"variable doesn't exist", context.expression()[0].simpleExpression().varName());
-                    }
-                }
-                if (context.expression()[1].simpleExpression().varName() != null)
-                {
-                    try
-                    {
-                        rightSide = env[context.expression()[1].simpleExpression().varName().GetText()].Value;
-                    }
-                    catch
-                    {
-                        WriteError($"variable doesn't exist", context.expression()[1].simpleExpression().varName());
-                    }
-                }
-                if (dt.GetDataType(leftSide) != dt.GetDataType(rightSide))
-                {
-                    WriteError($"wrong data types", context);
-                }
-            }
+            //    if (context.expression()[0].simpleExpression().varName() != null)
+            //    {
+            //        try
+            //        {
+            //            leftSide = env[context.expression()[0].simpleExpression().varName().GetText()].Value;
+            //        }
+            //        catch
+            //        {
+            //            WriteError($"variable doesn't exist", context.expression()[0].simpleExpression().varName());
+            //        }
+            //    }
+            //    if (context.expression()[1].simpleExpression().varName() != null)
+            //    {
+            //        try
+            //        {
+            //            rightSide = env[context.expression()[1].simpleExpression().varName().GetText()].Value;
+            //        }
+            //        catch
+            //        {
+            //            WriteError($"variable doesn't exist", context.expression()[1].simpleExpression().varName());
+            //        }
+            //    }
+            //    if (dt.GetDataType(leftSide) != dt.GetDataType(rightSide))
+            //    {
+            //        WriteError($"wrong data types", context);
+            //    }
+            //}
 
         }
 
@@ -458,13 +466,13 @@ namespace AntlrRunner
                     WriteError("Wrong data type", context.simpleExpression());
                 }
             }
-            else if(context.logicalOp() != null)
+            else if(context.compOp() != null)
             {
                 if(context.expression().Count() < 2)
                 {
                     WriteError("Wrong amount of expressions", context);
                 }
-                if (!dt.ValidLogicalOp(context.logicalOp()))
+                if (!dt.ValidLogicalOp(context.compOp()))
                 {
                     WriteError("Wrong type of logical operator", context.logicalOp());
                 }
@@ -574,7 +582,18 @@ namespace AntlrRunner
 
         public override object VisitIfStatement([NotNull] BoaScriptParser.IfStatementContext context)
         {
-            CheckExpression(context.expression());
+            if(context.expression() != null)
+            {
+                CheckExpression(context.expression());
+            }
+            if(context.varName() != null)
+            {
+                var variable = GetVariableFromScope(context.varName(), context.varName().GetText());
+                if(variable.Value.BOOLEAN == null)
+                {
+                    WriteError($"Wrong variable type, expected 'boolean'", context.varName());
+                }
+            }
 
             if(context.elseifStatement() != null)
             {
@@ -590,7 +609,18 @@ namespace AntlrRunner
 
         public override object VisitElseifStatement([NotNull] BoaScriptParser.ElseifStatementContext context)
         {
-            CheckExpression(context.expression());
+            if (context.expression() != null)
+            {
+                CheckExpression(context.expression());
+            }
+            if (context.varName() != null)
+            {
+                var variable = GetVariableFromScope(context.varName(), context.varName().GetText());
+                if (variable.Value.BOOLEAN == null)
+                {
+                    WriteError($"Wrong variable type, expected 'boolean'", context.varName());
+                }
+            }
 
             if (context.elseifStatement() != null)
             {
@@ -604,32 +634,39 @@ namespace AntlrRunner
             return base.VisitElseifStatement(context);
         }
 
-        public override object VisitPrintStatement([NotNull] BoaScriptParser.PrintStatementContext context)
-        {
-
-            if(context.varName() != null)
-            {
-                if (!env.ContainsVariable(context.varName().GetText()))
-                {
-                    WriteError($"variable with name '{context.varName().GetText()}' doesn't exist", context.varName());
-                }
-            }
-            if(context.allData() != null)
-            {
-                if(context.allData().indexing() != null)
-                {
-                    if (!env.ContainsVariable(context.allData().indexing().varName().GetText()))
-                    {
-                        WriteError($"list variable with name '{context.allData().indexing().varName().GetText()}' doesn't exist", context.allData().indexing().varName());
-                    }
-                }
-            }
-            return base.VisitPrintStatement(context);
-        }
-
         public override object VisitWhileStatement([NotNull] BoaScriptParser.WhileStatementContext context)
         {
+
+            if (context.expression() != null)
+            {
+                CheckExpression(context.expression());
+            }
+            if (context.varName() != null)
+            {
+                var variable = GetVariableFromScope(context.varName(), context.varName().GetText());
+                if (variable.Value.BOOLEAN == null)
+                {
+                    WriteError($"Wrong variable type, expected 'boolean'", context.varName());
+                }
+            }
             return base.VisitWhileStatement(context);
+        }
+
+        public override object VisitDowhileStatement([NotNull] BoaScriptParser.DowhileStatementContext context)
+        {
+            if (context.expression() != null)
+            {
+                CheckExpression(context.expression());
+            }
+            if (context.varName() != null)
+            {
+                var variable = GetVariableFromScope(context.varName(), context.varName().GetText());
+                if (variable.Value.BOOLEAN == null)
+                {
+                    WriteError($"Wrong variable type, expected 'boolean'", context.varName());
+                }
+            }
+            return base.VisitDowhileStatement(context);
         }
 
         public override object VisitForStatement([NotNull] BoaScriptParser.ForStatementContext context)
@@ -693,6 +730,30 @@ namespace AntlrRunner
                 else
                 {
                     WriteError($"function with name '{context.ID().GetText()}' already exists", context);
+                }
+            }
+
+            if(context.parameter() != null)
+            {
+                foreach(BoaScriptParser.ParameterContext ctx in context.parameter())
+                {
+                    var symbol = new Symbol(ctx.ID().GetText(), ts["null"]);
+                    AddVariableToScope(ctx, symbol);
+                }
+            }
+            if(context.parameterDefined() != null)
+            {
+                foreach(BoaScriptParser.ParameterDefinedContext ctx in context.parameterDefined())
+                {
+                    if(ctx.simpleExpression() != null)
+                    {
+                        var symbol = new Symbol(ctx.ID().GetText(), GetType(ctx.simpleExpression()));
+                        AddVariableToScope(ctx, symbol);
+                    }
+                    else
+                    {
+                        WriteError("Invalid order of parameters, pre-defined parameters have to be last", ctx);
+                    }
                 }
             }
 
@@ -826,5 +887,268 @@ namespace AntlrRunner
 
             return base.VisitImportStatement(context);
         }
+
+        public override object VisitVarName([NotNull] BoaScriptParser.VarNameContext context)
+        {
+            if(!env.ContainsVariable(context.GetText()))
+            {
+                WriteError($"Variable with name '{context.GetText()}' doesn't exist", context);
+            }
+
+            return base.VisitVarName(context);
+        }
+
+        #region metodusok
+
+        #region In/Out
+
+        public override object VisitPrintStatement([NotNull] BoaScriptParser.PrintStatementContext context)
+        {
+            if (context.allData() != null)
+            {
+                if (context.allData().indexing() != null)
+                {
+                    if (!env.ContainsVariable(context.allData().indexing().varName().GetText()))
+                    {
+                        WriteError($"list variable with name '{context.allData().indexing().varName().GetText()}' doesn't exist", context.allData().indexing().varName());
+                    }
+                }
+            }
+            return base.VisitPrintStatement(context);
+        }
+
+        public override object VisitReadStatement([NotNull] BoaScriptParser.ReadStatementContext context)
+        {
+            string filename = "";
+
+            if(context.varName() != null)
+            {
+                if (env.ContainsVariable(context.varName().GetText()))
+                {
+                    filename = env[context.varName().GetText()].GetValue();
+                }
+            }
+            if(context.STRING() != null)
+            {
+                filename = context.STRING().GetText();
+            }
+            if (!File.Exists(filename))
+            {
+                WriteError($"File with name '{filename}' doesn't exist", context);
+            }
+
+            return base.VisitReadStatement(context);
+        }
+
+        #endregion
+
+        #region Adatok
+
+        public override object VisitParse([NotNull] BoaScriptParser.ParseContext context)
+        {
+            if(context.FLOAT_TYPE() != null)
+            {
+                if(context.allData() != null)
+                {
+                    try
+                    {
+                        _ = Convert.ToDouble(context.allData().GetText());
+                    }
+                    catch
+                    {
+                        WriteError("Data cannot be converted", context.allData());
+                    }
+                }
+                if (context.varName() != null)
+                {
+                    try
+                    {
+                        if (env.ContainsVariable(context.varName().GetText()))
+                        {
+                            _ = Convert.ToDouble(env[context.varName().GetText()].GetValue());
+                        }
+                    }
+                    catch
+                    {
+                        WriteError("Data cannot be converted", context.varName());
+                    }
+                }
+            }
+            if (context.INT_TYPE() != null)
+            {
+                if (context.allData() != null)
+                {
+                    try
+                    {
+                        _ = Convert.ToInt32(context.allData().GetText());
+                    }
+                    catch
+                    {
+                        WriteError("Data cannot be converted", context.allData());
+                    }
+                }
+                if (context.varName() != null)
+                {
+                    try
+                    {
+                        if (env.ContainsVariable(context.varName().GetText()))
+                        {
+                            _ = Convert.ToInt32(env[context.varName().GetText()].GetValue());
+                        }
+                    }
+                    catch
+                    {
+                        WriteError("Data cannot be converted", context.varName());
+                    }
+                }
+            }
+            if (context.BOOLEAN_TYPE() != null)
+            {
+                if (context.allData() != null)
+                {
+                    try
+                    {
+                        _ = Convert.ToBoolean(context.allData().GetText());
+                    }
+                    catch
+                    {
+                        WriteError("Data cannot be converted", context.allData());
+                    }
+                }
+                if (context.varName() != null)
+                {
+                    try
+                    {
+                        if (env.ContainsVariable(context.varName().GetText()))
+                        {
+                            _ = Convert.ToBoolean(env[context.varName().GetText()].GetValue());
+                        }
+                    }
+                    catch
+                    {
+                        WriteError("Data cannot be converted", context.varName());
+                    }
+                }
+            }
+            if (context.STRING_TYPE() != null)
+            {
+                if (context.allData() != null)
+                {
+                    try
+                    {
+                        _ = Convert.ToString(context.allData().GetText());
+                    }
+                    catch
+                    {
+                        WriteError("Data cannot be converted", context.allData());
+                    }
+                }
+                if (context.varName() != null)
+                {
+                    try
+                    {
+                        if (env.ContainsVariable(context.varName().GetText()))
+                        {
+                            _ = Convert.ToString(env[context.varName().GetText()].GetValue());
+                        }
+                    }
+                    catch
+                    {
+                        WriteError("Data cannot be converted", context.varName());
+                    }
+                }
+            }
+
+            return base.VisitParse(context);
+        }
+
+        #endregion
+
+        #region String
+
+        public override object VisitOnlyString([NotNull] BoaScriptParser.OnlyStringContext context)
+        {
+            if(context.varName() != null)
+            {
+                if (env.ContainsVariable(context.varName().GetText()))
+                {
+                    if (env[context.varName().GetText()].Type.Name != "string")
+                    {
+                        WriteError($"Variable with name '{context.varName().GetText()}' is not a string",context.varName());
+                    }
+                }
+            }
+
+            return base.VisitOnlyString(context);
+        }
+
+        #endregion
+
+        #region Number
+
+        public override object VisitPotentialNum([NotNull] BoaScriptParser.PotentialNumContext context)
+        {
+            if (context.varName() != null)
+            {
+                if (env.ContainsVariable(context.varName().GetText()))
+                {
+                    if (env[context.varName().GetText()].Type.Name != "int" && env[context.varName().GetText()].Type.Name != "float")
+                    {
+                        WriteError($"Variable with name '{context.varName().GetText()}' is not a 'number'", context.varName());
+                    }
+                }
+            }
+            return base.VisitPotentialNum(context);
+        }
+
+        public override object VisitPotentialInt([NotNull] BoaScriptParser.PotentialIntContext context)
+        {
+            if (context.varName() != null)
+            {
+                if (env.ContainsVariable(context.varName().GetText()))
+                {
+                    if (env[context.varName().GetText()].Type.Name != "int")
+                    {
+                        WriteError($"Variable with name '{context.varName().GetText()}' is not an 'int'", context.varName());
+                    }
+                }
+            }
+            return base.VisitPotentialInt(context);
+        }
+
+        public override object VisitPotentialFloat([NotNull] BoaScriptParser.PotentialFloatContext context)
+        {
+            if(context.varName() != null)
+            {
+                if (env.ContainsVariable(context.GetText()))
+                {
+                    if (env[context.GetText()].Type.Name != "float")
+                    {
+                        WriteError($"Variable with name '{context.GetText()}' is not a 'float'", context);
+                    }
+                }
+            }
+            return base.VisitPotentialFloat(context);
+        }
+
+        #endregion
+
+        #region Listák
+
+        public override object VisitOnlyList([NotNull] BoaScriptParser.OnlyListContext context)
+        {
+            if (env.ContainsVariable(context.GetText()))
+            {
+                if (env[context.GetText()].ListValue == null)
+                {
+                    WriteError($"Variable with name '{context.GetText()}' is not of type 'list'", context);
+                }
+            }
+            return base.VisitOnlyList(context);
+        }
+
+        #endregion
+
+        #endregion
     }
 }

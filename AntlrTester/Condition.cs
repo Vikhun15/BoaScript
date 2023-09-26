@@ -18,56 +18,110 @@ namespace AntlrRunner
 
         public bool Evaluate(BoaScriptParser.ExpressionContext context, Env env)
         {
+            bool left = false;
+            bool right = false;
+            bool result = false;
 
-            DataTypes dt = new DataTypes();
-
-            if (context.simpleExpression() != null)
+            if(context.negation() != null)
             {
-                if (context.simpleExpression().BOOLEAN() != null)
-                    return dt.ToBoolean(context.simpleExpression().BOOLEAN().GetText());
+                result = !Evaluate(context.negation().expression(), env);
             }
-
-
-            leftSide = new SimpleExpression(context.expression()[0].simpleExpression());
-            rightSide = new SimpleExpression(context.expression()[1].simpleExpression());
-            if (context.expression()[0].simpleExpression().varName() != null)
+            else if(context.simpleExpression() != null)
             {
-                leftSide = env[context.expression()[0].simpleExpression().varName().GetText()].Value;
-            }
-            if (context.expression()[1].simpleExpression().varName() != null)
-            {
-                rightSide = env[context.expression()[1].simpleExpression().varName().GetText()].Value;
-            }
-
-
-            if (context.logicalOp().EQUAL() != null)
-            {
-                return leftSide.GetText() == rightSide.GetText();
-            }
-            if(context.logicalOp().NEQUAL() != null)
-            {
-                return leftSide.GetText() != rightSide.GetText();
-            }
-            if(float.TryParse(leftSide.GetText(), out _) && float.TryParse(rightSide.GetText(), out _))
-            {
-                if(context.logicalOp().GREATER() != null)
+                if(context.simpleExpression().varName() != null)
                 {
-                    return float.Parse(leftSide.GetText()) > float.Parse(rightSide.GetText());
+                    result = Convert.ToBoolean(env[context.simpleExpression().varName().GetText()].GetValue());
                 }
-                if (context.logicalOp().GREATEREQ() != null)
+                if(context.simpleExpression().BOOLEAN() != null)
                 {
-                    return float.Parse(leftSide.GetText()) >= float.Parse(rightSide.GetText());
-                }
-                if (context.logicalOp().LESS() != null)
-                {
-                    return float.Parse(leftSide.GetText()) < float.Parse(rightSide.GetText());
-                }
-                if (context.logicalOp().LESSEQ() != null)
-                {
-                    return float.Parse(leftSide.GetText()) <= float.Parse(rightSide.GetText());
+                    result = Convert.ToBoolean(context.simpleExpression().BOOLEAN().GetText());
                 }
             }
-            return false;
+            else if(context.brExpression() != null)
+            {
+                result = Evaluate(context.brExpression().expression(), env);
+            }
+            else if (context.logicalOp() != null)
+            {
+                left = Evaluate(context.expression()[0], env);
+                right = Evaluate(context.expression()[1], env);
+
+                var lOp = context.logicalOp();
+
+                if(lOp.OR() != null)
+                {
+                    result = left || right;
+                }
+                if(lOp.AND() != null)
+                {
+                    result = left && right;
+                }
+            }
+            else if(context.compOp() != null)
+            {
+                double leftV = 0;
+                double rightV = 0;
+
+                if (context.expression()[0].arithmeticOp() != null)
+                {
+                    leftV = Convert.ToDouble(EvaluateMath(context.expression()[0], env));       
+                }
+                else if (context.expression()[0].simpleExpression() != null)
+                {
+                    if(context.expression()[0].simpleExpression().varName() != null)
+                    {
+                        leftV = Convert.ToDouble(env[context.expression()[0].simpleExpression().varName().GetText()].GetValue());
+                    }
+                    if(context.expression()[0].simpleExpression().INT() != null ||context.expression()[0].simpleExpression().FLOAT() != null)
+                    {
+                        leftV = Convert.ToDouble(context.expression()[0].simpleExpression().GetText());
+                    }
+                }
+
+                if (context.expression()[1].arithmeticOp() != null)
+                {
+                    rightV = Convert.ToDouble(EvaluateMath(context.expression()[1], env));
+                }
+                else if (context.expression()[1].simpleExpression() != null)
+                {
+                    if (context.expression()[1].simpleExpression().varName() != null)
+                    {
+                        rightV = Convert.ToDouble(env[context.expression()[1].simpleExpression().varName().GetText()].GetValue());
+                    }
+                    if (context.expression()[1].simpleExpression().INT() != null || context.expression()[1].simpleExpression().FLOAT() != null)
+                    {
+                        rightV = Convert.ToDouble(context.expression()[1].simpleExpression().GetText());
+                    }
+                }
+
+                if(context.compOp().EQUAL() != null)
+                {
+                    result = leftV == rightV;
+                }
+                if(context.compOp().NEQUAL() != null)
+                {
+                    result = leftV != rightV;
+                }
+                if (context.compOp().GREATER() != null)
+                {
+                    result = leftV > rightV;
+                }
+                if (context.compOp().GREATEREQ() != null)
+                {
+                    result = leftV >= rightV;
+                }
+                if (context.compOp().LESS() != null)
+                {
+                    result = leftV < rightV;
+                }
+                if (context.compOp().LESSEQ() != null)
+                {
+                    result = leftV <= rightV;
+                }
+            }
+            
+
+            return result;
         }
 
         private string ReplaceArithmeticOp(string text)

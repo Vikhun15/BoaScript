@@ -8,7 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\AntlrTester\AntlrRunner.csproj" />
+    <PackageReference Include="Nakov.TurtleGraphics" Version="2.0.2.1" />
   </ItemGroup>
 
 </Project>

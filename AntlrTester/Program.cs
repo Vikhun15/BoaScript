@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Antlr4.Runtime;
 using Antlr4.Runtime.Tree;
+using Nakov.TurtleGraphics;
 
 namespace AntlrRunner
 {
@@ -25,15 +26,27 @@ namespace AntlrRunner
 
         static void Main(string[] args)
         {
+
             var ast = ReadAst("file.boa");
 
             var visitor = new BoaScriptVisitor();
 
             visitor.Visit(ast);
 
-            var executor = new BoaScriptVisitorExecutor(visitor.env);
 
-            executor.Visit(ast);
+            //var env = visitor.env.ParentEnv();
+            //Console.WriteLine(env.ToString());
+
+            if (visitor.count == 0)
+            {
+
+                var executor = new BoaScriptVisitorExecutor(visitor.env);
+
+                executor.Visit(ast);
+            }
+
+            //env = visitor.env.ParentEnv();
+            //Console.WriteLine(env.ToString());
 
         }
     }

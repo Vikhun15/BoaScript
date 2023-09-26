@@ -26,7 +26,23 @@ namespace AntlrRunner
         {
             Condition cond = new Condition();
 
-            if(cond.Evaluate(context.expression(), env))
+
+            bool expr = false;
+
+            if (context.expression() != null)
+            {
+                expr = cond.Evaluate(context.expression(), env);
+            }
+            if (context.varName() != null)
+            {
+                expr = Convert.ToBoolean(env[context.varName().GetText()].GetValue());
+            }
+            if (context.BOOLEAN() != null)
+            {
+                expr = Convert.ToBoolean(context.BOOLEAN().GetText());
+            }
+
+            if (expr)
             {
                 return base.VisitInBlock(context.inBlock());
             }
@@ -48,7 +64,23 @@ namespace AntlrRunner
         public override object VisitElseifStatement([NotNull] BoaScriptParser.ElseifStatementContext context)
         {
             Condition cond = new Condition();
-            if (cond.Evaluate(context.expression(), env))
+
+            bool expr = false;
+
+            if (context.expression() != null)
+            {
+                expr = cond.Evaluate(context.expression(), env);
+            }
+            if (context.varName() != null)
+            {
+                expr = Convert.ToBoolean(env[context.varName().GetText()].GetValue());
+            }
+            if (context.BOOLEAN() != null)
+            {
+                expr = Convert.ToBoolean(context.BOOLEAN().GetText());
+            }
+
+            if (expr)
             {
                 return base.VisitInBlock(context.inBlock());
             }
@@ -179,7 +211,23 @@ namespace AntlrRunner
         public override object VisitWhileStatement([NotNull] BoaScriptParser.WhileStatementContext context)
         {
             Condition cond = new Condition();
-            bool expr = cond.Evaluate(context.expression(), env);
+
+            bool expr = false;
+
+            if (context.expression() != null)
+            {
+                expr = cond.Evaluate(context.expression(), env);
+            }
+            if (context.varName() != null)
+            {
+                expr = Convert.ToBoolean(env[context.varName().GetText()].GetValue());
+            }
+            if(context.BOOLEAN() != null)
+            {
+                expr = Convert.ToBoolean(context.BOOLEAN().GetText());
+            }
+
+            
             while (expr)
             {
                 base.VisitInBlock(context.inBlock());
@@ -193,7 +241,20 @@ namespace AntlrRunner
         public override object VisitDowhileStatement([NotNull] BoaScriptParser.DowhileStatementContext context)
         {
             Condition cond = new Condition();
-            bool expr = cond.Evaluate(context.expression(), env);
+            bool expr = false;
+
+            if (context.expression() != null)
+            {
+                expr = cond.Evaluate(context.expression(), env);
+            }
+            if (context.varName() != null)
+            {
+                expr = Convert.ToBoolean(env[context.varName().GetText()].GetValue());
+            }
+            if (context.BOOLEAN() != null)
+            {
+                expr = Convert.ToBoolean(context.BOOLEAN().GetText());
+            }
             do
             {
                 base.VisitInBlock(context.inBlock());
