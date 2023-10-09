@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Globalization;
 using System.Linq;
 using System.Runtime.Remoting.Messaging;
@@ -13,12 +14,14 @@ namespace AntlrRunner
         public object value { get; set; }
         public BoaScriptParser.BlockContext blockContext = null;
 
+        public object NUM = null;
         public object INT = null;
         public object FLOAT = null;
         public object BOOLEAN = null;
         public object CHAR = null;
         public object STRING = null;
         public object NULL = null;
+        public object UNDEFINED = null;
         public object FUNCTION = null;
         public object CLASS = null;
 
@@ -57,6 +60,47 @@ namespace AntlrRunner
                 this.NULL = new object();
             }
 
+        }
+
+        public SimpleExpression(BoaScriptParser.ReturnStatementContext context)
+        {
+            this.value = context.GetText();
+            if(context.floatReturn() != null)
+            {
+                this.FLOAT = new object();
+            }
+            else if (context.intReturn() != null)
+            {
+                this.INT = new object();
+            }
+            else if (context.boolReturn() != null)
+            {
+                this.BOOLEAN = new object();
+            }
+            else if (context.stringReturn() != null)
+            {
+                this.STRING = new object();
+            }
+            else if (context.numReturn() != null)
+            {
+                this.NUM = new object();
+            }
+            else
+            {
+                this.UNDEFINED = new object();
+            }
+        }
+
+        public SimpleExpression(BoaScriptParser.CallingStatementContext context)
+        {
+            this.value = context.GetText();
+            this.UNDEFINED = new object();
+        }
+
+        public SimpleExpression(string context)
+        {
+            this.STRING = new object();
+            this.value = context;
         }
 
         public SimpleExpression(BoaScriptParser.ExpressionContext context, Env env)

@@ -1,0 +1,120 @@
+<SyntaxDefinition name="Boascript"
+        xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+    <Color name="Comment" foreground="#2e911f" />
+    <Color name="Blue" foreground="#368df7" />
+
+    <!-- This is the main ruleset. -->
+    <RuleSet>
+        <Span color="Comment" begin="//" />
+        <Span color="Comment" multiline="true" begin="/\*" end="\*/" />
+
+        <Span color="Blue">
+            <Begin>"</Begin>
+            <End>"</End>
+            <RuleSet>
+                <Span begin="\\" end="." />
+            </RuleSet>
+        </Span>
+		
+		<Span color="Blue">
+			<Begin>'</Begin>
+			<End>'</End>
+			<RuleSet>
+				<Span begin="\\" end="." />
+			</RuleSet>
+		</Span>
+
+		<Keywords foreground="Blue">
+			<Word>null</Word>
+			<Word>Null</Word>
+		</Keywords>
+		
+		<Keywords foreground="#b300ff">
+			<Word>true</Word>
+			<Word>false</Word>
+		</Keywords>
+		
+        <!--Vezérlési szerkezetek-->
+        <Keywords fontWeight="bold" foreground="Orange">
+            <Word>if</Word>
+            <Word>else</Word>
+			<Word>for</Word>
+			<Word>loop</Word>
+			<Word>foreach</Word>
+			<Word>while</Word>
+			<Word>do</Word>
+			<Word>import</Word>
+			<Word>function</Word>
+			<Word>in</Word>
+			<Word>class</Word>
+        </Keywords>
+
+		<!--Típusok-->
+		<Keywords fontStyle="italic" foreground="#50f736">
+			<Word>char</Word>
+			<Word>int</Word>
+			<Word>float</Word>
+			<Word>string</Word>
+			<Word>bool</Word>
+			<Word>list</Word>
+			<Word>var</Word>
+		</Keywords>
+		
+		<!--Parancsok-->
+		<Keywords foreground="#e613ed">
+			<Word>return</Word>
+			<Word>typeOf</Word>
+			<Word>print</Word>
+			<Word>printLine</Word>
+			<Word>input</Word>
+			<Word>inputLine</Word>
+		</Keywords>
+		<Keywords foreground="#c5cf6b">
+			<Word>exists</Word>
+			<Word>write</Word>
+			<Word>read</Word>
+			<Word>length</Word>
+			<Word>split</Word>
+			<Word>replace</Word>
+			<Word>toUpper</Word>
+			<Word>toLower</Word>
+			<Word>concat</Word>
+			<Word>indexOf</Word>
+			<Word>abs</Word>
+			<Word>pow</Word>
+			<Word>sqrt</Word>
+			<Word>round</Word>
+			<Word>max</Word>
+			<Word>min</Word>
+			<Word>pi</Word>
+			<Word>add</Word>
+			<Word>clear</Word>
+			<Word>contains</Word>
+			<Word>find</Word>
+			<Word>remove</Word>
+			<Word>removeAt</Word>
+			<Word>time</Word>
+		</Keywords>
+		
+		<!--Random + time-->
+		<Keywords foreground="#8bcc60">
+			<Word>randomChoice</Word>
+			<Word>randomInt</Word>
+			<Word>randomFloat</Word>
+			<Word>shuffle</Word>
+			<Word>now</Word>
+			<Word>sleep</Word>
+		</Keywords>
+		
+
+        <!-- Digits -->
+        <Rule foreground="#0088ff">
+            \b0[xX][0-9a-fA-F]+  # hex number
+        |    \b
+            (    \d+(\.[0-9]+)?   #number with optional floating point
+            |    \.[0-9]+         #or just starting with floating point
+            )
+            ([eE][+-]?[0-9]+)? # optional exponent
+        </Rule>
+    </RuleSet>
+</SyntaxDefinition>

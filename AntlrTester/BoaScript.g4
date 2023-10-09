@@ -2,7 +2,7 @@ grammar BoaScript;
 
 //kiterjesztés: .boa
 
-//Lexer szabályok
+//Lexer szabályok 
 
 //Aritmetikai operátorok
 PLUS: '+'|'plus'; 
@@ -42,6 +42,19 @@ BRACKETE: ')';
 SQUARES: '[';
 SQUAREE: ']';
 END_LINE: '\n';
+IN : 'in';
+
+FOR : 'for';
+LOOP : 'loop';
+FOREACH : 'foreach';
+WHILE : 'while';
+DO : 'do';
+IF : 'if';
+ELSEIF: 'else if' ;
+ELSE : 'else';
+IMPORT : 'import';
+FUNC:'function';
+CLASS : 'class';
 
 //Parancsok
 RETURN : 'return';
@@ -84,12 +97,29 @@ RANDOMINT : 'randomInt';
 RANDOMFLOAT : 'randomFloat';
 SHUFFLE : 'shuffle';
 
+TIME : 'time';
+NOW : 'now';
+SLEEP : 'sleep';
+
+TURTLE : 'turtle';
+FORWARD : 'forward'|'fw';
+BACKWARD : 'backward'|'bw';
+LEFT : 'left' ;
+RIGHT : 'right';
+PENUP: 'penUp';
+PENDOWN: 'penDown';
+PENSIZE : 'penSize';
+PENCOLOR: 'penColor';
+SHOW : 'show';
+HIDE : 'hide';
+
 //Változó típusok
 CHAR_TYPE : 'char';
 STRING_TYPE : 'string';
 FLOAT_TYPE : 'float';
 INT_TYPE : 'int';
 BOOLEAN_TYPE : 'bool';
+LIST_TYPE : 'list';
 
 //Változó típusok
 BOOLEAN : ('true'|'false');
@@ -102,10 +132,7 @@ INT : [0-9]+;
 //Változó nevek
 ID : [a-zA-Z][a-zA-Z0-9]*;
 
-//Üres köz
-COMMENTS : ('//.*?')|('/*.*?*/');
-
-WHITESPACE : ('\t'|' '|'\r'|COMMENTS) -> skip;
+WHITESPACE : ('\t'|' '|'\r') -> skip;
 
 
 //Parser szabályok
@@ -123,6 +150,7 @@ statement : statementLine
             | functionStatement
             | classStatement
             | emptyStatement;
+
 
 statementLine : everyStatement END_LINE;
 
@@ -173,17 +201,17 @@ simpleExpression : varName
 //Változók
 typeName : CHAR_TYPE|STRING_TYPE|FLOAT_TYPE|INT_TYPE|BOOLEAN_TYPE|listType;
 varName : ID;
-allData : BOOLEAN|NULL|CHAR|STRING|FLOAT|INT|indexing|expression;
+allData : BOOLEAN|NULL|CHAR|STRING|FLOAT|INT|expression;
 
 variableDeclaration : (VAR varName (':' listType) (EQUALS BRACKETS listExpression BRACKETE)?)
-                    | (VAR varName (':' typeName)? (EQUALS expression|methodStatement)?);
+                    | (VAR varName (':' typeName)? (EQUALS expression)?);
 assignStatement :(varName EQUALS expression)
                 |(assignPrefix varName)
                 |(varName assignPrefix)
                 |(varName assignPostfix expression);
 
 //Listák
-listType : 'list' ':' typeName ;
+listType : LIST_TYPE ':' typeName ;
 listExpression : (expression|(expression (fExpression)*?))|stringListReturn;
 fExpression : ','expression ;
 indexing : varName SQUARES expression SQUAREE;
@@ -195,29 +223,29 @@ inBlock : END_LINE? CURLYS statementList CURLYE END_LINE?;
 
 
 //Ciklusok
-forStatement: 'for' BRACKETS variableDeclaration ';' ((expression';')|(BOOLEAN';'))  assignStatement BRACKETE inBlock;
-loopStatement: 'loop' BRACKETS INT BRACKETE inBlock;
-foreachStatement: 'foreach' BRACKETS ID ('in'|':') varName BRACKETE inBlock;
+forStatement: FOR BRACKETS variableDeclaration ';' ((expression';')|(BOOLEAN';'))  assignStatement BRACKETE inBlock;
+loopStatement: LOOP BRACKETS INT BRACKETE inBlock;
+foreachStatement: FOREACH BRACKETS ID (IN|':') varName BRACKETE inBlock;
 
-whileStatement : 'while' BRACKETS (expression|BOOLEAN|varName) BRACKETE inBlock;
-dowhileStatement : 'do' inBlock 'while' BRACKETS (expression|BOOLEAN|varName) BRACKETE;
+whileStatement : WHILE BRACKETS (expression|BOOLEAN|varName) BRACKETE inBlock;
+dowhileStatement : DO inBlock WHILE BRACKETS (expression|BOOLEAN|varName) BRACKETE;
 
 //Elágazások
-ifStatement : 'if' BRACKETS (expression|BOOLEAN|varName) BRACKETE inBlock (elseifStatement|elseStatement)?;
-elseifStatement : 'else if' BRACKETS (expression|BOOLEAN|varName) BRACKETE inBlock (elseifStatement|elseStatement)?;
-elseStatement: 'else' inBlock;
+ifStatement : IF BRACKETS (expression|BOOLEAN|varName) BRACKETE inBlock (elseifStatement|elseStatement)?;
+elseifStatement : ELSEIF BRACKETS (expression|BOOLEAN|varName) BRACKETE inBlock (elseifStatement|elseStatement)?;
+elseStatement: ELSE inBlock;
 
 //Import
 
-importStatement : 'import' (ID|STRING);
+importStatement : IMPORT (ID|STRING);
 
 //függvények/metódusok
 parameterDefined : ID EQUALS simpleExpression ','?;
 parameter : ID ','?;
-functionStatement : 'function' ID BRACKETS parameter*? parameterDefined*? BRACKETE block;
+functionStatement : FUNC ID BRACKETS parameter*? parameterDefined*? BRACKETE block;
 
 //Osztályok
-classStatement : 'class' ID block;
+classStatement : CLASS ID block;
 
 classInsideCall : ID'.'(varName|callingStatement);
 
@@ -229,6 +257,8 @@ stringReturn: stringMethod
             | getType
             | replaceStatement
             | concatStatement 
+            | inputStatement
+            | nowTimeMethod
             | inputStatement;
 
 intReturn :   lengthMethod
@@ -254,7 +284,9 @@ voidReturn : addMethod
            | removeAtMethod
            | printStatement
            | writeStatement
-           | randomShuffleMethod;
+           | randomShuffleMethod
+           | sleepMethod
+           | turtleMethods;
 
 stringListReturn : splitStatement
                  | readStatement;
@@ -264,15 +296,23 @@ returnStatement : stringReturn
                 | floatReturn
                 | intReturn
                 | numReturn
-                | boolReturn;
+                | boolReturn
+                | anyReturn;
+
+turtleMethods: xMovement
+             | yMovement
+             | penMethods
+             | penSizeMethod
+             | penColorMethod
+             | visibilityMethod;
 
 //IN/OUT parancsok
 optionalString : STRING;
-printStatement : (PRINT|PRINTLINE) BRACKETS (allData|varName|) BRACKETE;
-inputStatement : (INPUT|INPUTLINE) BRACKETS (STRING|varName|) BRACKETE;
-existsStatement : EXISTS BRACKETS (STRING|varName) BRACKETE;
-writeStatement : WRITE BRACKETS (STRING|varName) varName optionalString? BRACKETE;
-readStatement: READ BRACKETS (STRING|varName) optionalString? BRACKETE;
+printStatement : (PRINT|PRINTLINE) BRACKETS (returnStatement|allData|varName|) BRACKETE;
+inputStatement : (INPUT|INPUTLINE) BRACKETS (onlyString|) BRACKETE;
+existsStatement : EXISTS BRACKETS (onlyString) BRACKETE;
+writeStatement : WRITE BRACKETS (onlyString) ',' varName (',' optionalString)? BRACKETE;
+readStatement: READ BRACKETS (onlyString) (',' optionalString)? BRACKETE;
 
 parse : (BOOLEAN_TYPE|INT_TYPE|FLOAT_TYPE|STRING_TYPE) BRACKETS (allData|varName) BRACKETE;
 getType : TYPEOF BRACKETS simpleExpression BRACKETE;
@@ -280,7 +320,7 @@ getType : TYPEOF BRACKETS simpleExpression BRACKETE;
 //String metódusok
 onlyString : (STRING|varName);
 stringMethod : onlyString '.' (LENGTH|UPPER|LOWER);
-splitStatement : onlyString '.' SPLIT BRACKETS STRING BRACKETE;
+splitStatement : onlyString '.' SPLIT BRACKETS CHAR BRACKETE;
 replaceStatement : onlyString '.' REPLACE BRACKETS STRING ',' STRING BRACKETE;
 containsStatement : onlyString '.' CONTAINS BRACKETS STRING BRACKETE;
 indexOfStatement : onlyString '.' INDEXOF BRACKETS CHAR BRACKETE;
@@ -296,7 +336,7 @@ piMethod : PI BRACKETS BRACKETE;
 
 //Lista metódusok
 onlyList : varName;
-potentialData : (varName|allData);
+potentialData : (varName|expression);
 lengthMethod : onlyList '.' LENGTH;
 listMethod : onlyList '.' (CLEAR|SORT);
 numListMethod : onlyList '.' (MAX|MIN);
@@ -310,7 +350,20 @@ removeAtMethod : onlyList '.' REMOVEAT BRACKETS potentialInt BRACKETE;
 randomChoiceMethod : RANDOMCHOICE BRACKETS varName BRACKETE;
 randomShuffleMethod : SHUFFLE BRACKETS varName BRACKETE;
 randomIntMethod : RANDOMINT BRACKETS potentialInt ',' potentialInt BRACKETE;
-randomFloatMethod : RANDOMFLOAT BRACKETS potentialFloat ',' potentialFloat BRACKETE;
+randomFloatMethod : RANDOMFLOAT BRACKETS potentialNum ',' potentialNum BRACKETE;
+
+//time metódusok
+nowTimeMethod: TIME '.' NOW;
+sleepMethod : TIME '.' SLEEP BRACKETS potentialInt BRACKETE;
+
+//Turtle metódusok
+
+xMovement: TURTLE '.'(FORWARD|BACKWARD) BRACKETS potentialInt BRACKETE;
+yMovement: TURTLE '.'(LEFT|RIGHT) BRACKETS potentialFloat BRACKETE;
+penMethods : TURTLE '.' (PENUP|PENDOWN) BRACKETS BRACKETE;
+penSizeMethod : TURTLE '.' PENSIZE BRACKETS potentialInt BRACKETE;
+penColorMethod : TURTLE '.' PENCOLOR BRACKETS onlyString BRACKETE;
+visibilityMethod : TURTLE '.' (SHOW|HIDE) BRACKETS BRACKETE;
 
 /*
     Dataparse metódusok
@@ -323,52 +376,57 @@ randomFloatMethod : RANDOMFLOAT BRACKETS potentialFloat ',' potentialFloat BRACK
 
     string metódusok
 
-    .Length string => int
-    .Split(char a) string => list : string
-    .Replace(char a, char b) string => string
-    .ToUpper() string => string
-    .ToLower() string => string
-    Concat(string, string*) string* => string
-    .IndexOf(char a) string => int
+    //.Length string => int
+    //.Split(char a) string => list : string
+    //.Replace(char a, char b) string => string
+    //.Upper() string => string
+    //.Lower() string => string
+    //Concat(string, string*) string* => string
+    //.IndexOf(char a) string => int
 
     int/float metódusok
 
-    .Abs() int => int
-    .Pow(int x) int => int
-    .Sqrt(int x?) int => float
-    .Round(int x?) int => float 
-    Max(int a, int b) int, int => int
-    Min(int a, int b) int, int => int
-    Pi => float
+    //.Abs() int => int
+    //.Pow(int x) int => int
+    //.Sqrt(int x?) int => float
+    //.Round(int x?) int => float 
+    //Max(int a, int b) int, int => int
+    //Min(int a, int b) int, int => int
+    //Pi => float
 
     List metódusok
-    .Length => int
-    .Add(any value)
-    .Clear()
-    .Contains(any value) => boolean
-    .Find(any value) => int
-    .Remove(any value)
-    .Max() => int|float
-    .Min() => int|float
-    .RemoveAt(int index)
-    .Sort()
+    //.Length => int
+    //.Add(any value)
+    //.Clear()
+    //.Contains(any value) => boolean
+    //.Find(any value) => int
+    //.Remove(any value)
+    //.Max() => int|float
+    //.Min() => int|float
+    //.RemoveAt(int index)
+    //.Sort()
 
     In/Out metódusok
 
-    printLine()
-    print()
-    inputLine()
-    input()
-    Exists(string filename) => boolean
-    Write(string filename, list : string data, string delimeter?)
-    Read(string filename, string delimeter?) => list : string
+    //printLine()
+    //print()
+    //inputLine()
+    //input()
+    //Exists(string filename) => boolean
+    //Write(string filename, list : string data, string delimeter?)
+    //Read(string filename, string delimeter?) => list : string
 
     Random metódusok
 
-    RandomChoice(list : any data) => any
-    RandomInt(int x, int y) => int
-    RandomFloat(float x, float y) => float
-    Shuffle(list : any data)
+    //RandomChoice(list : any data) => any
+    //RandomInt(int x, int y) => int
+    //RandomFloat(float x, float y) => float
+    //Shuffle(list : any data)
+
+    Time metódusok
+    
+    //now() => string
+    //sleep(int a) => void 
 
     Turtle metódusok
 

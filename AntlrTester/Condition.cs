@@ -11,7 +11,7 @@ using static BoaScriptParser;
 
 namespace AntlrRunner
 {
-    internal class Condition
+    public class Condition
     {
         public SimpleExpression leftSide = null;
         public SimpleExpression rightSide = null;

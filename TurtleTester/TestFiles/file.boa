@@ -1,0 +1,9 @@
+function Square(a = 100){
+	loop(4){
+		turtle.forward(a)
+		turtle.right(90)
+	}
+	
+}
+
+Square(a = 300)

@@ -37,6 +37,7 @@ namespace AntlrRunner
             return this.subenvs[name];
         }
 
+
         public Symbol Getvariable(string name)
         {
             if (this.table.ContainsKey(name))

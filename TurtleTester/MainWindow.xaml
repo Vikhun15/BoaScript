@@ -4,10 +4,218 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:TurtleTester"
+        xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit" d:DataContext="{d:DesignInstance Type=local:MainViewModel}"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-        <Button x:Name="button1" Content="Button" HorizontalAlignment="Left" Margin="69,95,0,0" VerticalAlignment="Top"/>
+        Title="MainWindow" Height="600" Width="1200"
+        WindowStyle="None"
+        WindowStartupLocation="CenterScreen"
+        Closed="Window_Closed">
+    <Window.Resources>
+        <ResourceDictionary Source="Styles.xaml"/>
+    </Window.Resources>
+    <Grid Background="LightGray">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="3*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="1.2*"/>
+        </Grid.RowDefinitions>
+        <Border BorderThickness="0,0,0,5">
+            <Grid x:Name="windowBg">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid>
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel.Resources>
+                            <Style TargetType="{x:Type Button}">
+                                <Setter Property="Padding" Value="10,0,10,0"/>
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="BorderBrush" Value="Transparent"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="BorderBrush" Value="Black"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Resources>
+                        <Button x:Name="openFolder">
+                            <Image Source="/openfolder.png"/>
+                        </Button>
+                        <Button x:Name="newFile">
+                            <Image Source="/newfile.png"/>
+                        </Button>
+                        <Button x:Name="newProject">
+                            <Image Source="/newproject.png"/>
+                        </Button>
+                        <Button x:Name="save" Grid.Column="2">
+                            <Image Source="/savefile.png"/>
+                        </Button>
+                        <Button x:Name="saveAll">
+                            <Image Source="/savefiles.png"/>
+                        </Button>
+                        <Button x:Name="library">
+                            <Image Source="/books.png"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+                <Grid Grid.Column="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="40"/>
+                        <ColumnDefinition Width="40"/>
+                        <ColumnDefinition Width="40"/>
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="onTray" Grid.Column="1">-</Button>
+                    <Button x:Name="resize" Content="🗖" Grid.Column="2"/>
+                    <Button x:Name="exit" Grid.Column="3" Foreground="OrangeRed">X</Button>
+                </Grid>
+            </Grid>
+        </Border>
+        <GridSplitter Grid.Row="2" HorizontalAlignment="Stretch" VerticalAlignment="Center" Height="5"/>
+        <TextBlock x:Name="Console" Background="#3B3838" FontSize="18" Grid.Row="3" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="5,0,5,5" Foreground="#3BA838" Padding="10"></TextBlock>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="6*"/>
+            </Grid.ColumnDefinitions>
+            <ListView x:Name="explorer" Background="#3a3a3b" Foreground="White">
+                <ListView.Resources>
+                    <Style TargetType="Label">
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                    </Style>
+                    <Style TargetType="Image">
+                        <Setter Property="MaxHeight" Value="15"/>
+                        <Setter Property="MaxWidth" Value="15"/>
+                    </Style>
+                    <Style TargetType="StackPanel">
+                        <Setter Property="Orientation" Value="Horizontal"/>
+                        <Setter Property="MaxHeight" Value="30"/>
+                    </Style>
+                    <Style TargetType="ListViewItem">
+                        <Setter Property="MinWidth" Value="300" />
+                    </Style>
+                </ListView.Resources>
+                <ListView.View>
+                    <GridView x:Name="gridView" ColumnHeaderContainerStyle="{StaticResource myHeaderStyle}">
+                        <GridViewColumn>
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Image MaxHeight="20" Source="{Binding image}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Width="200">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Label MouseDoubleClick="Label_MouseDoubleClick" Width="Auto" Content="{Binding title}">
+                                        <Label.ContextMenu>
+                                            <ContextMenu>
+                                                <MenuItem Click="DeleteFile" Header="Delete">
+                                                    <MenuItem.Icon>
+                                                        <Image Source="/trashcan.png"/>
+                                                    </MenuItem.Icon>
+                                                </MenuItem>
+                                            </ContextMenu>
+                                        </Label.ContextMenu>
+                                    </Label>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+            <GridSplitter Grid.Column="1" VerticalAlignment="Stretch" HorizontalAlignment="Center" Width="5"/>
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="10*"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid.Resources>
+                    <Style TargetType="StackPanel">
+                        <Setter Property="Margin" Value="10,0"/>
+                    </Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Padding" Value="15,0"/>
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="BorderBrush" Value="Transparent"/>
+                    </Style>
+                </Grid.Resources>
+                <Border BorderThickness="0,0,0,5">
+                    <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                        <Button x:Name="comment">
+                            <Image Source="/comment.png"/>
+                        </Button>
+                        <Button x:Name="rComment">
+                            <Image Source="/remove_comment.png"/>
+                        </Button>
+                        <Button x:Name="run">
+                            <Image Source="/run.png"/>
+                        </Button>
+                        <Button x:Name="stop">
+                            <Image Source="/stop.png"/>
+                        </Button>
+                        <Button x:Name="check">
+                            <Image Source="/check.png"/>
+                        </Button>
+                    </StackPanel>
+                </Border>
+                <Border BorderThickness="0,0,0,5" Grid.Column="1"/>
+
+                <Border BorderThickness="0,0,0,5" Grid.Column="2">
+                    <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                        <Button x:Name="reverse">
+                            <Image Source="/reverse.png"/>
+                        </Button>
+                        <Button x:Name="copy">
+                            <Image Source="/copy.png"/>
+                        </Button>
+                        <Button x:Name="paste">
+                            <Image Source="/paste.png"/>
+                        </Button>
+                        <Button x:Name="cut">
+                            <Image Source="/cut.png"/>
+                        </Button>
+                    </StackPanel>
+                </Border>
+                <Grid Grid.Row="1" Grid.ColumnSpan="3">
+                    <TabControl x:Name="textEditors" ItemsSource="{Binding editorModel}">
+                        <TabControl.ItemContainerStyle>
+                            <Style TargetType="TabItem" BasedOn="{StaticResource {x:Type TabItem}}">
+                                <Setter Property="HeaderTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal" Width="Auto">
+                                                <Label HorizontalAlignment="Left" Content="{Binding filename}"/>
+                                                <Button Click="CloseFile" Margin="15,0,0,0" Padding="5,0,5,0" HorizontalAlignment="Right" Foreground="Red" VerticalAlignment="Center">X</Button>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="Content" Value="{Binding editor}"/>
+                            </Style>
+                        </TabControl.ItemContainerStyle>
+                        <TabItem Padding="0" Margin="0" Style="{StaticResource {x:Type TabItem}}">
+                            <TabItem.Header>
+                                <Button x:Name="addFile" Margin="0,0,0,0" Padding="5,3,5,3" HorizontalAlignment="Right">+</Button>
+                            </TabItem.Header>
+                        </TabItem>
+                    </TabControl>
+                    
+                </Grid>
+            </Grid>
+        </Grid>
+        
+        <!--<Button x:Name="button1" Content="Button" HorizontalAlignment="Left" Margin="69,95,0,0" VerticalAlignment="Top"/>-->
 
     </Grid>
 </Window>

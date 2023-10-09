@@ -14,9 +14,8 @@ namespace AntlrRunner
 
         public List<Error> errors = new List<Error>();
 
-        public static IParseTree ReadAst(string fileName)
-        {
-            var code = File.ReadAllText("../../../../AntlrTester/bin/Debug/" + fileName);
+        public static IParseTree ReadAst(string code)
+        {;
             var inputStream = new AntlrInputStream(code);
             var lexer = new BoaScriptLexer(inputStream);
             var tokenStream = new CommonTokenStream(lexer);
@@ -25,30 +24,33 @@ namespace AntlrRunner
             return context;
         }
 
-        public void Run()
+        public List<Error> Check(string code)
         {
-            var ast = ReadAst("file.boa");
+            var ast = ReadAst(code);
 
             var visitor = new BoaScriptVisitor();
 
             visitor.Visit(ast);
 
+            return visitor.errors;
+        }
+
+        public void Run(string code)
+        {
+            var ast = ReadAst(code);
+
+            var visitor = new BoaScriptVisitor();
+
+            visitor.Visit(ast);
 
             errors = visitor.errors;
-            //var env = visitor.env.ParentEnv();
-            //Console.WriteLine(env.ToString());
 
-            if (visitor.count == 0)
+            if (errors.Count == 0)
             {
-
                 var executor = new BoaScriptVisitorExecutor(visitor.env);
 
                 executor.Visit(ast);
             }
-
-            //env = visitor.env.ParentEnv();
-            //Console.WriteLine(env.ToString());
-
         }
     }
 }

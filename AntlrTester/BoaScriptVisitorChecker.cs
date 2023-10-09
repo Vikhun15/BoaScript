@@ -160,11 +160,18 @@ namespace AntlrRunner
                 }
                 else if (context.expression().simpleExpression() != null)
                 {
-                    expressionType = GetType(context.expression().simpleExpression());
+                    if(context.expression().simpleExpression().returnStatement() != null)
+                    {
+                        expressionType = ts["undefined"];
+                    }
+                    else
+                    {
+                        expressionType = GetType(context.expression().simpleExpression());
+                    }
                 }
                 else
                 {
-                    expressionType = ts.CreateType("int");
+                    expressionType = ts["int"];
                 }
                 var varName = context.varName().GetText();
                 var symbol = GetVariableFromScope(context.varName(), varName);
@@ -232,14 +239,51 @@ namespace AntlrRunner
                     Symbol symbol;
                     if (context.expression().simpleExpression() != null)
                     {
-                        CheckVarDecErrors(context);
-                        DataTypes dt = new DataTypes();
-                        if (dt.GetDataType(new SimpleExpression(context.expression().simpleExpression())) == null && context.expression().simpleExpression().NULL() == null)
+                        if(context.expression().simpleExpression().returnStatement() != null)
                         {
-                            return base.VisitVariableDeclaration(context);
+                            var ctx = context.expression().simpleExpression().returnStatement();
+                            if(ctx.floatReturn() != null)
+                            {
+                                symbol = new Symbol(varName, ts["float"], ctx);
+                                AddVariableToScope(ctx, symbol);
+                            }
+                            else if (ctx.intReturn() != null)
+                            {
+                                symbol = new Symbol(varName, ts["int"], ctx);
+                                AddVariableToScope(ctx, symbol);
+                            }
+                            else if (ctx.boolReturn() != null)
+                            {
+                                symbol = new Symbol(varName, ts["bool"], ctx);
+                                AddVariableToScope(ctx, symbol);
+                            }
+                            else if (ctx.numReturn() != null)
+                            {
+                                symbol = new Symbol(varName, ts["num"], ctx);
+                                AddVariableToScope(ctx, symbol);
+                            }
+                            else
+                            {
+                                symbol = new Symbol(varName, ts["undefined"], ctx);
+                                AddVariableToScope(ctx, symbol);
+                            }
                         }
-                        var typeName = GetType(expression.simpleExpression());
-                        symbol = new Symbol(varName, typeName, expression.simpleExpression());
+                        else if(context.expression().simpleExpression().callingStatement() != null)
+                        {
+                            symbol = new Symbol(varName, ts["undefined"], context.expression().simpleExpression().callingStatement());
+                            AddVariableToScope(context.expression().simpleExpression().callingStatement(), symbol);
+                        }
+                        else
+                        {
+                            CheckVarDecErrors(context);
+                            DataTypes dt = new DataTypes();
+                            if (dt.GetDataType(new SimpleExpression(context.expression().simpleExpression())) == null && context.expression().simpleExpression().NULL() == null)
+                            {
+                                return base.VisitVariableDeclaration(context);
+                            }
+                            var typeName = GetType(expression.simpleExpression());
+                            symbol = new Symbol(varName, typeName, expression.simpleExpression());
+                        }
                     }
 
                     else if(context.typeName() != null)
@@ -263,42 +307,49 @@ namespace AntlrRunner
             }
             else
             {
-                if (context.listExpression().expression() != null)
+                if(context.listExpression() != null)
                 {
-                    var typeName = (context.listExpression().expression().simpleExpression() != null
-                                            ? GetType(context.listExpression().expression().simpleExpression())
-                                            : GetType(context.listType().typeName().GetText()));
-
-                    if (typeName.Name != context.listType().typeName().GetText())
+                    if (context.listExpression().expression() != null)
                     {
-                        WriteError("Wrong variable type", context.listExpression().expression());
-                    }
-                    else
-                    {
-                        var symbol = new Symbol(varName, typeName);
-                        symbol.Add(new Symbol("", typeName, context.listExpression().expression(), env));
-
-                        if (context.listExpression().fExpression() != null)
-                        {
-                            foreach (BoaScriptParser.FExpressionContext fExpr in context.listExpression().fExpression())
-                            {
-                                var tempTypeName = (fExpr.expression().simpleExpression() != null
-                                                ? GetType(fExpr.expression().simpleExpression())
+                        var typeName = (context.listExpression().expression().simpleExpression() != null
+                                                ? GetType(context.listExpression().expression().simpleExpression())
                                                 : GetType(context.listType().typeName().GetText()));
-                                if (typeName.Name != tempTypeName.Name || tempTypeName.Name != context.listType().typeName().GetText())
+
+                        if (typeName.Name != context.listType().typeName().GetText())
+                        {
+                            WriteError("Wrong variable type", context.listExpression().expression());
+                        }
+                        else
+                        {
+                            var symbol = new Symbol(varName, typeName);
+                            symbol.Add(new Symbol("", typeName, context.listExpression().expression(), env));
+
+                            if (context.listExpression().fExpression() != null)
+                            {
+                                foreach (BoaScriptParser.FExpressionContext fExpr in context.listExpression().fExpression())
                                 {
-                                    WriteError("Wrong variable type", fExpr);
-                                }
-                                else
-                                {
-                                    symbol.Add(new Symbol("", typeName, fExpr.expression(), env));
+                                    var tempTypeName = (fExpr.expression().simpleExpression() != null
+                                                    ? GetType(fExpr.expression().simpleExpression())
+                                                    : GetType(context.listType().typeName().GetText()));
+                                    if (typeName.Name != tempTypeName.Name || tempTypeName.Name != context.listType().typeName().GetText())
+                                    {
+                                        WriteError("Wrong variable type", fExpr);
+                                    }
+                                    else
+                                    {
+                                        symbol.Add(new Symbol("", typeName, fExpr.expression(), env));
+                                    }
                                 }
                             }
+                            AddVariableToScope(context.varName(), symbol);
                         }
-                        AddVariableToScope(context.varName(), symbol);
+
+
                     }
-
-
+                }
+                else
+                {
+                    AddVariableToScope(context, new Symbol(varName, GetType(context.listType().typeName().GetText())));
                 }
             }
 
@@ -461,7 +512,10 @@ namespace AntlrRunner
             DataTypes dt = new DataTypes();
             if(context.simpleExpression() != null)
             {
-                if(dt.GetDataType(new SimpleExpression(context.simpleExpression())) == null && context.simpleExpression().NULL() == null)
+                if(dt.GetDataType(new SimpleExpression(context.simpleExpression())) == null 
+                    && context.simpleExpression().NULL() == null 
+                    && context.simpleExpression().returnStatement() == null
+                    && context.simpleExpression().callingStatement() == null)
                 {
                     WriteError("Wrong data type", context.simpleExpression());
                 }
@@ -906,11 +960,17 @@ namespace AntlrRunner
         {
             if (context.allData() != null)
             {
-                if (context.allData().indexing() != null)
+                if(context.allData().expression() != null)
                 {
-                    if (!env.ContainsVariable(context.allData().indexing().varName().GetText()))
+                    if(context.allData().expression().simpleExpression() != null)
                     {
-                        WriteError($"list variable with name '{context.allData().indexing().varName().GetText()}' doesn't exist", context.allData().indexing().varName());
+                        if (context.allData().expression().simpleExpression().indexing() != null)
+                        {
+                            if (!env.ContainsVariable(context.allData().expression().simpleExpression().indexing().varName().GetText()))
+                            {
+                                WriteError($"list variable with name '{context.allData().expression().simpleExpression().indexing().varName().GetText()}' doesn't exist", context.allData().expression().simpleExpression().indexing().varName());
+                            }
+                        }
                     }
                 }
             }
@@ -921,16 +981,16 @@ namespace AntlrRunner
         {
             string filename = "";
 
-            if(context.varName() != null)
+            if(context.onlyString().varName() != null)
             {
-                if (env.ContainsVariable(context.varName().GetText()))
+                if (env.ContainsVariable(context.onlyString().varName().GetText()))
                 {
-                    filename = env[context.varName().GetText()].GetValue();
+                    filename = env[context.onlyString().varName().GetText()].GetValue();
                 }
             }
-            if(context.STRING() != null)
+            if(context.onlyString().STRING() != null)
             {
-                filename = context.STRING().GetText();
+                filename = context.onlyString().STRING().GetText();
             }
             if (!File.Exists(filename))
             {

@@ -35,6 +35,19 @@ namespace AntlrRunner
             this.Type = type;
             this.Value = new SimpleExpression(value, env);
         }
+        public Symbol(string name, BSType type, BoaScriptParser.ReturnStatementContext value)
+        {
+            this.Name = name;
+            this.Type = type;
+            this.Value = new SimpleExpression(value);
+        }
+        public Symbol(string name, BSType type, BoaScriptParser.CallingStatementContext value)
+        {
+            this.Name = name;
+            this.Type = type;
+            this.Value = new SimpleExpression(value);
+        }
+
         public Symbol(string name, BSType type, BoaScriptParser.FunctionStatementContext value)
         {
             this.Name = name;
@@ -48,13 +61,20 @@ namespace AntlrRunner
             this.Value = new SimpleExpression(value);
         }
 
+        public Symbol(string name, BSType type, string value)
+        {
+            this.Name = name;
+            this.Type = type;
+            this.Value = new SimpleExpression(value);
+        }
+
         public override string ToString()
         {
             if (Value != null)
             {
                 return $"{Name} : {Type.Name} = {Value.GetText()}";
             }
-            else if (ListValue != null)
+            else if (ListValue.Count > 0)
             {
                 string temp = "[";
 

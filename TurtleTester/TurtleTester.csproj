@@ -8,7 +8,67 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="books.png" />
+    <None Remove="check.png" />
+    <None Remove="comment.png" />
+    <None Remove="copy.png" />
+    <None Remove="cut.png" />
+    <None Remove="file.png" />
+    <None Remove="folder.png" />
+    <None Remove="newfile.png" />
+    <None Remove="newProject.png" />
+    <None Remove="openfolder.png" />
+    <None Remove="paste.png" />
+    <None Remove="remove_comment.png" />
+    <None Remove="reverse.png" />
+    <None Remove="run.png" />
+    <None Remove="savefile.png" />
+    <None Remove="savefiles.png" />
+    <None Remove="stop.png" />
+    <None Remove="trashcan.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Antlr4.Runtime.Standard" Version="4.13.1" />
+    <PackageReference Include="AvalonEdit" Version="6.3.0.90" />
     <PackageReference Include="Nakov.TurtleGraphics" Version="2.0.2.1" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AntlrTester\AntlrRunner.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="books.png" />
+    <Resource Include="check.png" />
+    <Resource Include="comment.png" />
+    <Resource Include="copy.png" />
+    <Resource Include="cut.png" />
+    <Resource Include="file.png" />
+    <Resource Include="folder.png" />
+    <Resource Include="newfile.png" />
+    <Resource Include="newProject.png" />
+    <Resource Include="openfolder.png" />
+    <Resource Include="paste.png" />
+    <Resource Include="remove_comment.png" />
+    <Resource Include="reverse.png" />
+    <Resource Include="run.png" />
+    <Resource Include="savefile.png" />
+    <Resource Include="savefiles.png" />
+    <Resource Include="stop.png" />
+    <Resource Include="trashcan.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Update="MainWindow.xaml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <Generator></Generator>
+    </Page>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Compiler\" />
   </ItemGroup>
 
 </Project>

@@ -21,14 +21,10 @@ namespace AntlrRunner
         public BSType NULL { get; private set; }
         public BSType CHAR { get; private set; }
         public BSType STRING { get; private set; }
+        public BSType NUM {  get; private set; }
         public BSType FLOAT { get; private set; }
         public BSType INT { get; private set; }
-        //public BSType LISTBOOLEAN { get; private set; }
-        //public BSType LISTNULL { get; private set; }
-        //public BSType LISTCHAR { get; private set; }
-        //public BSType LISTSTRING { get; private set; }
-        //public BSType LISTFLOAT { get; private set; }
-        //public BSType LISTINT { get; private set; }
+        public BSType UNDEFINED { get; private set; }
         public BSType ERROR { get; private set; }
         public BSType FUNCTION { get; private set; }
         public BSType CLASS { get; private set; }
@@ -39,14 +35,10 @@ namespace AntlrRunner
             this.NULL = new BSType("null");
             this.CHAR = new BSType("char");
             this.STRING = new BSType("string");
+            this.NUM = new BSType("num");
             this.FLOAT = new BSType("float");
             this.INT = new BSType("int");
-            //this.LISTBOOLEAN = new BSType("list<bool>");
-            //this.LISTNULL = new BSType("list<null>");
-            //this.LISTCHAR = new BSType("list<char>");
-            //this.LISTSTRING = new BSType("list<string>");
-            //this.LISTFLOAT = new BSType("list<float>");
-            //this.LISTINT = new BSType("list<int>");
+            this.UNDEFINED = new BSType("undefined");
             this.ERROR = new BSType("ErrorType");
             this.FUNCTION = new BSType("Function");
             this.CLASS = new BSType("Class");
@@ -56,14 +48,17 @@ namespace AntlrRunner
             this.ERROR.Parents.Add(this.BOOLEAN);
             this.ERROR.Parents.Add(this.NULL);
             this.STRING.Parents.Add(this.CHAR);
+            this.INT.Parents.Add(this.NUM);
             this.FLOAT.Parents.Add(this.INT);
 
             types[this.BOOLEAN.Name] = this.BOOLEAN;
             types[this.NULL.Name] = this.NULL;
             types[this.CHAR.Name] = this.CHAR;
             types[this.STRING.Name] = this.STRING;
+            types[this.NUM.Name] = this.NUM;
             types[this.FLOAT.Name] = this.FLOAT;
             types[this.INT.Name] = this.INT;
+            types[this.UNDEFINED.Name] = this.UNDEFINED;
             types[this.ERROR.Name] = this.ERROR;
             types[this.FUNCTION.Name] = this.FUNCTION;
             types[this.CLASS.Name] = this.CLASS;
