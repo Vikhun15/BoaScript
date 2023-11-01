@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:TurtleTester"
-        xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit" d:DataContext="{d:DesignInstance Type=local:MainViewModel}"
+        d:DataContext="{d:DesignInstance Type=local:MainViewModel}"
         mc:Ignorable="d"
         Title="MainWindow" Height="600" Width="1200"
         WindowStyle="None"
@@ -74,8 +74,10 @@
             </Grid>
         </Border>
         <GridSplitter Grid.Row="2" HorizontalAlignment="Stretch" VerticalAlignment="Center" Height="5"/>
-        <TextBlock x:Name="Console" Background="#3B3838" FontSize="18" Grid.Row="3" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="5,0,5,5" Foreground="#3BA838" Padding="10"></TextBlock>
-
+        <ScrollViewer VerticalScrollBarVisibility="Visible" CanContentScroll="True" Grid.Row="3">
+            <TextBlock x:Name="Console" Background="#3B3838" FontSize="18" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="5,0,5,5" Foreground="#3BA838" Padding="10"></TextBlock>
+        </ScrollViewer>
+        
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="2*"/>

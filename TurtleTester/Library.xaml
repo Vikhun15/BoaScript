@@ -18,14 +18,24 @@
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="1*"/>
+            <ColumnDefinition Width="Auto"/>
             <ColumnDefinition Width="3*"/>
         </Grid.ColumnDefinitions>
-        <StackPanel x:Name="customToolbar" Orientation="Horizontal" Grid.ColumnSpan="2" HorizontalAlignment="Right">
+        <Border BorderBrush="LightGray" BorderThickness="0,0,0,5" Grid.ColumnSpan="3">
+            
+        </Border>
+        <StackPanel Orientation="Horizontal">
+            <Image Source="/books.png" MaxWidth="30"/>
+            <TextBlock FontSize="25">
+                Könyvtár
+            </TextBlock>
+        </StackPanel>
+        <StackPanel x:Name="customToolbar" Orientation="Horizontal" Grid.ColumnSpan="3" HorizontalAlignment="Right">
             <Button x:Name="onTray" Width="40">-</Button>
             <Button x:Name="resize" Width="40" Content="🗖"/>
             <Button x:Name="exit" Width="40" Foreground="OrangeRed">X</Button>
         </StackPanel>
-        <!--TODO-->
+        <GridSplitter Grid.Column="1" Grid.Row="1" VerticalAlignment="Stretch" HorizontalAlignment="Center" Width="5"></GridSplitter>
         <TreeView Grid.Column="0" Grid.Row="1" x:Name="explorer">
             <TreeView.Resources>
                 <Style TargetType="TreeView">
@@ -33,50 +43,108 @@
                 </Style>
             </TreeView.Resources>
             <TreeViewItem>
-                <StackPanel Orientation="Horizontal">
-                    <Image/>
-                    <Label>Introduction</Label>
-                </StackPanel>
+                <TreeViewItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <Image/>
+                        <TextBlock Text="Könyvtár" />
+                    </StackPanel>
+                </TreeViewItem.Header>
+                <TreeViewItem Header="Szintaxis"/>
+                <TreeViewItem Header="Változó deklaráció"/>
+                <TreeViewItem Header="Adat típusok"/>
+                <TreeViewItem Header="Listák"/>
+                <TreeViewItem Header="Ki- és bemenet">
+                    <TreeViewItem Header="Konzol"/>
+                    <TreeViewItem Header="Fájl"/>
+                </TreeViewItem>
+                <TreeViewItem Header="Operátorok">
+                    <TreeViewItem Header="Logikai operátorok"/>
+                    <TreeViewItem Header="Matematikai operátorok"/>
+                </TreeViewItem>
+                <TreeViewItem Header="Függvények"/>
+                <TreeViewItem Header="Osztályok"/>
+                <TreeViewItem Header="Random"/>
+                <TreeViewItem Header="Idő"/>
+                <TreeViewItem Header="Teknős">
+                    <TreeViewItem Header="Mozgás"/>
+                    <TreeViewItem Header="Rajzolás"/>
+                </TreeViewItem>
+
             </TreeViewItem>
-            <ListViewItem>
-                <TreeView>
-                    <TreeViewItem>
-                        <ListView>
-                            <ListViewItem>
-                                <StackPanel Orientation="Horizontal">
-                                    <Image/>
-                                    <Label>Variable declaration</Label>
-                                </StackPanel>
-                            </ListViewItem>
-                            <ListViewItem>
-                                <StackPanel Orientation="Horizontal">
-                                    <Image/>
-                                    <Label>Data types</Label>
-                                </StackPanel>
-                            </ListViewItem>
-                        </ListView>
-                    </TreeViewItem>
-                </TreeView>
-            </ListViewItem>
+            <TreeViewItem>
+                <TreeViewItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <Image/>
+                        <TextBlock Text="Feladatok" />
+                    </StackPanel>
+                </TreeViewItem.Header>
+                <TreeViewItem Header="1-10">
+                    <TreeViewItem Header="1. Feladat"/>
+                    <TreeViewItem Header="2. Feladat"/>
+                    <TreeViewItem Header="3. Feladat"/>
+                    <TreeViewItem Header="4. Feladat"/>
+                    <TreeViewItem Header="5. Feladat"/>
+                    <TreeViewItem Header="6. Feladat"/>
+                    <TreeViewItem Header="7. Feladat"/>
+                    <TreeViewItem Header="8. Feladat"/>
+                    <TreeViewItem Header="9. Feladat"/>
+                    <TreeViewItem Header="10. Feladat"/>
+                </TreeViewItem>
+            </TreeViewItem>
+            <TreeViewItem>
+                <TreeViewItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <Image/>
+                        <TextBlock Text="Projektek" />
+                    </StackPanel>
+                </TreeViewItem.Header>
+                <TreeViewItem Header="1. Amőba"/>
+                <TreeViewItem Header="2. Kő-Papír-Olló"/>
+                <TreeViewItem Header="3. Akasztófa"/>
+                <TreeViewItem Header="4. Pong"/>
+                <TreeViewItem Header="5. Jelszó generátor"/>
+            </TreeViewItem>
         </TreeView>
-        <!--Error a pagenél-->
-        <UserControl Grid.Row="1" Grid.Column="1">
+        <UserControl Grid.Row="1" Grid.Column="2">
             <StackPanel>
-                <RichTextBox IsReadOnly="True">
+                <RichTextBox IsReadOnly="True" Padding="0,0,50,10"  BorderThickness="0">
                     <FlowDocument>
-                        <Paragraph>Hello</Paragraph>
-                        <Paragraph>Hello
+                        <Paragraph>
+                            <Span FontWeight="ExtraBold">Változó deklaráció</Span>
+                        </Paragraph>
+                        <Paragraph>
                             <LineBreak/>
-                            again
-                            <Span Foreground="Red">Edward</Span>
+                            A változó deklaráció lényege, hogy a programunkban kijelentjük, hogy "ez a változó innentől létezik!". Ezt megtehetjük úgy is, hogy meghatározzzuk a változó értékét, de akár úgy is, hogy csak létrehozzuk (inicializáljuk) a változót.
+                        </Paragraph>
+                        <Paragraph>
+                            Ez a következő képpen néz ki a Boascriptben:
                         </Paragraph>
                     </FlowDocument>
                 </RichTextBox>
                 <avalonEdit:TextEditor
-                IsReadOnly="True"
-                SyntaxHighlighting="Boascript">
-                    var a : string = "hello"
+                                IsReadOnly="True"
+                                SyntaxHighlighting="Boascript">
+                            var a : string = "hello"
                 </avalonEdit:TextEditor>
+                <RichTextBox IsReadOnly="True" Padding="0,0,50,10"  BorderThickness="0">
+                    <FlowDocument>
+                        <Paragraph>
+                            <Italic>Létrehozunk egy "string" típusú változót 'a' néven és elmentjük bele a "Hello" értéket</Italic>
+                        </Paragraph>
+                    </FlowDocument>
+                </RichTextBox>
+                <avalonEdit:TextEditor
+                                IsReadOnly="True"
+                                SyntaxHighlighting="Boascript">
+                    var b : int
+                </avalonEdit:TextEditor>
+                <RichTextBox IsReadOnly="True" Padding="0,0,50,10"  BorderThickness="0">
+                    <FlowDocument>
+                        <Paragraph>
+                            <Italic>Létrehozunk egy "int" típusú változót 'b' néven, de ennek nem adunk értéket</Italic>
+                        </Paragraph>
+                    </FlowDocument>
+                </RichTextBox>
             </StackPanel>
         </UserControl>
         

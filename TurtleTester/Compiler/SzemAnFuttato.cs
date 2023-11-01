@@ -17,7 +17,7 @@ namespace TurtleTester
         public List<Error> errors = new List<Error>();
 
         public static IParseTree ReadAst(string code)
-        {;
+        {
             var inputStream = new AntlrInputStream(code);
             var lexer = new BoaScriptLexer(inputStream);
             var tokenStream = new CommonTokenStream(lexer);

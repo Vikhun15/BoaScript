@@ -1082,8 +1082,5 @@ namespace AntlrRunner
             env = env.Parent;
             return result;
         }
-
-        //Külön check és run gombok
-        //Warningok
     }
 }

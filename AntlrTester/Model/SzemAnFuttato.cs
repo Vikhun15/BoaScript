@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using AntlrTester.Model;
 
 namespace AntlrRunner
 {
@@ -14,19 +15,9 @@ namespace AntlrRunner
 
         public List<Error> errors = new List<Error>();
 
-        public static IParseTree ReadAst(string code)
-        {;
-            var inputStream = new AntlrInputStream(code);
-            var lexer = new BoaScriptLexer(inputStream);
-            var tokenStream = new CommonTokenStream(lexer);
-            var parser = new BoaScriptParser(tokenStream);
-            var context = parser.program();
-            return context;
-        }
-
         public List<Error> Check(string code)
         {
-            var ast = ReadAst(code);
+            var ast = Model.ReadAst(code);
 
             var visitor = new BoaScriptVisitor();
 
@@ -37,7 +28,7 @@ namespace AntlrRunner
 
         public void Run(string code)
         {
-            var ast = ReadAst(code);
+            var ast = Model.ReadAst(code);
 
             var visitor = new BoaScriptVisitor();
 

@@ -93,10 +93,12 @@
 			<Word>find</Word>
 			<Word>remove</Word>
 			<Word>removeAt</Word>
+			<Word>sort</Word>
 			<Word>time</Word>
+			<Word>turtle</Word>
 		</Keywords>
 		
-		<!--Random + time-->
+		<!--Random + time + turtle-->
 		<Keywords foreground="#8bcc60">
 			<Word>randomChoice</Word>
 			<Word>randomInt</Word>
@@ -104,17 +106,28 @@
 			<Word>shuffle</Word>
 			<Word>now</Word>
 			<Word>sleep</Word>
+			<Word>forward</Word>
+			<Word>fw</Word>
+			<Word>backward</Word>
+			<Word>bw</Word>
+			<Word>left</Word>
+			<Word>right</Word>
+			<Word>penUp</Word>
+			<Word>penDown</Word>
+			<Word>penSize</Word>
+			<Word>penColor</Word>
+			<Word>show</Word>
+			<Word>hide</Word>
 		</Keywords>
-		
 
         <!-- Digits -->
         <Rule foreground="#0088ff">
-            \b0[xX][0-9a-fA-F]+  # hex number
+            \b0[xX][0-9a-fA-F]+ 
         |    \b
-            (    \d+(\.[0-9]+)?   #number with optional floating point
-            |    \.[0-9]+         #or just starting with floating point
+            (    \d+(\.[0-9]+)?   
+            |    \.[0-9]+         
             )
-            ([eE][+-]?[0-9]+)? # optional exponent
+            ([eE][+-]?[0-9]+)?
         </Rule>
     </RuleSet>
 </SyntaxDefinition>

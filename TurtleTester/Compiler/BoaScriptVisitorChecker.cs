@@ -433,40 +433,6 @@ namespace TurtleTester
 
             var result = cond.Evaluate(context, env);
 
-            //if (context.simpleExpression() == null)
-            //{
-            //    leftSide = new SimpleExpression(context.expression()[0].simpleExpression());
-            //    rightSide = new SimpleExpression(context.expression()[1].simpleExpression());
-
-
-            //    if (context.expression()[0].simpleExpression().varName() != null)
-            //    {
-            //        try
-            //        {
-            //            leftSide = env[context.expression()[0].simpleExpression().varName().GetText()].Value;
-            //        }
-            //        catch
-            //        {
-            //            WriteError($"variable doesn't exist", context.expression()[0].simpleExpression().varName());
-            //        }
-            //    }
-            //    if (context.expression()[1].simpleExpression().varName() != null)
-            //    {
-            //        try
-            //        {
-            //            rightSide = env[context.expression()[1].simpleExpression().varName().GetText()].Value;
-            //        }
-            //        catch
-            //        {
-            //            WriteError($"variable doesn't exist", context.expression()[1].simpleExpression().varName());
-            //        }
-            //    }
-            //    if (dt.GetDataType(leftSide) != dt.GetDataType(rightSide))
-            //    {
-            //        WriteError($"wrong data types", context);
-            //    }
-            //}
-
         }
 
         private int? CheckMath(BoaScriptParser.ExpressionContext context)

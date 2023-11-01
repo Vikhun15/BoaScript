@@ -60,19 +60,21 @@
     <Compile Include="BoaScriptLexer.cs" />
     <Compile Include="BoaScriptParser.cs" />
     <Compile Include="BoaScriptVisitor.cs" />
-    <Compile Include="BoaScriptVisitorChecker.cs" />
-    <Compile Include="BoaScriptVisitorExecutor.cs" />
-    <Compile Include="BSType.cs" />
-    <Compile Include="Condition.cs" />
-    <Compile Include="DataTypes.cs" />
-    <Compile Include="Env.cs" />
-    <Compile Include="Error.cs" />
-    <Compile Include="Program.cs" />
+    <Compile Include="Model\BoaScriptVisitorChecker.cs" />
+    <Compile Include="Model\BoaScriptVisitorExecutor.cs" />
+    <Compile Include="Model\types\BSType.cs" />
+    <Compile Include="Model\types\Condition.cs" />
+    <Compile Include="Model\types\DataTypes.cs" />
+    <Compile Include="Model\types\Env.cs" />
+    <Compile Include="Model\types\Error.cs" />
+    <Compile Include="Model\types\Model.cs" />
+    <Compile Include="Model\Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="SimpleExpression.cs" />
-    <Compile Include="Symbol.cs" />
-    <Compile Include="SzemAnFuttato.cs" />
-    <Compile Include="TypeSystem.cs" />
+    <Compile Include="Model\types\SimpleExpression.cs" />
+    <Compile Include="Model\types\Symbol.cs" />
+    <Compile Include="Model\SzemAnFuttato.cs" />
+    <Compile Include="Model\TypeSystem.cs" />
+    <Compile Include="View\View.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

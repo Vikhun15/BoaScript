@@ -36,7 +36,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\AntlrTester\AntlrRunner.csproj" />
+    <ProjectReference Include="..\AntlrTester\BoascriptInterpreter.csproj" />
   </ItemGroup>
 
   <ItemGroup>
@@ -69,6 +69,9 @@
 
   <ItemGroup>
     <Folder Include="Compiler\" />
+    <Folder Include="Library\" />
+    <Folder Include="Properties\" />
+	  <Folder Include="Localization\" />
   </ItemGroup>
 
 </Project>

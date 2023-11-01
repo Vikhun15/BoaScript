@@ -1256,7 +1256,5 @@ namespace TurtleTester
             env = env.Parent;
             return result;
         }
-
-        //Warningok
     }
 }

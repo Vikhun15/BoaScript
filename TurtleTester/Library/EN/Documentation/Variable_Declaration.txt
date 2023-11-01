@@ -1,0 +1,19 @@
+In Boascript, you can declare variables in two main ways:
+
+1. By explicitly telling the expected type
+
+# var num : int = 12
+
+2. By letting the compiler decide the type dynamically.
+(Warning, you might get unexpected errors when using this)
+
+# var variable = "hello"
+
+
+If you want to change the value of the variable later on, you can simply call it by it's name and assign a new value.
+
+# num = 24 
+
+In this case, it is also possible to change the type of the variable.
+
+# num = 1.2

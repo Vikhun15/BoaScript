@@ -63,6 +63,11 @@ namespace TurtleTester
             {
                 this.WindowState = WindowState.Minimized;
             };
+
+            explorer.SelectedItemChanged += (s, e) =>
+            {
+                //MessageBox.Show(((TreeViewItem)explorer.SelectedItem).Header.ToString());
+            };
         }
     }
 }
